@@ -805,7 +805,6 @@ export const ui = {
     resume: l('Resume', 'السيرة الذاتية'),
     email: l('Email', 'البريد'),
     socials: l('Elsewhere', 'في أماكن أخرى'),
-    localTime: l('Morocco time', 'توقيت المغرب'),
     ctaKicker: l('Have an idea?', 'لديك فكرة؟'),
     ctaTitle: l("Let's build it, and build it safe.", 'لنبنِها معًا، وبأمان.'),
     ctaButton: l('Write to me', 'راسلني'),

@@ -1,19 +1,23 @@
+import { useId } from 'react';
+
 /**
  * Fouad as an emoji: a flat drawing after his portrait (short curls, dark
- * suit, the red wall), the site's logo in the header. The head
+ * suit, the red wall), the site's logo in the header and footer. The head
  * pops out of the disc, and he winks on hover (see .avatar in index.css).
  */
 export function Avatar({ size = 38 }: { size?: number }): JSX.Element {
+  // Several can be on the page at once, so each needs its own clip id.
+  const clip = `avatar-${useId().replace(/:/g, '')}`;
   return (
     <svg className="avatar" viewBox="0 0 100 100" width={size} height={size} aria-hidden focusable="false">
       <defs>
-        <clipPath id="avatar-clip">
+        <clipPath id={clip}>
           <path d="M0 0H100V54A46 46 0 0 1 4 54H0Z" />
           <path d="M4 54a46 46 0 0 0 92 0Z" />
         </clipPath>
       </defs>
       <circle cx="50" cy="54" r="46" fill="#c2202b" />
-      <g clipPath="url(#avatar-clip)">
+      <g clipPath={`url(#${clip})`}>
         {/* Suit and shirt */}
         <path d="M8 104c1-17 12-23 28-26h28c16 3 27 9 28 26Z" fill="#23222b" />
         <path d="M38 74h24l4 6-16 22-16-22Z" fill="#0d0d12" />

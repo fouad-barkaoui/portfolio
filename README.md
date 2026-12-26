@@ -50,6 +50,8 @@ npm run preview   # serve dist/
 | Crossing tape before Contact | `src/components/Tape.tsx` (both bands share `src/lib/useScrollMarquee.ts`) |
 | Section sheets (rounded sheets that rise over each other) | `src/components/Sheet.tsx`, layout in `src/App.tsx`, styles under "Sheets" in `index.css` |
 | Menu transition (lime scribble that covers, jumps, wipes off) | `src/lib/wipe.ts` + `src/components/Wipe.tsx`; used by the header menu and the scroll index |
+| Opening quote (before the page is revealed) | text in `index.html`, styles under "Opening quote" in `index.css`, skip in `src/lib/quote.ts` |
+| Footer (back-to-top lift, sign-off) | `src/components/Closing.tsx`, styles under "Footer" in `index.css` |
 | Menu (centred button; opens a card, or a full screen on phones) | `src/components/Header.tsx`, styles under "Header" in `index.css` |
 
 Change content only in `content.ts`; layout never needs touching.

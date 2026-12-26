@@ -301,42 +301,8 @@ img {
   color: var(--ink);
   text-decoration: none;
 }
-/* FB monogram (Logo.tsx): corner ticks close in like a scanner locking on. */
 .brand {
   border-radius: 11px;
-}
-.logo {
-  display: block;
-  flex-shrink: 0;
-  overflow: visible;
-  transition: transform 0.5s var(--ease-snap);
-}
-.logo-tile {
-  fill: var(--accent);
-}
-.logo-letters {
-  fill: #06070b;
-}
-.logo-ticks {
-  fill: none;
-  stroke: #06070b;
-  stroke-width: 2.6;
-  stroke-linecap: square;
-  opacity: 0.5;
-  transform-box: view-box;
-  transform-origin: 50% 50%;
-  transition:
-    transform 0.5s var(--ease-snap),
-    opacity 0.3s ease;
-}
-.brand:hover .logo,
-.brand:focus-visible .logo {
-  transform: rotate(-6deg) scale(1.04);
-}
-.brand:hover .logo-ticks,
-.brand:focus-visible .logo-ticks {
-  transform: scale(0.86);
-  opacity: 0.95;
 }
 /* The portrait as an emoji (Avatar.tsx): head tilts and winks on hover. */
 .avatar {
@@ -352,12 +318,12 @@ img {
   transform-origin: center;
   transition: scale 0.18s ease-out;
 }
-.brand:hover .avatar-head,
-.brand:focus-visible .avatar-head {
+:is(.brand, .lift, .footer-brand):hover .avatar-head,
+:is(.brand, .lift):focus-visible .avatar-head {
   rotate: 7deg;
 }
-.brand:hover .avatar-wink,
-.brand:focus-visible .avatar-wink {
+:is(.brand, .lift, .footer-brand):hover .avatar-wink,
+:is(.brand, .lift):focus-visible .avatar-wink {
   scale: 1 0.16;
 }
 
@@ -947,7 +913,7 @@ img {
   mask: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.3) 50%, transparent 80%);
 }
 .intro [data-intro='field'] {
-  animation: field-in 1.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: field-in 1.8s calc(var(--hold) + 0.1s) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes field-in {
   from {
@@ -1238,6 +1204,101 @@ img {
   font-weight: 600;
 }
 
+/* Opening quote — the first thing on screen, before the lens opens. Static
+   HTML in index.html, so it paints before any script; the rest of the intro
+   waits --hold for it. A click, key or scroll skips it (lib/quote.ts). */
+.intro {
+  --hold: 2.9s;
+}
+.quote {
+  display: none;
+}
+.intro .quote {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  animation: quote-out 0.35s calc(var(--hold) - 0.35s) ease-in both;
+}
+:root[data-theme='light'].intro .quote {
+  background: #fff;
+  color: #08090a;
+}
+.quote p {
+  display: none;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.9vw, 42px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.quote p:lang(ar) {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+html:lang(en) .quote p:lang(en),
+html:lang(ar) .quote p:lang(ar) {
+  display: block;
+}
+.quote-w {
+  display: inline-block;
+  animation: quote-word 0.7s calc(0.1s + var(--i) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* The word being refused: set huge, then struck out. */
+.quote-big {
+  position: relative;
+  display: block;
+  width: fit-content;
+  font-size: clamp(58px, 15.5vw, 224px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+.quote p:lang(ar) .quote-big {
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.quote-big svg {
+  position: absolute;
+  inset: 0 -4%;
+  width: 108%;
+  height: 100%;
+  overflow: visible;
+}
+.quote-big path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  animation: quote-strike 0.6s 1.35s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes quote-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+}
+@keyframes quote-strike {
+  from {
+    stroke-dashoffset: 1.05;
+  }
+}
+@keyframes quote-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* Opening reveal — a lens with a chromatic rim rises from below the fold and
    opens until it uncovers the whole screen (after styles.refero.design).
    Pure CSS on a static element outside #root, so it plays on the prerendered
@@ -1268,7 +1329,7 @@ img {
       var(--reveal-edge) 100%
     );
     background-repeat: no-repeat;
-    animation: welcome-reveal 2s -0.25s linear both;
+    animation: welcome-reveal 2s calc(var(--hold) - 0.25s) linear both;
   }
   /* Light: black hole + white edge, screened over the page. */
   :root[data-theme='light'].intro .welcome {
@@ -1295,13 +1356,13 @@ img {
 
 /* Intro — runs once, only when html.intro is set (motion allowed). */
 .intro [data-intro='guide'] {
-  animation: draw-x 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: draw-x 1.1s var(--hold) cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 .intro [data-intro='name'] {
-  animation: rise 1.15s calc(0.2s + var(--i, 0) * 0.09s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rise 1.15s calc(var(--hold) + 0.2s + var(--i, 0) * 0.09s) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .intro [data-intro='fade'] {
-  animation: fade-up 0.8s calc(0.7s + var(--i, 0) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fade-up 0.8s calc(var(--hold) + 0.7s + var(--i, 0) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes draw-x {
   from {
@@ -3288,25 +3349,43 @@ a.social:hover .social-go {
 .footer p {
   margin: 0;
 }
-.footer-main {
+/* The deck: who, where to, the lift and the poster. The sign-off runs below. */
+.footer-deck {
   position: relative;
   z-index: 1;
+  overflow: hidden;
+  overflow: clip;
+}
+.footer-main {
+  display: grid;
+}
+.footer-id {
   display: flex;
   flex-direction: column;
-}
-.footer-cols {
-  display: grid;
-  flex: 1;
-}
-.footer-col {
+  justify-content: space-between;
+  gap: 32px;
   min-width: 0;
-  padding: 24px;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 24px 0;
+}
+.footer-name {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+:lang(ar) .footer-name {
+  font-size: 25px;
+  letter-spacing: 0;
 }
 
-/* Column 1 — links, one dashed row each */
-.footer-links {
-  padding: 0;
-}
+/* Links, one dashed row each */
 .footer-links ul {
   margin: 0;
   padding: 0;
@@ -3319,7 +3398,7 @@ a.social:hover .social-go {
   gap: 10px;
   min-height: 56px;
   padding: 0 24px;
-  border-bottom: 1px dashed var(--line-2);
+  border-top: 1px dashed var(--line-2);
   color: var(--ink);
   font-size: 14px;
   font-weight: 650;
@@ -3355,164 +3434,198 @@ a.footer-link:hover svg {
   color: var(--muted);
 }
 
-/* Column 2 — back to top */
-.to-top {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
+/* Back to top: a lift shaft with the page's sections as floors */
+.lift {
+  --climb: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 440px;
+  padding: 28px 24px;
+  overflow: hidden;
   color: var(--ink);
   text-decoration: none;
+  background: linear-gradient(to top, color-mix(in oklab, var(--accent) 13%, transparent), transparent 62%);
 }
-.to-top-box {
-  position: relative;
-  display: block;
-  width: 76px;
-  height: 76px;
-  overflow: hidden;
-  border: 1px solid var(--line-2);
-  background: rgb(var(--tint) / 0.03);
-  transition:
-    background-color 0.35s var(--ease-snap),
-    border-color 0.35s var(--ease-snap),
-    color 0.35s var(--ease-snap);
+.lift:focus-visible {
+  outline-offset: -4px;
 }
-.to-top-arrows {
-  position: absolute;
-  inset: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.55s var(--ease-snap);
-}
-.to-top-arrows svg {
-  display: block;
-  flex-shrink: 0;
-  margin: 26px;
-}
-.to-top-corner {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border: 0 solid var(--accent);
-  transition:
-    border-color 0.35s ease,
-    inset 0.35s var(--ease-snap);
-}
-.to-top-corner.tl {
-  top: 6px;
-  left: 6px;
-  border-top-width: 1.5px;
-  border-left-width: 1.5px;
-}
-.to-top-corner.br {
-  right: 6px;
-  bottom: 6px;
-  border-right-width: 1.5px;
-  border-bottom-width: 1.5px;
-}
-:root[data-theme='light'] .to-top-corner {
-  border-color: #8a9a00;
-}
-.to-top-label {
-  color: var(--muted);
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
+.lift-title {
+  display: grid;
+  gap: 18px;
+  width: min-content;
+  font-family: 'Anton', var(--font-display);
+  font-size: clamp(46px, 5.2vw, 60px);
+  line-height: 0.98;
   text-transform: uppercase;
-  transition: color 0.2s ease;
 }
-:lang(ar) .to-top-label {
-  letter-spacing: 0;
+:lang(ar) .lift-title {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
 }
-.to-top:hover .to-top-box,
-.to-top:focus-visible .to-top-box {
-  border-color: var(--accent);
+.lift-go {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   background: var(--accent);
-  color: #06070b;
+  color: var(--accent-ink);
 }
-.to-top:hover .to-top-arrows,
-.to-top:focus-visible .to-top-arrows {
-  transform: translateY(-74px);
+.lift-go svg {
+  transition: translate 0.4s var(--ease-jump);
 }
-.to-top:hover .to-top-corner,
-.to-top:focus-visible .to-top-corner {
-  border-color: #06070b;
+.lift-shaft {
+  position: absolute;
+  top: 60px;
+  bottom: 60px;
+  inset-inline-end: 48px;
+  width: 0;
+  container-type: size;
 }
-.to-top:hover .to-top-corner.tl {
-  top: 4px;
-  left: 4px;
+/* The cable, and the lit length the lift has climbed. */
+.lift-shaft::before,
+.lift-cable {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--line-2);
 }
-.to-top:hover .to-top-corner.br {
-  right: 4px;
-  bottom: 4px;
+.lift-cable {
+  background: var(--accent);
+  transform: scaleY(var(--climb));
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease-out);
 }
-.to-top:hover .to-top-label {
-  color: var(--ink);
+:root[data-theme='light'] .lift-cable {
+  background: var(--ink);
 }
-.to-top:focus-visible {
-  outline: none;
+.lift-floor {
+  position: absolute;
+  top: calc(var(--at) * 100%);
+  inset-inline-end: 46px;
+  translate: 0 -50%;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
 }
-.to-top:focus-visible .to-top-box {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+/* A notch on the cable for each floor. */
+.lift-floor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-end: -51px;
+  width: 10px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--line-2);
+}
+.lift-car {
+  position: absolute;
+  bottom: -32px;
+  left: -32px;
+  translate: 0 calc(var(--climb) * -100cqh);
+  transition: translate 0.6s var(--ease-out);
+}
+.lift:hover,
+.lift:focus-visible {
+  --climb: 0.4;
+}
+.lift:hover .lift-go svg,
+.lift:focus-visible .lift-go svg {
+  translate: 0 -4px;
+}
+.lift[data-riding] {
+  --climb: 1;
+}
+.lift[data-riding] .lift-car,
+.lift[data-riding] .lift-cable {
+  transition-duration: 1s;
+  transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
 }
 
-/* Column 3 — live clock */
-.footer-label {
+/* Sign-off: poster type across the frame */
+.signoff {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  padding: 44px 24px 26px;
+  border-top: 1px dashed var(--line-2);
+}
+.signoff-line {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-:lang(ar) .footer-label {
-  letter-spacing: 0;
-}
-.footer-clock {
-  margin-top: 16px !important;
-  color: var(--ink);
-  font-size: clamp(28px, 2.7vw, 34px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-:lang(ar) .footer-clock {
-  font-family: var(--font-mono);
-}
-.footer-date {
-  margin-top: 10px !important;
-  font-size: 14px;
-}
-
-/* Column 4 — mark + copyright */
-.footer-copy {
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
-}
-.footer-copy .mono {
-  font-size: 12px;
-  line-height: 1.7;
-  letter-spacing: 0.06em;
+  gap: 2cqi;
+  font-family: 'Anton', var(--font-display);
+  font-size: 8.7cqi;
+  line-height: 1.1;
   text-transform: uppercase;
+  white-space: nowrap;
 }
-:lang(ar) .footer-copy .mono {
-  letter-spacing: 0;
+.signoff-year {
+  padding: 0.04em 0.16em;
+  border-radius: 0.1em;
+  background: var(--accent);
+  color: var(--accent-ink);
+  rotate: -4deg;
 }
-.footer-credit {
-  font-size: 12px;
+.signoff-words {
+  --sx: 88%;
+  --sy: 30%;
+  background:
+    radial-gradient(22cqi circle at var(--sx) var(--sy), var(--accent-text) 10%, transparent 100%),
+    linear-gradient(var(--ink), var(--ink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:lang(ar) .signoff-line {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-size: 7.6cqi;
+  font-weight: 700;
   line-height: 1.5;
 }
-.footer-credit a {
+:lang(ar) .signoff-year {
+  font-family: 'Anton', var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.signoff-credit {
+  margin-top: 26px !important;
+  font-size: 13px;
+}
+.signoff-credit a {
   color: var(--ink);
   text-decoration: underline dashed var(--line-2);
   text-underline-offset: 3px;
 }
-.footer-credit a:hover {
+.signoff-credit a:hover {
   text-decoration-color: var(--accent);
+}
+@container (max-width: 640px) {
+  .signoff-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 12.4cqi;
+  }
+}
+@container (max-width: 640px) {
+  :lang(ar) .signoff-line {
+    font-size: 11cqi;
+  }
+}
+@media (forced-colors: active) {
+  .signoff-words {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 /* The CTA card — tilted at rest, it straightens up when you reach for it */
@@ -3605,36 +3718,25 @@ a.footer-link:hover svg {
 
 @media (min-width: 992px) {
   .footer-main {
-    min-height: 400px;
+    grid-template-columns: 1fr 1fr;
     margin-inline-end: 40%;
   }
-  .footer-cols {
-    grid-template-columns: 1.3fr 0.9fr 1.3fr 0.9fr;
-  }
-  .footer-col + .footer-col {
-    border-inline-start: 1px dashed var(--line-2);
+  .lift {
+    border-inline: 1px dashed var(--line-2);
   }
   .footer-cta {
     position: absolute;
-    bottom: 0;
-    inset-inline-end: 0;
-    width: 40%;
-    height: 100%;
+    top: 38px;
+    bottom: 38px;
+    inset-inline-end: 38px;
+    width: calc(40% - 76px);
     margin: 0;
-    padding: 32px 28px 28px;
-    transform: translateY(64px) rotate(8deg);
-    transform-origin: 50% 50%;
+    padding: 30px 26px 26px;
+    transform: rotate(4deg);
     transition: transform 0.5s var(--ease-out);
   }
   [dir='rtl'] .footer-cta {
-    transform: translateY(64px) rotate(-8deg);
-  }
-  /* Touch screens can't hover: keep the card straight and fully visible. */
-  @media (hover: none) {
-    .footer-cta,
-    [dir='rtl'] .footer-cta {
-      transform: none;
-    }
+    transform: rotate(-4deg);
   }
   .footer-cta:hover,
   .footer-cta:focus-within,
@@ -3645,49 +3747,42 @@ a.footer-link:hover svg {
   }
 }
 @media (max-width: 991px) {
-  .footer-cols {
-    grid-template-columns: 1fr 1fr;
-  }
-  .footer-links {
-    grid-column: 1 / -1;
+  .footer-main {
     border-top: 1px dashed var(--line-2);
-  }
-  .footer-col:not(.footer-links) {
-    border-bottom: 1px dashed var(--line-2);
-  }
-  .footer-time {
-    border-inline-start: 1px dashed var(--line-2);
-  }
-  .footer-copy {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    border-bottom: 0 !important;
   }
 }
 @media (max-width: 991px) and (min-width: 640px) {
-  .footer-cols {
-    grid-template-columns: 1fr 1fr 1fr;
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
   }
-  .footer-copy {
-    grid-column: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
+  .lift {
     border-inline-start: 1px dashed var(--line-2);
-    border-bottom: 1px dashed var(--line-2) !important;
+  }
+}
+@media (max-width: 639px) {
+  .lift {
+    min-height: 400px;
+    border-top: 1px dashed var(--line-2);
   }
 }
 @media (max-width: 420px) {
-  .footer-col {
-    padding: 20px 16px;
+  .footer-link,
+  .lift,
+  .signoff {
+    padding-inline: 16px;
   }
-  .footer-link {
-    padding: 0 16px;
+  .footer-brand {
+    padding-inline: 16px;
   }
   .footer-cta {
     margin: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift-car,
+  .lift-cable,
+  .lift-go svg {
+    transition: none;
   }
 }
 
@@ -4709,14 +4804,14 @@ html.is-locked {
   animation: sticker-slap 0.72s cubic-bezier(0.3, 0.7, 0.4, 1) var(--d, 0ms) backwards;
 }
 .intro [data-intro='sticker'] {
-  animation-delay: calc(1.45s + var(--d, 0ms));
+  animation-delay: calc(var(--hold) + 1.45s + var(--d, 0ms));
 }
 .intro [data-intro='sticker'] img,
 .sticker-body[data-shown] img {
   animation: sticker-press 0.72s cubic-bezier(0.3, 0.7, 0.4, 1) var(--d, 0ms) backwards;
 }
 .intro [data-intro='sticker'] img {
-  animation-delay: calc(1.45s + var(--d, 0ms));
+  animation-delay: calc(var(--hold) + 1.45s + var(--d, 0ms));
 }
 
 @keyframes sticker-slap {
@@ -4936,7 +5031,7 @@ html.is-locked {
   transform: scaleX(-1);
 }
 .intro .sticker-hint {
-  animation: fade-up 0.8s 2.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fade-up 0.8s calc(var(--hold) + 2.3s) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .hero-title:has(.sticker[data-moved]) .sticker-hint {
   opacity: 0;
