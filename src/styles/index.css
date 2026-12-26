@@ -244,9 +244,10 @@ img {
 
 .site-header {
   --bar: 48px;
+  --gap: 20px; /* air above the bar until the page moves */
   --ease-bar: cubic-bezier(0, 0, 0.2, 1);
   position: fixed;
-  top: 0;
+  top: var(--gap);
   inset-inline: 0;
   z-index: 50;
   width: 100%;
@@ -263,7 +264,7 @@ img {
     box-shadow 0.15s var(--ease-bar);
 }
 .site-header[data-scrolled] {
-  top: 8px;
+  --gap: 8px;
   width: calc(100% - 16px);
   max-width: 880px;
   border-color: var(--line-2);
@@ -542,12 +543,15 @@ img {
   .site-header,
   .site-header[data-scrolled] {
     --bar: 56px;
-    top: 0;
+    --gap: 14px;
     width: 100%;
     max-width: none;
     border-width: 0 0 1px;
     border-radius: 0;
     box-shadow: none;
+  }
+  .site-header[data-scrolled] {
+    --gap: 0px;
   }
   .site-header[data-scrolled] .site-header-inner {
     padding: 0 var(--pad);
@@ -558,7 +562,7 @@ img {
     position: absolute;
     top: 100%;
     inset-inline: 0;
-    height: calc(100dvh - var(--bar));
+    height: calc(100dvh - var(--bar) - var(--gap));
     margin: 0;
     padding: 16px var(--pad) 32px;
     overflow-y: auto;
@@ -955,7 +959,7 @@ img {
 
 .hero {
   position: relative;
-  padding: calc(64px + clamp(40px, 7vw, 88px)) var(--pad) clamp(48px, 7vw, 88px);
+  padding: calc(76px + clamp(40px, 7vw, 88px)) var(--pad) clamp(48px, 7vw, 88px);
 }
 .hero-guides i {
   position: absolute;
