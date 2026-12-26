@@ -38,7 +38,8 @@ npm run preview   # serve dist/
 | **All words, EN + AR** (identity, bio, projects, stack, socials, "soon" panels, UI strings) | `src/content/content.ts` |
 | Sections | `src/components/` (Hero, About, Projects, SecurityCorner, Stack, Closing) |
 | Styles and theme tokens | `src/styles/index.css` |
-| Portrait | `src/assets/portrait/fouad.avif` |
+| Emoji portrait beside the logo | `src/components/Avatar.tsx` |
+| Portrait photo (social preview image only) | `src/assets/portrait/fouad.avif` |
 | Screenshots | `src/assets/kanz/`, `src/assets/prompt/`, `src/assets/studio/`, `src/assets/assas/` |
 | Official "Built with" logos (drop-in) | `src/assets/logos/` — see the README there |
 | Social preview image | generated at build by `scripts/og.mjs` → `public/og-image.jpg` |
@@ -49,7 +50,7 @@ npm run preview   # serve dist/
 | Crossing tape before Contact | `src/components/Tape.tsx` (both bands share `src/lib/useScrollMarquee.ts`) |
 | Section sheets (rounded sheets that rise over each other) | `src/components/Sheet.tsx`, layout in `src/App.tsx`, styles under "Sheets" in `index.css` |
 | Menu transition (lime scribble that covers, jumps, wipes off) | `src/lib/wipe.ts` + `src/components/Wipe.tsx`; used by the header menu and the scroll index |
-| Mobile menu (folding card, rising links, two-line icon) | `src/components/Header.tsx`, styles under "Header" in `index.css` |
+| Menu (centred button; opens a card, or a full screen on phones) | `src/components/Header.tsx`, styles under "Header" in `index.css` |
 
 Change content only in `content.ts`; layout never needs touching.
 

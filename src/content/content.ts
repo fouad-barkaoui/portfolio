@@ -32,10 +32,6 @@ export const identity = {
     'I turn ideas into working products: fast, clean and <b>secure by default</b>.',
     'أحوّل الأفكار إلى منتجات تعمل فعلًا: بسرعة وإتقان، و<b>آمنة منذ البداية</b>.',
   ),
-  portraitAlt: l(
-    'Portrait of Fouad Barkaoui in a dark suit against a deep red wall',
-    'صورة شخصية لفؤاد البركاوي ببدلة داكنة أمام جدار أحمر',
-  ),
   roles: [
     l('Beginner SOC Analyst', 'محلّل SOC مبتدئ'),
     l('Fullstack Web Developer', 'مطوّر ويب متكامل'),

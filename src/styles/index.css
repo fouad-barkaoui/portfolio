@@ -280,7 +280,9 @@ img {
   }
 }
 .site-header-inner {
-  display: flex;
+  /* Equal side columns keep the menu button on the centre line. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   height: var(--bar);
@@ -293,11 +295,10 @@ img {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-self: start;
+  gap: 8px;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 600;
-  letter-spacing: -0.01em;
 }
 /* FB monogram (Logo.tsx): corner ticks close in like a scanner locking on. */
 .brand {
@@ -336,11 +337,60 @@ img {
   transform: scale(0.86);
   opacity: 0.95;
 }
-.nav {
-  margin-inline-start: auto;
+/* The portrait as an emoji (Avatar.tsx): head tilts and winks on hover. */
+.avatar {
+  display: block;
+  flex-shrink: 0;
+}
+.avatar-head {
+  transform-origin: 50px 74px;
+  transition: rotate 0.5s var(--ease-snap);
+}
+.avatar-wink {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 0.18s ease-out;
+}
+.brand:hover .avatar-head,
+.brand:focus-visible .avatar-head {
+  rotate: 7deg;
+}
+.brand:hover .avatar-wink,
+.brand:focus-visible .avatar-wink {
+  scale: 1 0.16;
+}
+
+/* One centred button; the links live in the card (wide) or full screen
+   (narrow) it opens. */
+.menu-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 36px;
+  min-width: 112px;
+  padding: 0 18px 0 15px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 650 15px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -12px rgb(0 0 0 / 0.55);
+  transition: scale 0.15s ease-out;
+}
+.menu-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.menu-btn:active {
+  scale: 0.96;
 }
 .nav ul {
-  display: flex;
+  display: grid;
   gap: 2px;
   margin: 0;
   padding: 0;
@@ -348,14 +398,14 @@ img {
 }
 .nav a {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  height: 34px;
-  padding: 0 12px;
+  height: 44px;
+  padding: 0 14px;
   border-radius: 8px;
   color: var(--muted);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 550;
   text-decoration: none;
   transition:
     color 0.15s ease,
@@ -367,6 +417,32 @@ img {
 }
 .nav a:hover {
   background: rgb(var(--tint) / 0.07);
+}
+@media (min-width: 861px) {
+  .nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    width: 264px;
+    padding: 8px;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: var(--bg-raised);
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.6);
+    translate: -50% -6px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s ease-out,
+      translate 0.2s var(--ease-out),
+      visibility 0s linear 0.15s;
+  }
+  .site-header[data-open] .nav {
+    translate: -50% 0;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
 }
 /* The label rolls up and a copy rolls in from below. */
 .roll {
@@ -389,15 +465,15 @@ img {
     translate: 0 0;
   }
 }
-/* A lime dot under the section you are reading. */
+/* A lime dot beside the section you are reading. */
 .nav a::after {
   content: '';
   position: absolute;
-  bottom: 2px;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
+  top: 50%;
+  inset-inline-end: 14px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
   border-radius: 50%;
   background: var(--accent);
   scale: 0;
@@ -412,8 +488,8 @@ img {
 .header-tools {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: 6px;
-  margin-inline-start: 6px;
 }
 .lang-btn {
   height: 34px;
@@ -458,9 +534,6 @@ img {
   height: 34px;
   border-radius: 8px;
 }
-.menu-btn {
-  display: none;
-}
 .nav-overlay {
   display: none;
 }
@@ -478,12 +551,6 @@ img {
   }
   .site-header[data-scrolled] .site-header-inner {
     padding: 0 var(--pad);
-  }
-  .menu-btn {
-    display: inline-grid;
-  }
-  .header-tools {
-    margin-inline-start: auto;
   }
   /* The menu: a full screen under the bar. The frost is .nav-overlay, a
      sibling of the header, so it blurs the page and not the bar's own frost. */
@@ -509,27 +576,13 @@ img {
     animation: nav-zoom 0.15s var(--ease-bar);
   }
   .nav ul {
-    display: grid;
     gap: 8px;
   }
   .nav a {
-    width: 100%;
-    height: 44px;
-    padding: 0 12px;
     color: var(--ink);
-    font-size: 17px;
   }
   .nav a[data-active] {
     background: rgb(var(--tint) / 0.05);
-  }
-  .nav a::after {
-    top: 50%;
-    bottom: auto;
-    left: auto;
-    inset-inline-end: 14px;
-    margin: -3px 0 0;
-    width: 6px;
-    height: 6px;
   }
   .nav-overlay {
     position: fixed;
@@ -556,6 +609,15 @@ img {
     transition: opacity 0.5s ease;
   }
 }
+/* Very small phones: the icon alone, so nothing touches. */
+@media (max-width: 349px) {
+  .menu-btn {
+    min-width: 44px;
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+}
 @keyframes nav-zoom {
   from {
     scale: 0.97;
@@ -564,6 +626,9 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .site-header,
   .site-header-inner,
+  .avatar-head,
+  .avatar-wink,
+  .menu-btn,
   .nav,
   .nav-overlay,
   .nav-overlay[data-open] {
@@ -902,31 +967,6 @@ img {
 [dir='rtl'] .hero-guides i {
   transform-origin: right center;
 }
-.hero-guides i.v {
-  inset-block: 0;
-  inset-inline: auto;
-  width: 1px;
-  height: auto;
-  background: repeating-linear-gradient(180deg, var(--line) 0 3px, transparent 3px 7px);
-  transform-origin: center top;
-}
-.hero-grid {
-  position: relative;
-  display: grid;
-  gap: clamp(36px, 6vw, 64px);
-  align-items: center;
-}
-@media (min-width: 960px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
-  }
-}
-@media (max-width: 959px) {
-  .hero-guides i.v {
-    display: none;
-  }
-}
-
 .hero-text {
   container-type: inline-size;
   min-width: 0;
@@ -1027,6 +1067,9 @@ img {
   background: #8a9a00;
 }
 
+.hero-title {
+  position: relative;
+}
 .hero-name {
   display: flex;
   flex-direction: column;
@@ -1039,7 +1082,7 @@ img {
 }
 @supports (font-size: 1cqi) {
   .hero-name {
-    font-size: min(96px, 14.6cqi);
+    font-size: min(136px, 14.6cqi);
   }
 }
 .hero-name .mask {
@@ -1191,77 +1234,6 @@ img {
   font-weight: 600;
 }
 
-/* Portrait */
-.hero-figure {
-  margin: 0;
-  justify-self: center;
-  width: min(100%, 400px);
-}
-.portrait-frame {
-  position: relative;
-  padding: 10px;
-  border: 1px dashed var(--line-2);
-}
-.portrait-clip {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 617 / 740;
-  background: #6d0f14;
-}
-.portrait-clip picture,
-.portrait-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.tick {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-color: var(--accent);
-  border-style: solid;
-  border-width: 0;
-}
-:root[data-theme='light'] .tick {
-  border-color: var(--ink);
-}
-.tick.tl {
-  top: -6px;
-  left: -6px;
-  border-top-width: 2px;
-  border-left-width: 2px;
-}
-.tick.tr {
-  top: -6px;
-  right: -6px;
-  border-top-width: 2px;
-  border-right-width: 2px;
-}
-.tick.bl {
-  bottom: -6px;
-  left: -6px;
-  border-bottom-width: 2px;
-  border-left-width: 2px;
-}
-.tick.br {
-  bottom: -6px;
-  right: -6px;
-  border-bottom-width: 2px;
-  border-right-width: 2px;
-}
-.fig-caption {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 12.5px;
-}
-.fig-caption > span {
-  color: var(--ink);
-  font-weight: 600;
-}
-
 /* Opening reveal — a lens with a chromatic rim rises from below the fold and
    opens until it uncovers the whole screen (after styles.refero.design).
    Pure CSS on a static element outside #root, so it plays on the prerendered
@@ -1321,21 +1293,8 @@ img {
 .intro [data-intro='guide'] {
   animation: draw-x 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
-.intro [data-intro='guide-v'] {
-  animation: draw-y 1.1s 0.05s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
 .intro [data-intro='name'] {
   animation: rise 1.15s calc(0.2s + var(--i, 0) * 0.09s) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-/* Wide screens only: on phones the portrait is the largest paint, so it
-   shows at once instead of waiting for the reveal. */
-@media (min-width: 960px) {
-  .intro [data-intro='portrait'] {
-    animation: unclip 1.3s 0.12s cubic-bezier(0.87, 0, 0.13, 1) both;
-  }
-  .intro [data-intro='portrait'] .portrait-img {
-    animation: settle 1.8s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
 }
 .intro [data-intro='fade'] {
   animation: fade-up 0.8s calc(0.7s + var(--i, 0) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -1345,27 +1304,9 @@ img {
     transform: scaleX(0);
   }
 }
-@keyframes draw-y {
-  from {
-    transform: scaleY(0);
-  }
-}
 @keyframes rise {
   from {
     transform: translateY(108%);
-  }
-}
-@keyframes unclip {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes settle {
-  from {
-    transform: scale(1.18);
   }
 }
 @keyframes fade-up {
@@ -4838,13 +4779,14 @@ html.is-locked {
 
 /* Placements. Offsets shrink on phones so nothing hangs off the screen. */
 /* Edge-hugging stickers never reach past the page padding on mid widths. */
+/* Beside the short first line of the name. */
 .stk-hero-nazar {
-  bottom: 34px;
-  inset-inline-end: max(-50px, calc(8px - var(--pad)));
+  top: -18px;
+  inset-inline-end: 0;
 }
 .stk-hero-spark {
-  top: -36px;
-  inset-inline-start: -36px;
+  top: -34px;
+  inset-inline-end: 112px;
 }
 .stk-facts {
   bottom: -34px;
@@ -4886,12 +4828,12 @@ html.is-locked {
 }
 @media (max-width: 639px) {
   .stk-hero-nazar {
-    bottom: 22px;
-    inset-inline-end: -14px;
+    top: -14px;
+    inset-inline-end: 0;
   }
   .stk-hero-spark {
-    top: -24px;
-    inset-inline-start: -10px;
+    top: -30px;
+    inset-inline-end: 66px;
   }
   .stk-facts {
     bottom: -26px;
@@ -4964,8 +4906,8 @@ html.is-locked {
 .sticker-hint {
   position: absolute;
   z-index: 5;
-  top: calc(100% + 16px);
-  inset-inline-end: 22px;
+  top: 96px;
+  inset-inline-end: 0;
   display: none;
   align-items: flex-end;
   gap: 2px;
@@ -4986,7 +4928,7 @@ html.is-locked {
 .intro .sticker-hint {
   animation: fade-up 0.8s 2.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.portrait-frame:has(.sticker[data-moved]) .sticker-hint {
+.hero-title:has(.sticker[data-moved]) .sticker-hint {
   opacity: 0;
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
@@ -5453,11 +5395,6 @@ html.is-locked {
       animation-timeline: view();
       animation-range: cover;
     }
-    .hero-figure {
-      animation: hero-drift linear both;
-      animation-timeline: view();
-      animation-range: exit;
-    }
     .tape-strip {
       animation: tape-tilt linear both;
       animation-timeline: view();
@@ -5477,12 +5414,6 @@ html.is-locked {
     translate: 0 48px;
   }
 }
-@keyframes hero-drift {
-  to {
-    translate: 0 72px;
-  }
-}
-
 /* Below-the-fold sections skip layout and paint until they near the
    viewport. Not where margin notes show — they sit outside the box. */
 @media (max-width: 1439px) {

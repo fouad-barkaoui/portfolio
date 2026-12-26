@@ -1,5 +1,5 @@
 import { FilePenLine, Menu, Moon, Sun, X } from 'lucide-react';
-import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { briefUi } from '@/content/brief';
 import { ui } from '@/content/content';
 import { openBrief } from '@/lib/brief';
@@ -7,6 +7,7 @@ import { useLang } from '@/lib/i18n';
 import { useTheme } from '@/lib/theme';
 import { lockScroll } from '@/lib/scroll';
 import { navigateTo } from '@/lib/wipe';
+import { Avatar } from './Avatar';
 import { Logo } from './Logo';
 
 const LINKS = [
@@ -23,6 +24,9 @@ export function Header(): JSX.Element {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+
+  const menu = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   // The bar condenses once the page moves; also tracks the section under it.
   useEffect(() => {
@@ -48,27 +52,31 @@ export function Header(): JSX.Element {
     };
   }, []);
 
-  // The open menu holds the page still.
-  useEffect(() => {
-    lockScroll(open);
-    return () => lockScroll(false);
-  }, [open]);
-
+  // Narrow screens: the menu fills the screen and holds the page still. Wide
+  // screens: it is a card under the button that a click elsewhere puts away.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    // The full-screen menu only exists on narrow screens (see index.css).
     const wide = window.matchMedia('(min-width: 861px)');
-    const onWide = (): void => {
-      if (wide.matches) setOpen(false);
+    const sync = (): void => lockScroll(!wide.matches);
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      trigger.current?.focus();
     };
+    const onOutside = (e: Event): void => {
+      if (wide.matches && !menu.current?.contains(e.target as Node)) setOpen(false);
+    };
+    sync();
+    wide.addEventListener('change', sync);
     window.addEventListener('keydown', onKey);
-    wide.addEventListener('change', onWide);
+    document.addEventListener('pointerdown', onOutside);
+    document.addEventListener('focusin', onOutside);
     return () => {
+      lockScroll(false);
+      wide.removeEventListener('change', sync);
       window.removeEventListener('keydown', onKey);
-      wide.removeEventListener('change', onWide);
+      document.removeEventListener('pointerdown', onOutside);
+      document.removeEventListener('focusin', onOutside);
     };
   }, [open]);
 
@@ -85,35 +93,49 @@ export function Header(): JSX.Element {
       <div className="site-header-inner">
         <a href="#top" className="brand" onClick={go('top')} aria-label={t(ui.home)}>
           <Logo size={32} />
+          <Avatar />
         </a>
 
-        <nav className="nav" aria-label={lang === 'ar' ? 'التنقّل الرئيسي' : 'Main'}>
-          <ul id="site-nav">
-            {LINKS.map((l, i) => (
-              <li key={l.id} style={{ '--i': i } as CSSProperties}>
-                <a href={`#${l.id}`} onClick={go(l.id)} data-active={active === l.id || undefined} aria-current={active === l.id ? 'location' : undefined}>
-                  <span className="roll">
-                    <span>{t(l.label)}</span>
-                    <span aria-hidden>{t(l.label)}</span>
-                  </span>
+        <div className="menu" ref={menu}>
+          <button
+            ref={trigger}
+            type="button"
+            className="menu-btn"
+            aria-expanded={open}
+            aria-controls="site-nav"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X size={17} strokeWidth={2} aria-hidden /> : <Menu size={17} strokeWidth={2} aria-hidden />}
+            {t(ui.menu)}
+          </button>
+          <nav className="nav" aria-label={lang === 'ar' ? 'التنقّل الرئيسي' : 'Main'}>
+            <ul id="site-nav">
+              {LINKS.map((l, i) => (
+                <li key={l.id} style={{ '--i': i } as CSSProperties}>
+                  <a href={`#${l.id}`} onClick={go(l.id)} data-active={active === l.id || undefined} aria-current={active === l.id ? 'location' : undefined}>
+                    <span className="roll">
+                      <span>{t(l.label)}</span>
+                      <span aria-hidden>{t(l.label)}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="nav-brief" style={{ '--i': LINKS.length } as CSSProperties}>
+                <a
+                  href="#brief"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setOpen(false);
+                    openBrief();
+                  }}
+                >
+                  <FilePenLine size={17} strokeWidth={1.9} aria-hidden />
+                  {t(briefUi.menu)}
                 </a>
               </li>
-            ))}
-            <li className="nav-brief" style={{ '--i': LINKS.length } as CSSProperties}>
-              <a
-                href="#brief"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setOpen(false);
-                  openBrief();
-                }}
-              >
-                <FilePenLine size={17} strokeWidth={1.9} aria-hidden />
-                {t(briefUi.menu)}
-              </a>
-            </li>
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        </div>
 
         <div className="header-tools">
           <button type="button" className="lang-btn" onClick={toggleLang} title={t(ui.langSwitchAria)}>
@@ -140,16 +162,6 @@ export function Header(): JSX.Element {
             <FilePenLine size={15} strokeWidth={2} aria-hidden />
             {t(briefUi.menu)}
           </a>
-          <button
-            type="button"
-            className="icon-btn menu-btn"
-            aria-expanded={open}
-            aria-controls="site-nav"
-            aria-label={open ? t(ui.close) : t(ui.menu)}
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? <X size={18} strokeWidth={2} aria-hidden /> : <Menu size={18} strokeWidth={2} aria-hidden />}
-          </button>
         </div>
       </div>
     </header>
