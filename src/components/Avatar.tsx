@@ -1,6 +1,6 @@
 /**
  * Fouad as an emoji: a flat drawing after his portrait (short curls, dark
- * suit, the red wall), sized to sit beside the FB mark in the header. The head
+ * suit, the red wall), the site's logo in the header. The head
  * pops out of the disc, and he winks on hover (see .avatar in index.css).
  */
 export function Avatar({ size = 38 }: { size?: number }): JSX.Element {

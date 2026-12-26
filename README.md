@@ -38,7 +38,7 @@ npm run preview   # serve dist/
 | **All words, EN + AR** (identity, bio, projects, stack, socials, "soon" panels, UI strings) | `src/content/content.ts` |
 | Sections | `src/components/` (Hero, About, Projects, SecurityCorner, Stack, Closing) |
 | Styles and theme tokens | `src/styles/index.css` |
-| Emoji portrait beside the logo | `src/components/Avatar.tsx` |
+| Header logo (emoji portrait) | `src/components/Avatar.tsx` |
 | Portrait photo (social preview image only) | `src/assets/portrait/fouad.avif` |
 | Screenshots | `src/assets/kanz/`, `src/assets/prompt/`, `src/assets/studio/`, `src/assets/assas/` |
 | Official "Built with" logos (drop-in) | `src/assets/logos/` — see the README there |

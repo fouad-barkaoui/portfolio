@@ -8,7 +8,6 @@ import { useTheme } from '@/lib/theme';
 import { lockScroll } from '@/lib/scroll';
 import { navigateTo } from '@/lib/wipe';
 import { Avatar } from './Avatar';
-import { Logo } from './Logo';
 
 const LINKS = [
   { id: 'about', label: ui.nav.about },
@@ -92,8 +91,7 @@ export function Header(): JSX.Element {
     <header className="site-header" data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className="site-header-inner">
         <a href="#top" className="brand" onClick={go('top')} aria-label={t(ui.home)}>
-          <Logo size={32} />
-          <Avatar />
+          <Avatar size={42} />
         </a>
 
         <div className="menu" ref={menu}>
