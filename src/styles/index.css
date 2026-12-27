@@ -1195,10 +1195,11 @@ img {
   font-weight: 600;
 }
 
-/* Opening quote — the first thing on screen. A poster: three lines cut to one
-   width, each rising out of its own edge, then signed underneath. Static HTML
-   in index.html, so it paints before any script; the rest of the intro waits
-   --hold for it. A click, key or scroll skips it (lib/quote.ts). */
+/* Opening quote — the first thing on screen: the motto's lime sheet, filling
+   the window and signed underneath. Static HTML in index.html, so it paints
+   before any script; the look comes from the .motto rules, only the layout and
+   timing live here. The rest of the intro waits --hold for it. A click, key or
+   scroll skips it (lib/quote.ts). */
 .intro {
   --hold: 4.3s;
 }
@@ -1206,85 +1207,59 @@ img {
   display: none;
 }
 .intro .quote {
-  --w: min(84vw, 96vh, 1040px);
   position: fixed;
   inset: 0;
   z-index: 1001;
-  display: grid;
-  place-content: center;
-  background: #0b0c10;
-  color: #f4f4ef;
+  display: block;
+  background:
+    radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.4px) 0 0 / 26px 26px,
+    var(--sheet-bg);
   cursor: pointer;
   animation: quote-out 0.45s calc(var(--hold) - 0.35s) ease-out both;
 }
-html:lang(ar).intro .quote {
-  --w: min(84vw, 74vh, 860px);
+.quote .frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-inline: var(--pad);
+  container-type: inline-size;
 }
-:root[data-theme='light'].intro .quote {
-  background: #e4f222;
-  color: #0b0c10;
-}
-.quote p {
+.quote .motto {
   display: none;
-  width: var(--w);
-  margin: 0;
-  font-family: 'Anton', var(--font-display);
-  text-transform: uppercase;
 }
-.quote p:lang(ar) {
-  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
-  font-weight: 700;
+html:lang(en) .quote .motto:lang(en),
+html:lang(ar) .quote .motto:lang(ar) {
+  display: flex;
 }
-html:lang(en) .quote p:lang(en),
-html:lang(ar) .quote p:lang(ar) {
-  display: block;
+.quote .motto-lead {
+  animation: reveal-up 0.7s 0.1s var(--ease-out) backwards;
 }
-/* --fit: the size that makes this line exactly --w wide (measured). */
-.quote-l {
-  display: block;
-  overflow: hidden;
-  overflow: clip;
-  overflow-clip-margin: 0.02em;
-  font-size: calc(var(--w) * var(--fit));
-  line-height: 1.12;
-  white-space: nowrap;
+.quote .motto-sel {
+  animation: reveal-select 1s 0.3s cubic-bezier(0.65, 0, 0.35, 1) backwards;
 }
-.quote p:lang(ar) .quote-l {
-  line-height: 1.5;
+[dir='rtl'] .quote .motto-sel {
+  animation-name: reveal-select-rtl;
 }
-.quote-l > span {
-  display: inline-block;
-  animation: quote-line 0.85s calc(0.1s + var(--i) * 0.16s) cubic-bezier(0.16, 1, 0.3, 1) both;
+.quote .sticker-body {
+  animation: sticker-slap 0.72s 0.75s cubic-bezier(0.3, 0.7, 0.4, 1) backwards;
 }
-.quote-l:last-child {
-  color: #e4f222;
+.intro .quote .motto-sparks svg {
+  animation:
+    reveal-pop 0.5s calc(1.15s + var(--i, 0) * 0.12s) cubic-bezier(0.3, 1.6, 0.5, 1) backwards,
+    twinkle 3.2s 1.9s ease-in-out infinite;
 }
-:root[data-theme='light'] .quote-l:last-child {
-  color: inherit;
+.quote .motto-sparks .is-b {
+  --i: 1;
 }
-.quote p:lang(en) .quote-l:nth-child(1) {
-  --fit: 0.2248;
-}
-.quote p:lang(en) .quote-l:nth-child(2) {
-  --fit: 0.2245;
-}
-.quote p:lang(en) .quote-l:nth-child(3) {
-  --fit: 0.1726;
-}
-.quote p:lang(ar) .quote-l:nth-child(1) {
-  --fit: 0.1773;
-}
-.quote p:lang(ar) .quote-l:nth-child(2) {
-  --fit: 0.2144;
-}
-.quote p:lang(ar) .quote-l:nth-child(3) {
-  --fit: 0.1962;
+.quote .motto-sparks .is-c {
+  --i: 2;
 }
 .quote .signature {
   --wait: 1.25s;
-  justify-self: end;
-  width: calc(var(--w) * 0.62);
-  margin-top: calc(var(--w) * 0.035);
+  align-self: center;
+  width: min(68cqi, 58vh, 440px);
+  margin-top: clamp(20px, 7vh, 64px);
 }
 .intro .quote .signature mask path {
   animation: sign var(--dur) calc(var(--wait) + var(--at)) var(--pen) both;
@@ -1311,11 +1286,6 @@ html:lang(ar) .quote p:lang(ar) {
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes quote-line {
-  from {
-    transform: translateY(112%);
   }
 }
 @keyframes quote-out {
@@ -5447,7 +5417,7 @@ html.is-locked {
   --sheet-bg: var(--bg-raised);
 }
 /* The motto gets the loud sheet: lime, ink-black type. */
-.sheet[data-tone='lime'] {
+:is(.sheet, .quote)[data-tone='lime'] {
   --sheet-bg: var(--accent);
   --dot: rgb(6 7 11 / 0.13);
   --ink: #06070b;
@@ -5460,19 +5430,19 @@ html.is-locked {
   color: #06070b;
   box-shadow: 0 -30px 60px -34px rgb(0 0 0 / 0.7);
 }
-.sheet[data-tone='lime'] .frame {
+:is(.sheet, .quote)[data-tone='lime'] .frame {
   border-inline-color: rgb(6 7 11 / 0.22);
 }
-.sheet[data-tone='lime'] .motto-sel {
+:is(.sheet, .quote)[data-tone='lime'] .motto-sel {
   background: #06070b;
   color: var(--accent);
   box-shadow: none;
 }
-.sheet[data-tone='lime'] .motto-handle {
+:is(.sheet, .quote)[data-tone='lime'] .motto-handle {
   background: #06070b;
   box-shadow: 0 0 0 3px var(--accent);
 }
-.sheet[data-tone='lime'] .motto-sparks svg {
+:is(.sheet, .quote)[data-tone='lime'] .motto-sparks svg {
   filter: none;
 }
 /* Dims the sheet as the next one covers it (driven below). */

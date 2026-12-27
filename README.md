@@ -54,7 +54,7 @@ npm run preview   # serve dist/
 | Signature (opening quote) | ink and pen path in `src/assets/brand/signature.json`, drawn by `vite.config.ts`, styles under "Signature" in `index.css` |
 | Stack keyboard | `src/components/Stack.tsx` (icons by name at the top), styles under `.kb` in `index.css` |
 | Favicon | `public/favicon.svg`; `.ico` and the home-screen icon are generated from it by `scripts/og.mjs` |
-| Opening quote (before the page is revealed) | text in `index.html`, styles under "Opening quote" in `index.css`, skip in `src/lib/quote.ts` |
+| Opening quote (before the page is revealed) | markup in `index.html`, a copy of `Motto` in `Closing.tsx` that shares its `.motto` styles (change the text in both), layout and timing under "Opening quote" in `index.css`, skip in `src/lib/quote.ts` |
 | Footer (contact row, the name cut off by the page edge) | `src/components/Closing.tsx`, styles under "Footer" in `index.css` |
 | Menu (centred button; opens a card, or a full screen on phones) | `src/components/Header.tsx`, styles under "Header" in `index.css` |
 
