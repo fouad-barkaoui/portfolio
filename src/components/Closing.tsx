@@ -267,7 +267,7 @@ export function Contact(): JSX.Element {
 const KANZ_URL = projects.find((p) => p.id === 'kanz')?.url;
 
 /** The page's sections, top floor first: the stops on the way up. */
-const FLOORS = [ui.nav.about, ui.nav.work, ui.nav.security, ui.nav.stack, ui.nav.contact];
+const FLOORS = [ui.nav.about, ui.nav.work, ui.nav.security, ui.nav.log, ui.nav.stack, ui.nav.contact];
 
 /**
  * Back to top as a lift: the emoji waits on the bottom floor, climbs a little

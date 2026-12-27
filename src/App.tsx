@@ -7,6 +7,7 @@ import { Contact, Footer, Motto, SoonPanels } from './components/Closing';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Hatch, Rule } from './components/primitives';
+import { LearningLog } from './components/LearningLog';
 import { Projects } from './components/Projects';
 import { ScrollIndex } from './components/ScrollIndex';
 import { SecurityCorner } from './components/SecurityCorner';
@@ -79,6 +80,8 @@ function Page(): JSX.Element {
           <SecurityCorner />
         </Sheet>
         <Sheet>
+          <LearningLog />
+          <Hatch />
           <Stack />
           <Hatch />
           <BuiltWith />

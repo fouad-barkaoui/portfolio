@@ -12,7 +12,7 @@ export type Lang = 'en' | 'ar';
 /** A string in both languages. */
 export type L = Readonly<Record<Lang, string>>;
 
-const l = (en: string, ar: string): L => ({ en, ar });
+export const l = (en: string, ar: string): L => ({ en, ar });
 
 /* ── Identity ─────────────────────────────────────────────────────────── */
 
@@ -671,6 +671,7 @@ export const ui = {
     about: l('About', 'نبذة'),
     work: l('Work', 'المشاريع'),
     security: l('Security', 'الأمن'),
+    log: l('Learning log', 'سجل التعلّم'),
     stack: l('Stack', 'الأدوات'),
     contact: l('Contact', 'تواصل'),
   },
@@ -699,6 +700,7 @@ export const ui = {
     basics: l('the basics', 'الأساسيات'),
     building: l("what I'm building", 'ما أبنيه الآن'),
     practise: l('what I practise', 'ما أتدرّب عليه'),
+    log: l('drag the ruler', 'اسحب المسطرة'),
     tools: l('my daily tools', 'أدواتي اليومية'),
     thanks: l('big thanks', 'شكرًا جزيلًا'),
     worked: l("where I've worked", 'أين عملت'),
@@ -714,6 +716,8 @@ export const ui = {
       'What I practise: a learning path and hands-on labs. These are not job titles.',
       'ما أتدرّب عليه: مسار تعلّم ومختبرات تطبيقية، لا مسمّيات وظيفية.',
     ),
+    log: l('Learning log', 'سجل التعلّم'),
+    logSub: l('What I built and practised, day by day.', 'ما بنيته وتدرّبت عليه، يومًا بيوم.'),
     stack: l('Stack', 'الأدوات والتقنيات'),
     builtWith: l('Built with', 'بُني باستخدام'),
     builtWithSub: l('The tools, platforms and frameworks behind my work.', 'الأدوات والمنصّات والأُطر التي يقوم عليها عملي.'),
@@ -797,6 +801,11 @@ export const ui = {
     progress: l('Reading progress', 'تقدّم القراءة'),
     top: l('Back to top', 'العودة إلى الأعلى'),
     current: l('current section', 'القسم الحالي'),
+  },
+  log: {
+    prev: l('Earlier entry', 'المدخل السابق'),
+    next: l('Later entry', 'المدخل التالي'),
+    ruler: l('Log entries by date', 'مدخلات السجل حسب التاريخ'),
   },
   footer: {
     rights: l('All rights reserved', 'جميع الحقوق محفوظة'),

@@ -1,7 +1,7 @@
-// Builds public/og-image.jpg (1200×630) and public/apple-touch-icon.png at
+// Builds public/og-image.jpg (1200×630), favicon.ico and apple-touch-icon.png at
 // build time from the portrait, the FB mark and the site's own fonts. Text is converted to outlines with fontkit, so the
 // image looks the same on any machine, with or without fonts installed.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as fontkit from 'fontkit';
 import sharp from 'sharp';
@@ -103,10 +103,32 @@ await sharp(Buffer.from(svg))
 
 console.log('og-image.jpg written');
 
-// Home-screen icon: the full mark on a square tile (iOS rounds the corners).
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="-6 -6 76 76">
-<rect x="-6" y="-6" width="76" height="76" fill="${lime}"/>
-<path d="${mark.ticks}" fill="none" stroke="#06070b" stroke-width="2.6" stroke-linecap="square" opacity="0.55"/>
-<path d="${mark.letters}" fill="#06070b"/></svg>`;
-await sharp(Buffer.from(icon)).png({ compressionLevel: 9 }).toFile(resolve('public/apple-touch-icon.png'));
-console.log('apple-touch-icon.png written');
+// Icons, all from public/favicon.svg (the emoji logo).
+const face = readFileSync(resolve('public/favicon.svg'));
+const png = (size) => sharp(face, { density: (72 * size * 4) / 92 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+
+// favicon.ico for browsers and crawlers that ask for it: PNGs in an ICO box.
+const sizes = [16, 32, 48];
+const pngs = await Promise.all(sizes.map(png));
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(1, 2);
+head.writeUInt16LE(sizes.length, 4);
+let offset = head.length;
+sizes.forEach((size, i) => {
+  const at = 6 + 16 * i;
+  head.writeUInt8(size, at);
+  head.writeUInt8(size, at + 1);
+  head.writeUInt16LE(1, at + 4);
+  head.writeUInt16LE(32, at + 6);
+  head.writeUInt32LE(pngs[i].length, at + 8);
+  head.writeUInt32LE(offset, at + 12);
+  offset += pngs[i].length;
+});
+writeFileSync(resolve('public/favicon.ico'), Buffer.concat([head, ...pngs]));
+
+// Home-screen icon: a full square (iOS rounds the corners and has no transparency).
+await sharp({ create: { width: 180, height: 180, channels: 3, background: '#c2202b' } })
+  .composite([{ input: await png(170), left: 5, top: 10 }])
+  .png({ compressionLevel: 9 })
+  .toFile(resolve('public/apple-touch-icon.png'));
+console.log('favicon.ico and apple-touch-icon.png written');
