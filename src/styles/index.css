@@ -2702,7 +2702,13 @@ html:lang(ar) .quote p:lang(ar) {
     gap: 0 20px;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 1060px) {
+  .key {
+    padding: 12px 9px;
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 759px) {
   .kb {
     padding: 10px;
     border-radius: 22px;
@@ -2719,10 +2725,10 @@ html:lang(ar) .quote p:lang(ar) {
   }
   .key {
     height: 88px;
-    padding: 11px 8px 9px;
+    padding: 11px 6px 9px 7px;
     border-radius: 11px;
-    font-size: 12.5px;
-    letter-spacing: -0.01em;
+    font-size: 12px;
+    letter-spacing: -0.015em;
   }
   .key-icon {
     width: 26px;
