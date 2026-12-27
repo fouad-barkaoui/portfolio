@@ -1,5 +1,5 @@
 /** How long the opening quote holds the screen; matches --hold in index.css. */
-export const QUOTE_MS = 4400;
+export const QUOTE_MS = 4600;
 
 /** A click, key, scroll or swipe during the opening quote goes straight to the page. */
 export function skippableQuote(): void {

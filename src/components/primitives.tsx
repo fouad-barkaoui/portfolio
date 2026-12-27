@@ -2,7 +2,7 @@ import { Check, Copy } from 'lucide-react';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { identity, ui, type L } from '@/content/content';
 import { useLang } from '@/lib/i18n';
-import { describeGap, tzOffsetMinutes, useNow } from '@/lib/time';
+import { useNow } from '@/lib/time';
 
 /** Dashed rule across the page with plus marks where it meets the frame. */
 export function Rule(): JSX.Element {
@@ -90,7 +90,7 @@ export function SectionHead({
   );
 }
 
-/** Live Morocco time with the gap to the visitor's own clock. */
+/** Live Morocco time. */
 export function LocalTime({ compact = false }: { compact?: boolean }): JSX.Element {
   const { t, lang } = useLang();
   const now = useNow();
@@ -102,7 +102,6 @@ export function LocalTime({ compact = false }: { compact?: boolean }): JSX.Eleme
     minute: '2-digit',
     numberingSystem: 'latn',
   });
-  const gap = now ? describeGap(tzOffsetMinutes(identity.timeZone, now), -now.getTimezoneOffset(), lang) : '';
   return (
     <span className="localtime">
       <span className="live-dot" aria-hidden />
@@ -110,9 +109,6 @@ export function LocalTime({ compact = false }: { compact?: boolean }): JSX.Eleme
       <time className="mono">
         {time}
       </time>
-      <span className="localtime-gap">
-        · {gap}
-      </span>
       <span className="sr-only">{t(ui.inMorocco)}</span>
     </span>
   );

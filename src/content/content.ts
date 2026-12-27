@@ -688,11 +688,6 @@ export const ui = {
     afternoon: l('Good afternoon', 'طاب يومك'),
     evening: l('Good evening', 'مساء الخير'),
   },
-  gap: {
-    same: l('same time as you', 'نفس توقيتك'),
-    ahead: l('{amount} ahead of you', 'متقدّم عنك بـ{amount}'),
-    behind: l('{amount} behind you', 'متأخّر عنك بـ{amount}'),
-  },
   inMorocco: l('in Morocco', 'في المغرب'),
   localTime: l('Local time', 'التوقيت المحلي'),
   notes: {
@@ -719,6 +714,7 @@ export const ui = {
     log: l('Learning log', 'سجل التعلّم'),
     logSub: l('The projects I created, and the technologies behind each one.', 'المشاريع التي أنشأتها، والتقنيات وراء كل منها.'),
     stack: l('Stack', 'الأدوات والتقنيات'),
+    stackSub: l('Press a key to see where I use it, or pick a project to see what runs it.', 'اضغط مفتاحًا لترى أين أستخدمه، أو اختر مشروعًا لترى ما يشغّله.'),
     builtWith: l('Built with', 'بُني باستخدام'),
     builtWithSub: l('The tools, platforms and frameworks behind my work.', 'الأدوات والمنصّات والأُطر التي يقوم عليها عملي.'),
     experience: l('Experience', 'الخبرة'),
@@ -775,7 +771,6 @@ export const ui = {
     inProgress: l('In progress', 'قيد الإعداد'),
   },
   attackCaption: l('The 14 ATT&CK Enterprise tactics, the map I learn to place activity on.', 'تكتيكات ATT&CK الأربعة عشر للمؤسسات، الخريطة التي أتعلّم وضع النشاط عليها.'),
-  usedIn: l('used in', 'استُخدم في'),
   hire: {
     badge: l('Open to work', 'متاح للعمل'),
     badgeRoles: l('SOC analyst & fullstack roles', 'أدوار محلّل SOC والتطوير المتكامل'),
@@ -801,6 +796,12 @@ export const ui = {
     progress: l('Reading progress', 'تقدّم القراءة'),
     top: l('Back to top', 'العودة إلى الأعلى'),
     current: l('current section', 'القسم الحالي'),
+  },
+  stack: {
+    runsIn: l('Runs in', 'يعمل في'),
+    toolkit: l('Part of my toolkit', 'ضمن أدواتي'),
+    byProject: l('By project', 'حسب المشروع'),
+    byGroup: l('By type', 'حسب النوع'),
   },
   log: {
     prev: l('Earlier entry', 'المدخل السابق'),

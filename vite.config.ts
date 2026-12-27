@@ -10,8 +10,18 @@ import { fileURLToPath, URL } from 'node:url';
 process.env.VITE_SITE_URL ??= 'https://fouad-barkaoui.vercel.app';
 
 // The opening quote is static HTML; it draws the same signature as the footer.
-const signature = JSON.parse(readFileSync(new URL('./src/assets/brand/signature.json', import.meta.url), 'utf8')) as { viewBox: string; strokes: string[] };
-const signatureSvg = `<svg class="signature" viewBox="${signature.viewBox}">${signature.strokes.map((d) => `<path pathLength="1" d="${d}" />`).join('')}</svg>`;
+const signature = JSON.parse(readFileSync(new URL('./src/assets/brand/signature.json', import.meta.url), 'utf8')) as {
+  viewBox: string;
+  ink: string[];
+  pen: { d: string; at: number; dur: number; ease: string; start: number }[];
+};
+const signatureSvg = [
+  `<svg class="signature" viewBox="${signature.viewBox}"><mask id="sign-quote" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="190">`,
+  ...signature.pen.map((s) => `<path pathLength="1" d="${s.d}" style="--at:${s.at}s;--dur:${s.dur}s;--pen:${s.ease};--start:${s.start}" />`),
+  '</mask><g mask="url(#sign-quote)">',
+  ...signature.ink.map((d) => `<path d="${d}" />`),
+  '</g></svg>',
+].join('');
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), imagetools(), { name: 'quote-signature', transformIndexHtml: (html: string) => html.replace('<!--signature-->', signatureSvg) }],

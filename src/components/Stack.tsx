@@ -1,13 +1,35 @@
-import { ArrowUpRight } from 'lucide-react';
-import { siClaude, siClaudecode, siGithub, siSupabase, siVercel, type SimpleIcon } from 'simple-icons';
-import { builtWith, projects, stack, ui } from '@/content/content';
+import { ArrowUpRight, Braces, Database, Flame, HardDrive, Radar, ScanEye, SquareTerminal, type LucideIcon } from 'lucide-react';
+import {
+  siClaude,
+  siClaudecode,
+  siDocker,
+  siElastic,
+  siFastapi,
+  siGit,
+  siGithub,
+  siJavascript,
+  siKalilinux,
+  siKibana,
+  siLatex,
+  siOllama,
+  siOpensearch,
+  siPostgresql,
+  siPython,
+  siReact,
+  siSupabase,
+  siTailwindcss,
+  siThreedotjs,
+  siTypescript,
+  siVercel,
+  siVite,
+  type SimpleIcon,
+} from 'simple-icons';
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { builtWith, projects, stack, ui, type Project } from '@/content/content';
 import { useLang } from '@/lib/i18n';
 import { scrollToId } from '@/lib/scroll';
-import type { CSSProperties } from 'react';
 import { Note, SectionHead } from './primitives';
 import { Sticker } from './Sticker';
-
-const NAMES = Object.fromEntries(projects.map((p) => [p.id, p.name]));
 
 /**
  * Official logo files dropped into src/assets/logos/<slug>.svg are picked up at
@@ -33,48 +55,188 @@ function markColor(hex: string): string | undefined {
   return luma < 48 ? undefined : `#${hex}`;
 }
 
+/** Brand marks from Simple Icons, one colour, by stack name. */
+const KEY_MARKS: Readonly<Record<string, SimpleIcon | undefined>> = {
+  'ELK Stack': siElastic,
+  OpenSearch: siOpensearch,
+  Kibana: siKibana,
+  Python: siPython,
+  TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  React: siReact,
+  Vite: siVite,
+  'Tailwind CSS': siTailwindcss,
+  'Three.js': siThreedotjs,
+  FastAPI: siFastapi,
+  Supabase: siSupabase,
+  PostgreSQL: siPostgresql,
+  'Kali Linux': siKalilinux,
+  Docker: siDocker,
+  Git: siGit,
+  GitHub: siGithub,
+  Vercel: siVercel,
+  Ollama: siOllama,
+  LaTeX: siLatex,
+  Claude: siClaude,
+};
+/** Plain symbols for what has no brand mark (practices, or not in the set). */
+const KEY_SYMBOLS: Readonly<Record<string, LucideIcon | undefined>> = {
+  'Threat intel (CTI)': Radar,
+  OSINT: ScanEye,
+  Firecrawl: Flame,
+  PowerShell: SquareTerminal,
+  SQL: Database,
+  'REST APIs': Braces,
+  IndexedDB: HardDrive,
+};
+
+const KEYS = stack.flatMap((g) => g.items.map((it) => ({ ...it, group: g })));
+const START = Math.max(0, KEYS.findIndex((k) => k.name === 'Python'));
+
+function KeyIcon({ name }: { name: string }): JSX.Element {
+  const mark = KEY_MARKS[name];
+  const Symbol = KEY_SYMBOLS[name] ?? Braces;
+  return mark ? (
+    <svg className="key-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden focusable="false">
+      <path d={mark.path} />
+    </svg>
+  ) : (
+    <Symbol className="key-icon" strokeWidth={1.9} aria-hidden />
+  );
+}
+
+/**
+ * The stack as a keyboard: one cap per technology, coloured by group. The
+ * screen shows the pressed key (hover previews it) and the projects it runs
+ * in; picking a project or a group leaves only its keys up.
+ */
 export function Stack(): JSX.Element {
   const { t } = useLang();
+  const [pressed, setPressed] = useState(START);
+  const [peek, setPeek] = useState<number | null>(null);
+  const [filter, setFilter] = useState<string | null>(null);
+  const board = useRef<HTMLUListElement>(null);
+
+  const shown = KEYS[peek ?? pressed]!;
+  const used = projects.filter((p) => shown.usedIn?.includes(p.id));
+  const matches = (k: (typeof KEYS)[number]): boolean => filter === null || k.group.id === filter || Boolean(k.usedIn?.includes(filter as Project['id']));
+
+  const pick = (id: string): void => {
+    const next = filter === id ? null : id;
+    setFilter(next);
+    if (next === null) return;
+    const first = KEYS.findIndex((k) => k.group.id === next || k.usedIn?.includes(next as Project['id']));
+    if (first >= 0) setPressed(first);
+  };
+
+  // One tab stop for the whole board; the arrows move inside it.
+  const onKeyDown = (e: KeyboardEvent<HTMLUListElement>): void => {
+    const rtl = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const cols = board.current ? getComputedStyle(board.current).gridTemplateColumns.split(' ').length : 1;
+    const step: Record<string, number> = { ArrowRight: rtl, ArrowLeft: -rtl, ArrowDown: cols, ArrowUp: -cols, Home: -pressed, End: KEYS.length - 1 - pressed };
+    const by = step[e.key];
+    if (by === undefined) return;
+    e.preventDefault();
+    const next = pressed + by;
+    if (next < 0 || next >= KEYS.length) return;
+    setPeek(null);
+    setPressed(next);
+    board.current?.querySelectorAll<HTMLButtonElement>('.key')[next]?.focus();
+  };
+
   return (
     <section id="stack" className="section" aria-labelledby="stack-title">
       <SectionHead
         id="stack-title"
         note={ui.notes.tools}
         title={ui.section.stack}
+        count={KEYS.length}
+        sub={ui.section.stackSub}
         sticker={<Sticker name="pip-headphones" size={84} rot={-7} drift={-18} float />}
       />
-      <dl className="stack">
-        {stack.map((g) => (
-          <div key={g.id} className="stack-row">
-            <dt className="mono" data-reveal="up">
-              {t(g.group)}
-            </dt>
-            <dd>
-              <ul>
-                {g.items.map((it, k) => (
-                  <li key={it.name} className="chip" data-reveal="pop" style={{ '--k': k + 1 } as CSSProperties}>
-                    <span>{it.label ? t(it.label) : it.name}</span>
-                    {it.usedIn?.map((pid) => (
+
+      <div className="kb" data-reveal="up">
+        <div className="kb-screen" data-group={shown.group.id}>
+          <span className="kb-tile" aria-hidden>
+            <KeyIcon name={shown.name} />
+          </span>
+          <div className="kb-read" aria-live="polite">
+            <p className="kb-group">{t(shown.group.group)}</p>
+            <p className="kb-name">{shown.label ? t(shown.label) : shown.name}</p>
+          </div>
+          <div className="kb-used">
+            {used.length ? (
+              <>
+                <p>{t(ui.stack.runsIn)}</p>
+                <ul>
+                  {used.map((p) => (
+                    <li key={p.id}>
                       <a
-                        key={pid}
                         href="#work"
-                        className="chip-link mono"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToId(`case-${pid}`);
+                          scrollToId(`case-${p.id}`);
                         }}
-                        aria-label={`${it.name}: ${t(ui.usedIn)} ${NAMES[pid]}`}
                       >
-                        {NAMES[pid]}
+                        {p.name}
+                        <ArrowUpRight className="flip-rtl" size={15} strokeWidth={2.2} aria-hidden />
                       </a>
-                    ))}
-                  </li>
-                ))}
-              </ul>
-            </dd>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p>{t(ui.stack.toolkit)}</p>
+            )}
           </div>
-        ))}
-      </dl>
+        </div>
+
+        <ul ref={board} className="kb-keys" onKeyDown={onKeyDown} onPointerLeave={() => setPeek(null)}>
+          {KEYS.map((k, i) => (
+            <li key={k.name}>
+              <button
+                type="button"
+                className="key"
+                data-group={k.group.id}
+                data-down={i === pressed || undefined}
+                data-off={!matches(k) || undefined}
+                aria-pressed={i === pressed}
+                tabIndex={i === pressed ? 0 : -1}
+                onClick={() => {
+                  setPeek(null);
+                  setPressed(i);
+                }}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setPeek(i);
+                }}
+              >
+                <KeyIcon name={k.name} />
+                <span>{k.label ? t(k.label) : k.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="kb-filters">
+          <div role="group" aria-label={t(ui.stack.byProject)}>
+            <span>{t(ui.stack.byProject)}</span>
+            {projects.map((p) => (
+              <button key={p.id} type="button" className="kb-filter" aria-pressed={filter === p.id} onClick={() => pick(p.id)}>
+                {p.name}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label={t(ui.stack.byGroup)}>
+            <span>{t(ui.stack.byGroup)}</span>
+            {stack.map((g) => (
+              <button key={g.id} type="button" className="kb-filter" data-group={g.id} aria-pressed={filter === g.id} onClick={() => pick(g.id)}>
+                <i aria-hidden />
+                {t(g.group)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

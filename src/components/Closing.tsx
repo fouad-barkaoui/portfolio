@@ -371,9 +371,8 @@ export function Footer(): JSX.Element {
           <div className="footer-id">
             <div className="footer-brand">
               <Avatar size={76} />
-              <p className="footer-name">{t(identity.nameLocal)}</p>
+              <Signature />
             </div>
-            <Signature />
             <nav className="footer-links" aria-label={t(ui.footer.links)}>
               <ul>
                 <li>
