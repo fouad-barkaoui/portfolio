@@ -1,102 +1,98 @@
-import { l, type L } from './content';
+import { l, projects, type L, type Project } from './content';
 
 /**
- * The learning log. To add a day, copy a block to the END of the list and
- * change it: the ruler, the numbering and the counts follow by themselves.
- * Keep the dates in order, one entry per day.
+ * The learning log: one entry per project, with what it is built with.
+ * To add one, copy a block to the END of the list and change it; the ruler,
+ * the numbering and the count follow by themselves. Keep the dates in order.
+ *
+ * date     '2026-11' for a month, or '2026-11-04' for an exact day.
+ * project  the id of a case study in content.ts: name, status, technologies
+ *          and live link all come from there, so they are written only once.
+ * For something without a case study, give `name`, `tech` and `url` instead.
  * In a line, `backticks` make a code chip and [text](https://…) makes a link.
  */
-export type LogKind = 'build' | 'security' | 'design';
-
-export interface LogEntry {
-  /** YYYY-MM-DD */
+interface LogItem {
   date: string;
-  kind: LogKind;
-  title: L;
+  project?: Project['id'];
+  name?: L;
+  tech?: readonly string[];
+  url?: string;
+  status?: Project['status'];
   lines: readonly L[];
 }
 
-export const logKinds: Record<LogKind, L> = {
-  build: l('Build', 'بناء'),
-  security: l('Security', 'أمن'),
-  design: l('Design', 'تصميم'),
-};
+export interface LogEntry {
+  date: string;
+  project?: Project['id'];
+  name: L;
+  tech: readonly string[];
+  url?: string;
+  status: Project['status'];
+  lines: readonly L[];
+}
 
-export const log: readonly LogEntry[] = [
+const items: readonly LogItem[] = [
   {
-    date: '2026-10-04',
-    kind: 'security',
-    title: l('This portfolio goes live', 'إطلاق هذا الموقع'),
+    date: '2026-09',
+    project: 'kanz',
     lines: [
-      l('Put the site online with `React`, `TypeScript` and `Vite`, deployed from GitHub to Vercel.', 'نشرت الموقع بـ `React` و`TypeScript` و`Vite`، من GitHub إلى Vercel.'),
-      l('Locked it down with a strict `Content-Security-Policy`: inline scripts only run if their `sha256` hash is on the list.', 'أحكمت حمايته بسياسة `Content-Security-Policy` صارمة: لا يعمل أي سكربت مضمّن إلا إذا كانت بصمته `sha256` في القائمة.'),
-      l('Added a project brief that asks clients for a security level before any work starts.', 'أضفت نموذج مشروع يسأل العميل عن مستوى الأمان قبل بدء أي عمل.'),
+      l('A private workspace for notes, tasks, articles and courses on one spatial canvas.', 'مساحة عمل خاصة للملاحظات والمهام والمقالات والدورات على لوحة مكانية واحدة.'),
+      l('Works offline first, then syncs through `Supabase`, with row-level security on every table.', 'يعمل دون اتصال أولًا ثم يتزامن عبر `Supabase`، مع أمان على مستوى الصفوف في كل جدول.'),
     ],
   },
   {
-    date: '2026-10-07',
-    kind: 'security',
-    title: l('Prompts deserve a review too', 'الأوامر تستحقّ المراجعة أيضًا'),
+    date: '2026-09',
+    project: 'studio',
     lines: [
-      l('Published the [Prompt Engine](https://pebyfouad.vercel.app) case study: 11 quality rules and 26 security rules.', 'نشرت دراسة حالة [Prompt Engine](https://pebyfouad.vercel.app): 11 قاعدة جودة و26 قاعدة أمنية.'),
-      l('Mapped them to the `OWASP Top 10 for LLM applications`, from prompt injection to secret leakage.', 'ربطتها بقائمة `OWASP Top 10 for LLM applications`، من حقن الأوامر إلى تسريب الأسرار.'),
-      l('Rewrote the whole site in plainer words.', 'أعدت كتابة نصوص الموقع بكلمات أبسط.'),
+      l('An offline resume optimizer: the resume never leaves the computer.', 'محسّن سير ذاتية يعمل دون اتصال: السيرة لا تغادر الحاسوب أبدًا.'),
+      l('A local `llama3.2` model runs through `Ollama`, and `pdflatex` builds the final PDF.', 'نموذج `llama3.2` محلي يعمل عبر `Ollama`، و`pdflatex` ينتج ملف PDF النهائي.'),
     ],
   },
   {
-    date: '2026-11-04',
-    kind: 'build',
-    title: l('189 Windows commands, sorted by risk', '189 أمر ويندوز مرتّبة حسب الخطورة'),
+    date: '2026-09',
+    project: 'assas',
     lines: [
-      l('Added the [Windows Field Manual](https://windows-field-manual.vercel.app) case study, live with screenshots.', 'أضفت دراسة حالة [Windows Field Manual](https://windows-field-manual.vercel.app) مع رابط مباشر ولقطات.'),
-      l('Every `PowerShell` command says whether it only reads, changes the system or can do damage.', 'كل أمر `PowerShell` يوضّح إن كان للقراءة فقط أو يغيّر النظام أو قد يسبّب ضررًا.'),
-      l('Rebuilt the project switcher, and paused `scroll-snap` during arrow moves so quick clicks never land short.', 'أعدت بناء مبدّل المشاريع، وأوقفت `scroll-snap` أثناء حركة الأسهم حتى لا تتوقّف النقرات السريعة في منتصف الطريق.'),
+      l('A scanner that reads a whole codebase for threats, bugs and broken security rules.', 'ماسح يقرأ قاعدة الشيفرة كاملة بحثًا عن التهديدات والأخطاء ومخالفات قواعد الأمان.'),
+      l('Static analysis and dependency scanning in `Python`, with `Firecrawl` watching live targets.', 'تحليل ثابت وفحص للاعتماديات بـ `Python`، مع `Firecrawl` لمراقبة الأهداف الحيّة.'),
     ],
   },
   {
-    date: '2026-11-07',
-    kind: 'design',
-    title: l('Motion that follows the scroll', 'حركة تتبع التمرير'),
+    date: '2026-10',
+    name: l('This portfolio', 'هذا الموقع'),
+    tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Lenis', 'GitHub', 'Vercel', 'Claude Code'],
+    status: 'live',
     lines: [
-      l('Tied the section sheets to the page with CSS scroll timelines instead of JavaScript.', 'ربطت صفائح الأقسام بالصفحة عبر CSS scroll timelines بدل JavaScript.'),
-      l('Made stickers you can peel off and move, self-hosted so the policy can keep `img-src` closed to other sites.', 'صنعت ملصقات يمكن نزعها وتحريكها، مستضافة ذاتيًا حتى تبقى `img-src` مغلقة أمام المواقع الأخرى.'),
-      l('Kept everything still for visitors with `prefers-reduced-motion`, and loaded the Arabic fonts only when someone reads Arabic.', 'أبقيت كل شيء ثابتًا لمن يفعّل `prefers-reduced-motion`، وحمّلت الخطوط العربية فقط عند القراءة بالعربية.'),
+      l('The site you are on, in English and Arabic, prerendered so it reads before any script runs.', 'الموقع الذي تتصفّحه، بالإنجليزية والعربية، ومجهّز مسبقًا ليُقرأ قبل تشغيل أي سكربت.'),
+      l('A strict `Content-Security-Policy`: inline scripts only run if their `sha256` hash is on the list.', 'سياسة `Content-Security-Policy` صارمة: لا يعمل أي سكربت مضمّن إلا إذا كانت بصمته `sha256` في القائمة.'),
     ],
   },
   {
-    date: '2026-11-10',
-    kind: 'design',
-    title: l('Small parts, rebuilt', 'إعادة بناء التفاصيل'),
+    date: '2026-10',
+    project: 'prompt',
     lines: [
-      l('Turned the header into a bar that condenses into a floating card as you scroll.', 'حوّلت الترويسة إلى شريط ينكمش إلى بطاقة عائمة عند التمرير.'),
-      l('Rebuilt the tool logos as one pill of round chips that show their names on hover and keyboard focus.', 'أعدت بناء شعارات الأدوات كشريط من الدوائر تظهر أسماؤها عند المرور أو التنقّل بلوحة المفاتيح.'),
+      l('Reviews AI prompts the way code gets reviewed, entirely in the browser.', 'يراجع أوامر الذكاء الاصطناعي كما تُراجَع الشيفرة، داخل المتصفح بالكامل.'),
+      l('11 quality rules and 26 security rules, mapped to the `OWASP Top 10` for LLM applications.', '11 قاعدة جودة و26 قاعدة أمنية، مربوطة بقائمة `OWASP Top 10` لتطبيقات النماذج اللغوية.'),
     ],
   },
   {
-    date: '2026-11-18',
-    kind: 'design',
-    title: l('Opening through a lens', 'افتتاحية من خلال عدسة'),
+    date: '2026-11',
+    project: 'windows',
     lines: [
-      l('Built the opening lens reveal in pure CSS, so it plays before `React` has loaded.', 'بنيت افتتاحية العدسة بـ CSS خالص، فتعمل قبل تحميل `React`.'),
-    ],
-  },
-  {
-    date: '2026-12-26',
-    kind: 'design',
-    title: l('A face for the brand', 'وجه للعلامة'),
-    lines: [
-      l('Replaced the big portrait and the old monogram with one small `SVG` character.', 'استبدلت الصورة الكبيرة والشعار القديم بشخصية `SVG` صغيرة واحدة.'),
-      l('Turned "back to top" into a lift that rides up with the page.', 'حوّلت زر «إلى الأعلى» إلى مصعد يصعد مع الصفحة.'),
-      l('Opened the site with a quote you can skip with a click, a key or a scroll.', 'افتتحت الموقع باقتباس يمكن تخطّيه بنقرة أو مفتاح أو تمرير.'),
-    ],
-  },
-  {
-    date: '2026-12-27',
-    kind: 'build',
-    title: l('A log of its own', 'سجلّ خاص'),
-    lines: [
-      l('Added this learning log, with a ruler you can drag through the days or move with the arrow keys.', 'أضفت سجلّ التعلّم هذا، بمسطرة تسحبها عبر الأيام أو تحرّكها بمفاتيح الأسهم.'),
-      l('Drew a new favicon from the same character, down to `16px`.', 'رسمت أيقونة جديدة للموقع من الشخصية نفسها، حتى مقاس `16px`.'),
+      l('189 Windows commands in 13 chapters, each tagged by how risky it is to run.', '189 أمر ويندوز في 13 فصلًا، وكل أمر يحمل وسمًا يبيّن خطورة تشغيله.'),
+      l('A plain static site; a `Python` script builds the 52-page PDF from the same data file.', 'موقع ثابت بسيط، وسكربت `Python` يبني ملف PDF من 52 صفحة من ملف البيانات نفسه.'),
     ],
   },
 ];
+
+export const log: readonly LogEntry[] = items.map((it) => {
+  const p = projects.find((x) => x.id === it.project);
+  return {
+    date: it.date,
+    project: it.project,
+    name: it.name ?? l(p?.name ?? '', p?.name ?? ''),
+    tech: it.tech ?? p?.tags ?? [],
+    url: it.url ?? p?.url,
+    status: it.status ?? p?.status ?? 'dev',
+    lines: it.lines,
+  };
+});

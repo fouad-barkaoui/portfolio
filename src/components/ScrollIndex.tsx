@@ -19,7 +19,7 @@ const ENTRIES: readonly Entry[] = [
   { id: 'case-studio', label: { en: 'Resume Studio', ar: 'Resume Studio' }, level: 3 },
   { id: 'case-assas', label: { en: 'ASSAS', ar: 'ASSAS' }, level: 3 },
   { id: 'security', label: ui.nav.security, level: 2 },
-  { id: 'log', label: ui.nav.log, level: 2 },
+  { id: 'log', label: ui.section.log, level: 2 },
   { id: 'stack', label: ui.nav.stack, level: 2 },
   { id: 'experience-title', label: ui.section.experience, level: 2 },
   { id: 'recognition-title', label: ui.section.recognition, level: 2 },

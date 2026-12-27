@@ -1,21 +1,31 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { ui } from '@/content/content';
-import { log, logKinds } from '@/content/log';
+import { tagLabels, ui } from '@/content/content';
+import { log } from '@/content/log';
 import { useLang } from '@/lib/i18n';
-import { SectionHead } from './primitives';
+import { scrollToId } from '@/lib/scroll';
+import { SectionHead, Status } from './primitives';
 import { Sticker } from './Sticker';
 
+const STATUS_LABEL = { live: ui.project.statusLive, dev: ui.project.statusDev, local: ui.project.statusLocal } as const;
 const DAY = 86_400_000;
 /** Empty days drawn past both ends, so the needle always has a ruler around it. */
 const PAD = 45;
 /** Distance between two days on the ruler, in px; matches --pitch in index.css. */
-const PITCH = 14;
+const PITCH = 10;
 
+const hasDay = (date: string): boolean => date.length > 7;
+/** 'YYYY-MM' entries share their month out evenly, in the order they are listed. */
+const dates = log.map((e, i) => {
+  if (hasDay(e.date)) return e.date;
+  const month = log.map((x, k) => (x.date === e.date ? k : -1)).filter((k) => k >= 0);
+  const day = Math.round((30 * (month.indexOf(i) + 1)) / (month.length + 1));
+  return `${e.date}-${String(day).padStart(2, '0')}`;
+});
 const time = (iso: string): number => Date.parse(`${iso}T00:00:00Z`);
-const first = time(log[0]!.date);
+const first = time(dates[0]!);
 /** Each entry's place on the ruler, in days since the first one. */
-const spots = log.map((e) => Math.round((time(e.date) - first) / DAY));
+const spots = dates.map((d) => Math.round((time(d) - first) / DAY));
 const lastDay = spots[spots.length - 1]!;
 const days = Array.from({ length: lastDay + PAD * 2 + 1 }, (_, i) => i - PAD);
 const newest = log.length - 1;
@@ -46,7 +56,7 @@ function Line({ text }: { text: string }): JSX.Element {
 
 /**
  * A dated log read through a ruler: one mark per day, tall ones where there is
- * an entry. Drag it, click a mark, or use the arrows. Every entry stays in the
+ * a project. Drag it, click a mark, or use the arrows. Every entry stays in the
  * page (stacked in one cell), so the card never changes height.
  */
 export function LearningLog(): JSX.Element {
@@ -57,8 +67,8 @@ export function LearningLog(): JSX.Element {
   const drag = useRef<{ x: number; from: number; to: number; far: boolean } | null>(null);
 
   const format = (iso: string, opts: Intl.DateTimeFormatOptions): string =>
-    new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : 'en-GB', { ...opts, timeZone: 'UTC', numberingSystem: 'latn' }).format(time(iso));
-  const long = (iso: string): string => format(iso, { day: 'numeric', month: 'long', year: 'numeric' });
+    new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : opts.month === 'short' ? 'en-US' : 'en-GB', { ...opts, timeZone: 'UTC', numberingSystem: 'latn' }).format(time(iso));
+  const long = (i: number): string => format(dates[i]!, { ...(hasDay(log[i]!.date) ? { day: 'numeric' } : {}), month: 'long', year: 'numeric' });
   const number = (i: number): string => `#${String(i + 1).padStart(3, '0')}`;
 
   const go = (i: number): void => {
@@ -123,22 +133,19 @@ export function LearningLog(): JSX.Element {
       <div className="log card" data-reveal="up">
         <div className="log-stack">
           {log.map((e, i) => (
-            <article key={e.date} className="log-entry" data-on={i === at || undefined} data-side={i < at ? 'past' : i > at ? 'next' : undefined} aria-hidden={i !== at}>
+            <article key={e.name.en} className="log-entry" data-on={i === at || undefined} data-side={i < at ? 'past' : i > at ? 'next' : undefined} aria-hidden={i !== at}>
               <div className="log-when">
-                <time dateTime={e.date} aria-label={long(e.date)}>
-                  <b>{format(e.date, { day: '2-digit' })}</b>
-                  <span>{format(e.date, { month: 'long' })}</span>
-                  <span>{format(e.date, { year: 'numeric' })}</span>
+                <time dateTime={e.date} aria-label={long(i)}>
+                  <b>{format(dates[i]!, hasDay(e.date) ? { day: '2-digit' } : { month: 'short' })}</b>
+                  <span>{format(dates[i]!, hasDay(e.date) ? { month: 'long', year: 'numeric' } : { year: 'numeric' })}</span>
                 </time>
               </div>
               <div className="log-what">
                 <p className="log-meta mono">
                   <span dir="ltr">{number(i)}</span>
-                  <span className="log-kind" data-kind={e.kind}>
-                    {t(logKinds[e.kind])}
-                  </span>
+                  <Status tone={e.status === 'dev' ? 'dev' : 'live'}>{t(STATUS_LABEL[e.status])}</Status>
                 </p>
-                <h3 className="log-title">{t(e.title)}</h3>
+                <h3 className="log-title">{t(e.name)}</h3>
                 <ul className="log-lines">
                   {e.lines.map((line, k) => (
                     <li key={line.en} style={{ '--k': k } as CSSProperties}>
@@ -149,6 +156,33 @@ export function LearningLog(): JSX.Element {
                     </li>
                   ))}
                 </ul>
+                <h4 className="log-label mono">{t(ui.section.builtWith)}</h4>
+                <ul className="log-tech">
+                  {e.tech.map((name) => (
+                    <li key={name}>{tagLabels[name] ? t(tagLabels[name]) : name}</li>
+                  ))}
+                </ul>
+                {e.project || e.url ? (
+                  <p className="log-links">
+                    {e.project ? (
+                      <a
+                        href="#work"
+                        onClick={(ev) => {
+                          ev.preventDefault();
+                          scrollToId(`case-${e.project}`);
+                        }}
+                      >
+                        {t(ui.log.caseStudy)}
+                      </a>
+                    ) : null}
+                    {e.url ? (
+                      <a href={e.url} target="_blank" rel="noopener noreferrer" aria-label={`${t(ui.project.visit)} ${t(e.name)}`}>
+                        {t(ui.project.visit)}
+                        <ArrowUpRight className="flip-rtl" size={16} strokeWidth={2.2} aria-hidden />
+                      </a>
+                    ) : null}
+                  </p>
+                ) : null}
               </div>
             </article>
           ))}
@@ -167,7 +201,7 @@ export function LearningLog(): JSX.Element {
             aria-valuemin={1}
             aria-valuemax={log.length}
             aria-valuenow={at + 1}
-            aria-valuetext={`${long(current.date)}: ${t(current.title)}`}
+            aria-valuetext={`${t(current.name)}, ${long(at)}`}
             style={{ '--pos': lastDay } as CSSProperties}
             onKeyDown={onKeyDown}
             onPointerDown={onPointerDown}
@@ -192,7 +226,7 @@ export function LearningLog(): JSX.Element {
           </button>
         </div>
         <p className="sr-only" aria-live="polite">
-          {moved ? `${long(current.date)}: ${t(current.title)}` : ''}
+          {moved ? `${t(current.name)}, ${long(at)}` : ''}
         </p>
       </div>
     </section>

@@ -671,7 +671,7 @@ export const ui = {
     about: l('About', 'نبذة'),
     work: l('Work', 'المشاريع'),
     security: l('Security', 'الأمن'),
-    log: l('Learning log', 'سجل التعلّم'),
+    log: l('Log', 'السجل'),
     stack: l('Stack', 'الأدوات'),
     contact: l('Contact', 'تواصل'),
   },
@@ -717,7 +717,7 @@ export const ui = {
       'ما أتدرّب عليه: مسار تعلّم ومختبرات تطبيقية، لا مسمّيات وظيفية.',
     ),
     log: l('Learning log', 'سجل التعلّم'),
-    logSub: l('What I built and practised, day by day.', 'ما بنيته وتدرّبت عليه، يومًا بيوم.'),
+    logSub: l('The projects I created, and the technologies behind each one.', 'المشاريع التي أنشأتها، والتقنيات وراء كل منها.'),
     stack: l('Stack', 'الأدوات والتقنيات'),
     builtWith: l('Built with', 'بُني باستخدام'),
     builtWithSub: l('The tools, platforms and frameworks behind my work.', 'الأدوات والمنصّات والأُطر التي يقوم عليها عملي.'),
@@ -805,6 +805,7 @@ export const ui = {
   log: {
     prev: l('Earlier entry', 'المدخل السابق'),
     next: l('Later entry', 'المدخل التالي'),
+    caseStudy: l('Case study', 'دراسة الحالة'),
     ruler: l('Log entries by date', 'مدخلات السجل حسب التاريخ'),
   },
   footer: {

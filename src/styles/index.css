@@ -1208,7 +1208,7 @@ img {
    HTML in index.html, so it paints before any script; the rest of the intro
    waits --hold for it. A click, key or scroll skips it (lib/quote.ts). */
 .intro {
-  --hold: 2.9s;
+  --hold: 4.4s;
 }
 .quote {
   display: none;
@@ -1218,7 +1218,7 @@ img {
   inset: 0;
   z-index: 1001;
   display: grid;
-  place-items: center;
+  place-content: center;
   padding: 24px;
   background: #000;
   color: #fff;
@@ -1279,7 +1279,54 @@ html:lang(ar) .quote p:lang(ar) {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 2;
-  animation: quote-strike 0.6s 1.35s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: quote-strike 0.5s 1.15s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+/* Signed under the line, once the word is struck out. */
+.quote .signature {
+  justify-self: end;
+  width: min(clamp(190px, 27vw, 400px), 46vh);
+  margin-top: clamp(8px, 2vh, 24px);
+  --sign-at: 1.75s;
+}
+.intro .quote .signature path {
+  animation: sign-1 0.4s var(--sign-at) both;
+}
+.intro .quote .signature path + path {
+  animation: sign-2 1.65s calc(var(--sign-at) + 0.5s) both;
+}
+
+/* Signature — each stroke is drawn on by its dash. The easing is the pen's
+   own speed: quick on the straights, slower through the loops. */
+.signature {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+}
+@keyframes sign-1 {
+  from {
+    stroke-dashoffset: 1.03;
+    animation-timing-function: linear(0, 0.017, 0.041, 0.073, 0.107, 0.141, 0.174, 0.205, 0.234, 0.256, 0.274, 0.291, 0.307, 0.325, 0.348, 0.378, 0.421, 0.472, 0.525, 0.577, 0.629, 0.682, 0.733, 0.783, 0.83, 0.878, 0.922, 0.963, 1);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sign-2 {
+  from {
+    stroke-dashoffset: 1.01;
+    animation-timing-function: linear(0, 0.046, 0.092, 0.116, 0.145, 0.19, 0.237, 0.262, 0.299, 0.339, 0.361, 0.39, 0.425, 0.448, 0.477, 0.511, 0.535, 0.563, 0.607, 0.632, 0.678, 0.729, 0.768, 0.797, 0.83, 0.862, 0.893, 0.946, 1);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes quote-word {
   from {
@@ -3389,14 +3436,16 @@ a.social:hover .social-go {
   margin-bottom: 14px;
   color: var(--ink);
   font-family: 'Anton', var(--font-display);
-  font-size: 118px;
+  font-size: 96px;
   font-weight: 400;
-  line-height: 0.95;
-  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-transform: uppercase;
 }
-.log-when span:first-of-type {
-  color: var(--ink);
-  font-weight: 650;
+:lang(ar) .log-when b {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 .log-what {
   padding: 36px 36px 40px;
@@ -3408,25 +3457,6 @@ a.social:hover .social-go {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
-}
-.log-kind {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--ink);
-}
-.log-kind::before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.log-kind[data-kind='security']::before {
-  background: #e5484d;
-}
-.log-kind[data-kind='design']::before {
-  background: #6e56ff;
 }
 .log-title {
   margin: 12px 0 0;
@@ -3501,6 +3531,49 @@ a.social:hover .social-go {
   vertical-align: -1px;
 }
 
+.log-label {
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.log-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.log-tech li {
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.log-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 20px 0 0;
+}
+.log-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
 /* The ruler. --pos is the day under the needle; everything follows it. */
 .log-scrub {
   display: grid;
@@ -3541,7 +3614,7 @@ a.social:hover .social-go {
   }
 }
 .log-ruler {
-  --pitch: 14px;
+  --pitch: 10px;
   position: relative;
   height: 132px;
   overflow: hidden;
@@ -3632,19 +3705,16 @@ a.social:hover .social-go {
     border-bottom: 1px dashed var(--line-2);
   }
   .log-when time {
-    grid-template-columns: auto 1fr;
-    column-gap: 14px;
-    align-items: end;
-    font-size: 16px;
-    line-height: 1.3;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
   }
   .log-when b {
-    grid-row: 1 / 3;
     margin: 0;
-    font-size: 58px;
+    font-size: 52px;
   }
-  .log-when span:last-of-type {
-    align-self: start;
+  :lang(ar) .log-when b {
+    font-size: 34px;
   }
   .log-what {
     padding: 20px 20px 26px;
@@ -3718,6 +3788,25 @@ a.social:hover .social-go {
 :lang(ar) .footer-name {
   font-size: 25px;
   letter-spacing: 0;
+}
+
+/* Signed when the footer scrolls in. */
+.footer-id .signature {
+  width: min(230px, 62%);
+  margin: -6px 24px -10px auto;
+  color: var(--ink);
+}
+[dir='rtl'] .footer-id .signature {
+  margin-inline: 24px auto;
+}
+.has-reveal .signature[data-wait] {
+  visibility: hidden;
+}
+.signature[data-shown] path {
+  animation: sign-1 0.45s 0.35s both;
+}
+.signature[data-shown] path + path {
+  animation: sign-2 1.9s 0.9s both;
 }
 
 /* Links, one dashed row each */

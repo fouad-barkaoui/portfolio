@@ -21,6 +21,7 @@ import { briefUi } from '@/content/brief';
 import { openBrief } from '@/lib/brief';
 import { Avatar } from './Avatar';
 import { BrandIcon, isBrand } from './BrandIcons';
+import { Signature } from './Signature';
 import { SignalField } from './SignalField';
 import { CopyEmail, SectionHead, Status } from './primitives';
 import { Sticker } from './Sticker';
@@ -372,6 +373,7 @@ export function Footer(): JSX.Element {
               <Avatar size={76} />
               <p className="footer-name">{t(identity.nameLocal)}</p>
             </div>
+            <Signature />
             <nav className="footer-links" aria-label={t(ui.footer.links)}>
               <ul>
                 <li>
