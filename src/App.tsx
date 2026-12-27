@@ -92,7 +92,6 @@ function Page(): JSX.Element {
           <Motto />
         </Sheet>
         <Sheet tone="raised">
-          <Tape variant="hiring" />
           <Contact />
           <Rule />
           <Footer />

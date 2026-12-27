@@ -1,6 +1,6 @@
 import { Pause, Play } from 'lucide-react';
 import { Fragment, useRef, useState } from 'react';
-import { howIWork, identity, security, ui, type L } from '@/content/content';
+import { identity, security, ui, type L } from '@/content/content';
 import { useLang } from '@/lib/i18n';
 import { useScrollMarquee } from '@/lib/useScrollMarquee';
 
@@ -44,7 +44,6 @@ const TAPES = {
   // Across the seam into the security sheet.
   roles: { front: identity.roles, back: security.map((s) => s.title) },
   // Across the seam between the motto and the contact sheet.
-  hiring: { front: [ui.hire.badge, ...ui.hire.roles, ui.hire.based], back: howIWork.map((s) => s.title) },
 } satisfies Record<string, { front: readonly L[]; back: readonly L[] }>;
 
 /**

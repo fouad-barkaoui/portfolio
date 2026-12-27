@@ -318,12 +318,12 @@ img {
   transform-origin: center;
   transition: scale 0.18s ease-out;
 }
-:is(.brand, .lift, .footer-brand):hover .avatar-head,
-:is(.brand, .lift):focus-visible .avatar-head {
+.brand:hover .avatar-head,
+.brand:focus-visible .avatar-head {
   rotate: 7deg;
 }
-:is(.brand, .lift, .footer-brand):hover .avatar-wink,
-:is(.brand, .lift):focus-visible .avatar-wink {
+.brand:hover .avatar-wink,
+.brand:focus-visible .avatar-wink {
   scale: 1 0.16;
 }
 
@@ -903,15 +903,6 @@ img {
 .field[data-live] .field-dots {
   opacity: 1;
 }
-/* Footer: the lit dots sit low, behind the links */
-.field[data-variant='footer'] {
-  --mx: 50%;
-  --my: 100%;
-}
-.field[data-variant='footer'] .field-dots {
-  -webkit-mask: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.3) 50%, transparent 80%);
-  mask: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.3) 50%, transparent 80%);
-}
 .intro [data-intro='field'] {
   animation: field-in 1.8s calc(var(--hold) + 0.1s) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -1204,98 +1195,104 @@ img {
   font-weight: 600;
 }
 
-/* Opening quote — the first thing on screen, before the page appears. Static
-   HTML in index.html, so it paints before any script; the rest of the intro
-   waits --hold for it. A click, key or scroll skips it (lib/quote.ts). */
+/* Opening quote — the first thing on screen. A poster: three lines cut to one
+   width, each rising out of its own edge, then signed underneath. Static HTML
+   in index.html, so it paints before any script; the rest of the intro waits
+   --hold for it. A click, key or scroll skips it (lib/quote.ts). */
 .intro {
-  --hold: 4.6s;
+  --hold: 4.3s;
 }
 .quote {
   display: none;
 }
 .intro .quote {
+  --w: min(84vw, 96vh, 1040px);
   position: fixed;
   inset: 0;
   z-index: 1001;
   display: grid;
   place-content: center;
-  padding: 24px;
-  background: #000;
-  color: #fff;
+  background: #0b0c10;
+  color: #f4f4ef;
   cursor: pointer;
   animation: quote-out 0.45s calc(var(--hold) - 0.35s) ease-out both;
 }
+html:lang(ar).intro .quote {
+  --w: min(84vw, 74vh, 860px);
+}
 :root[data-theme='light'].intro .quote {
-  background: #fff;
-  color: #08090a;
+  background: #e4f222;
+  color: #0b0c10;
 }
 .quote p {
   display: none;
+  width: var(--w);
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(17px, 2.9vw, 42px);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.03em;
+  font-family: 'Anton', var(--font-display);
+  text-transform: uppercase;
 }
 .quote p:lang(ar) {
-  font-weight: 600;
-  letter-spacing: 0;
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  font-weight: 700;
 }
 html:lang(en) .quote p:lang(en),
 html:lang(ar) .quote p:lang(ar) {
   display: block;
 }
-.quote-w {
-  display: inline-block;
-  animation: quote-word 0.7s calc(0.1s + var(--i) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-/* The word being refused: set huge, then struck out. */
-.quote-big {
-  position: relative;
+/* --fit: the size that makes this line exactly --w wide (measured). */
+.quote-l {
   display: block;
-  width: fit-content;
-  font-size: clamp(58px, 15.5vw, 224px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.055em;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0.02em;
+  font-size: calc(var(--w) * var(--fit));
+  line-height: 1.12;
+  white-space: nowrap;
 }
-.quote p:lang(ar) .quote-big {
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: 0;
+.quote p:lang(ar) .quote-l {
+  line-height: 1.5;
 }
-.quote-big svg {
-  position: absolute;
-  inset: 0 -4%;
-  width: 108%;
-  height: 100%;
-  overflow: visible;
+.quote-l > span {
+  display: inline-block;
+  animation: quote-line 0.85s calc(0.1s + var(--i) * 0.16s) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.quote-big path {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 5.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 2;
-  animation: quote-strike 0.5s 1.15s cubic-bezier(0.65, 0, 0.35, 1) both;
+.quote-l:last-child {
+  color: #e4f222;
 }
-/* Signed under the line, once the word is struck out. */
+:root[data-theme='light'] .quote-l:last-child {
+  color: inherit;
+}
+.quote p:lang(en) .quote-l:nth-child(1) {
+  --fit: 0.2248;
+}
+.quote p:lang(en) .quote-l:nth-child(2) {
+  --fit: 0.2245;
+}
+.quote p:lang(en) .quote-l:nth-child(3) {
+  --fit: 0.1726;
+}
+.quote p:lang(ar) .quote-l:nth-child(1) {
+  --fit: 0.1773;
+}
+.quote p:lang(ar) .quote-l:nth-child(2) {
+  --fit: 0.2144;
+}
+.quote p:lang(ar) .quote-l:nth-child(3) {
+  --fit: 0.1962;
+}
 .quote .signature {
-  --wait: 1.75s;
+  --wait: 1.25s;
   justify-self: end;
-  width: min(86vw, 640px, 96vh);
-  margin-top: clamp(14px, 3vh, 34px);
+  width: calc(var(--w) * 0.62);
+  margin-top: calc(var(--w) * 0.035);
 }
-.intro .quote .signature mask path,
-.signature[data-shown] mask path {
+.intro .quote .signature mask path {
   animation: sign var(--dur) calc(var(--wait) + var(--at)) var(--pen) both;
 }
 
-/* Signature — ink under a mask; the mask's strokes are the pen. */
+/* Signature — ink under a mask; the mask's strokes are the pen, in writing
+   order, slowing in the curves like a hand does. */
 .signature {
-  --wait: 0.35s;
   display: block;
   height: auto;
   overflow: visible;
@@ -1304,7 +1301,6 @@ html:lang(ar) .quote p:lang(ar) {
 .signature mask path {
   fill: none;
   stroke: #fff;
-  stroke-width: 13;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 3;
@@ -1317,15 +1313,9 @@ html:lang(ar) .quote p:lang(ar) {
     stroke-dashoffset: 0;
   }
 }
-@keyframes quote-word {
+@keyframes quote-line {
   from {
-    opacity: 0;
-    transform: translateY(0.7em);
-  }
-}
-@keyframes quote-strike {
-  from {
-    stroke-dashoffset: 1.05;
+    transform: translateY(112%);
   }
 }
 @keyframes quote-out {
@@ -1576,7 +1566,7 @@ html:lang(ar) .quote p:lang(ar) {
   scroll-margin-top: 130px;
 }
 
-/* The rail: one card per project. All visible on wide screens, a swipeable
+/* The rail: one card per project. Rows of four on wide screens, a swipeable
    row on narrow ones, with the hidden side faded out. */
 .carousel-tabs {
   --fade-start: 0px;
@@ -1773,6 +1763,12 @@ html:lang(ar) .quote p:lang(ar) {
 @media (hover: none) and (min-width: 520px) {
   .carousel-hint {
     display: block;
+  }
+}
+@media (min-width: 900px) {
+  .carousel-tabs {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 899px) {
@@ -3914,449 +3910,100 @@ a.social:hover .social-go {
   }
 }
 
-/* ── Footer ───────────────────────────────────────────────────────────── */
+/* ── Footer ───────────────────────────────────────────────────────────────
+   One quiet row, then the name set as wide as the frame and cut off by the
+   bottom of the page. The cursor lights it (Closing.tsx).                  */
 
-.footer {
-  --cta-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
-  position: relative;
+.foot {
+  container-type: inline-size;
   overflow: hidden;
   overflow: clip;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
-.footer p {
-  margin: 0;
-}
-/* The deck: who, where to, the lift and the poster. The sign-off runs below. */
-.footer-deck {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  overflow: clip;
-}
-.footer-main {
+.foot-row {
   display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 20px var(--pad);
 }
-.footer-id {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  min-width: 0;
-}
-.footer-brand {
-  display: grid;
-  gap: 18px;
-  padding: 32px 24px 0;
-}
-/* Signed when the footer scrolls in; it stands in for the printed name. */
-.footer-brand .signature {
-  width: 100%;
-  max-width: 380px;
+.foot-mail {
+  justify-self: start;
+  padding: 10px 0;
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s ease;
 }
-.has-reveal .signature[data-wait] {
-  visibility: hidden;
+.foot-mail:hover {
+  text-decoration-color: currentColor;
 }
-
-/* Links, one dashed row each */
-.footer-links ul {
+.foot-links {
+  display: flex;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.footer-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 56px;
-  padding: 0 24px;
-  border-top: 1px dashed var(--line-2);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition:
-    background-color 0.2s ease,
-    padding 0.35s var(--ease-snap);
-}
-:lang(ar) .footer-link {
-  letter-spacing: 0;
-}
-.footer-link svg {
-  flex-shrink: 0;
-  color: var(--muted);
-  transition:
-    transform 0.3s var(--ease-snap),
-    color 0.2s ease;
-}
-a.footer-link:hover {
-  padding-inline-start: 32px;
-  background: rgb(var(--tint) / 0.05);
-}
-a.footer-link:hover svg {
-  color: var(--accent-text);
-  transform: translate(2px, -2px);
-}
-[dir='rtl'] a.footer-link:hover svg {
-  transform: scaleX(-1) translate(2px, -2px);
-}
-.footer-link.is-locked {
-  color: var(--muted);
-}
-
-/* Back to top: a lift shaft with the page's sections as floors */
-.lift {
-  --climb: 0;
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 440px;
-  padding: 28px 24px;
-  overflow: hidden;
-  color: var(--ink);
-  text-decoration: none;
-  background: linear-gradient(to top, color-mix(in oklab, var(--accent) 13%, transparent), transparent 62%);
-}
-.lift:focus-visible {
-  outline-offset: -4px;
-}
-.lift-title {
-  display: grid;
-  gap: 18px;
-  width: min-content;
-  font-family: 'Anton', var(--font-display);
-  font-size: clamp(46px, 5.2vw, 60px);
-  line-height: 0.98;
-  text-transform: uppercase;
-}
-:lang(ar) .lift-title {
-  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.lift-go {
+.foot-links a {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.lift-go svg {
-  transition: translate 0.4s var(--ease-jump);
-}
-.lift-shaft {
-  position: absolute;
-  top: 60px;
-  bottom: 60px;
-  inset-inline-end: 48px;
-  width: 0;
-  container-type: size;
-}
-/* The cable, and the lit length the lift has climbed. */
-.lift-shaft::before,
-.lift-cable {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  left: -1px;
-  width: 2px;
-  background: var(--line-2);
-}
-.lift-cable {
-  background: var(--accent);
-  transform: scaleY(var(--climb));
-  transform-origin: bottom;
-  transition: transform 0.6s var(--ease-out);
-}
-:root[data-theme='light'] .lift-cable {
-  background: var(--ink);
-}
-.lift-floor {
-  position: absolute;
-  top: calc(var(--at) * 100%);
-  inset-inline-end: 46px;
-  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1;
-  white-space: nowrap;
+  transition: color 0.2s ease;
 }
-/* A notch on the cable for each floor. */
-.lift-floor::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  inset-inline-end: -51px;
-  width: 10px;
-  height: 2px;
-  margin-top: -1px;
-  background: var(--line-2);
+.foot-links svg {
+  transition: scale 0.25s var(--ease-out);
 }
-.lift-car {
-  position: absolute;
-  bottom: -32px;
-  left: -32px;
-  translate: 0 calc(var(--climb) * -100cqh);
-  transition: translate 0.6s var(--ease-out);
+.foot-links a:hover {
+  color: var(--ink);
 }
-.lift:hover,
-.lift:focus-visible {
-  --climb: 0.4;
+.foot-links a:hover svg {
+  scale: 1.14;
 }
-.lift:hover .lift-go svg,
-.lift:focus-visible .lift-go svg {
-  translate: 0 -4px;
+.foot-copy {
+  justify-self: end;
+  margin: 0;
 }
-.lift[data-riding] {
-  --climb: 1;
-}
-.lift[data-riding] .lift-car,
-.lift[data-riding] .lift-cable {
-  transition-duration: 1s;
-  transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
-}
-
-/* Sign-off: poster type across the frame */
-.signoff {
-  position: relative;
-  z-index: 1;
-  container-type: inline-size;
-  padding: 44px 24px 26px;
-  border-top: 1px dashed var(--line-2);
-}
-.signoff-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2cqi;
+.foot-name {
+  --x: 78%;
+  --y: 40%;
+  margin: 20px 0 -0.17em;
   font-family: 'Anton', var(--font-display);
-  font-size: 8.7cqi;
-  line-height: 1.1;
+  font-size: 15.92cqi;
+  line-height: 1;
+  text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
-}
-.signoff-year {
-  padding: 0.04em 0.16em;
-  border-radius: 0.1em;
-  background: var(--accent);
-  color: var(--accent-ink);
-  rotate: -4deg;
-}
-.signoff-words {
-  --sx: 88%;
-  --sy: 30%;
+  user-select: none;
+  -webkit-user-select: none;
   background:
-    radial-gradient(22cqi circle at var(--sx) var(--sy), var(--accent-text) 10%, transparent 100%),
-    linear-gradient(var(--ink), var(--ink));
+    radial-gradient(24cqi circle at var(--x) var(--y), var(--accent-text), transparent),
+    linear-gradient(color-mix(in oklab, var(--ink) 20%, var(--bg-raised)) 0 0);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-:lang(ar) .signoff-line {
+:lang(ar) .foot-name {
+  margin: 0 0 -0.42em;
   font-family: 'IBM Plex Sans Arabic', var(--font-sans);
-  font-size: 7.6cqi;
+  font-size: 19.18cqi;
   font-weight: 700;
   line-height: 1.5;
 }
-:lang(ar) .signoff-year {
-  font-family: 'Anton', var(--font-display);
-  font-weight: 400;
-  line-height: 1.1;
-}
-.signoff-credit {
-  margin-top: 26px !important;
-  font-size: 13px;
-}
-.signoff-credit a {
-  color: var(--ink);
-  text-decoration: underline dashed var(--line-2);
-  text-underline-offset: 3px;
-}
-.signoff-credit a:hover {
-  text-decoration-color: var(--accent);
-}
-@container (max-width: 640px) {
-  .signoff-line {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    font-size: 12.4cqi;
+@media (max-width: 860px) {
+  .foot-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 4px;
   }
-}
-@container (max-width: 640px) {
-  :lang(ar) .signoff-line {
-    font-size: 11cqi;
-  }
-}
-@media (forced-colors: active) {
-  .signoff-words {
-    background: none;
-    color: CanvasText;
-  }
-}
-
-/* The CTA card — tilted at rest, it straightens up when you reach for it */
-.footer-cta {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  margin: 24px;
-  padding: 28px 24px 24px;
-  background: var(--accent);
-  color: #06070b;
-  outline: 1px solid color-mix(in oklab, #06070b 18%, var(--accent));
-  outline-offset: -1px;
-}
-.footer-cta-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.footer-cta-kicker::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  background: #06070b;
-}
-.footer-cta-title {
-  margin-top: 14px !important;
-  padding-top: 16px;
-  border-top: 2px solid #06070b;
-  font-family: 'Anton', var(--font-display);
-  font-size: clamp(34px, 4.2vw, 48px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-:lang(ar) .footer-cta-title {
-  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0;
-}
-.footer-cta-btn {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 56px;
-  padding: 0 20px;
-  border: 1.5px solid #06070b;
-  color: #06070b;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
-}
-:lang(ar) .footer-cta-btn {
-  letter-spacing: 0;
-}
-.footer-cta-btn svg {
-  transition: transform 0.3s var(--ease-snap);
-}
-.footer-cta-btn:hover,
-.footer-cta-btn:focus-visible {
-  background: #06070b;
-  color: var(--accent);
-}
-.footer-cta-btn:hover svg {
-  transform: translate(3px, -3px);
-}
-[dir='rtl'] .footer-cta-btn:hover svg {
-  transform: scaleX(-1) translate(3px, -3px);
-}
-.footer-cta-btn:focus-visible {
-  outline: 2px solid #06070b;
-  outline-offset: 3px;
-}
-
-@media (min-width: 992px) {
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    margin-inline-end: 40%;
-  }
-  .lift {
-    border-inline: 1px dashed var(--line-2);
-  }
-  .footer-cta {
-    position: absolute;
-    top: 38px;
-    bottom: 38px;
-    inset-inline-end: 38px;
-    width: calc(40% - 76px);
-    margin: 0;
-    padding: 30px 26px 26px;
-    transform: rotate(4deg);
-    transition: transform 0.5s var(--ease-out);
-  }
-  [dir='rtl'] .footer-cta {
-    transform: rotate(-4deg);
-  }
-  .footer-cta:hover,
-  .footer-cta:focus-within,
-  [dir='rtl'] .footer-cta:hover,
-  [dir='rtl'] .footer-cta:focus-within {
-    transform: none;
-    transition: transform 0.3s var(--cta-ease-in);
-  }
-}
-@media (max-width: 991px) {
-  .footer-main {
-    border-top: 1px dashed var(--line-2);
-  }
-}
-@media (max-width: 991px) and (min-width: 640px) {
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-  }
-  .lift {
-    border-inline-start: 1px dashed var(--line-2);
-  }
-}
-@media (max-width: 639px) {
-  .lift {
-    min-height: 400px;
-    border-top: 1px dashed var(--line-2);
-  }
-}
-@media (max-width: 420px) {
-  .footer-link,
-  .lift,
-  .signoff {
-    padding-inline: 16px;
-  }
-  .footer-brand {
-    padding-inline: 16px;
-  }
-  .footer-cta {
-    margin: 16px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lift-car,
-  .lift-cable,
-  .lift-go svg {
-    transition: none;
+  .foot-mail,
+  .foot-copy {
+    justify-self: center;
   }
 }
 

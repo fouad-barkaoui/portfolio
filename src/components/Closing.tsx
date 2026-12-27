@@ -1,5 +1,4 @@
 import {
-  ArrowUp,
   ArrowUpRight,
   Award,
   BriefcaseBusiness,
@@ -12,17 +11,14 @@ import {
   Route,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { identity, motto, projects, socials, soon, ui, type L, type Slot, type SlotId, type Social } from '@/content/content';
+import { useRef, type CSSProperties, type PointerEvent } from 'react';
+import { identity, motto, socials, soon, ui, type L, type Slot, type SlotId, type Social } from '@/content/content';
 import { useLang } from '@/lib/i18n';
-import { prefersReducedMotion, useMagnetic } from '@/lib/motion';
+import { useMagnetic } from '@/lib/motion';
 import { scrollToId } from '@/lib/scroll';
 import { briefUi } from '@/content/brief';
 import { openBrief } from '@/lib/brief';
-import { Avatar } from './Avatar';
 import { BrandIcon, isBrand } from './BrandIcons';
-import { Signature } from './Signature';
-import { SignalField } from './SignalField';
 import { CopyEmail, SectionHead, Status } from './primitives';
 import { Sticker } from './Sticker';
 
@@ -265,157 +261,41 @@ export function Contact(): JSX.Element {
 
 /* ── Footer ───────────────────────────────────────────────────────────── */
 
-const KANZ_URL = projects.find((p) => p.id === 'kanz')?.url;
-
-/** The page's sections, top floor first: the stops on the way up. */
-const FLOORS = [ui.nav.about, ui.nav.work, ui.nav.security, ui.nav.log, ui.nav.stack, ui.nav.contact];
-
-/**
- * Back to top as a lift: the emoji waits on the bottom floor, climbs a little
- * when you reach for it, and rides to the top as the page does.
- */
-function BackToTop(): JSX.Element {
-  const { t } = useLang();
-  const [riding, setRiding] = useState(false);
-
-  useEffect(() => {
-    if (!riding) return;
-    const id = window.setTimeout(() => setRiding(false), 2600);
-    return () => window.clearTimeout(id);
-  }, [riding]);
-
-  return (
-    <a
-      href="#top"
-      className="lift"
-      data-riding={riding || undefined}
-      onClick={(e) => {
-        e.preventDefault();
-        setRiding(true);
-        // Let the lift leave the floor before the page follows it.
-        window.setTimeout(() => scrollToId('top'), prefersReducedMotion() ? 0 : 420);
-      }}
-    >
-      <span className="lift-title">
-        <span className="lift-go" aria-hidden>
-          <ArrowUp size={24} strokeWidth={2.4} />
-        </span>
-        {t(ui.footer.top)}
-      </span>
-      <span className="lift-shaft" aria-hidden>
-        <span className="lift-cable" />
-        {FLOORS.map((floor, k) => (
-          <span key={floor.en} className="lift-floor mono" style={{ '--at': (k + 1) / FLOORS.length } as CSSProperties}>
-            {t(floor)}
-          </span>
-        ))}
-        <span className="lift-car">
-          <Avatar size={64} />
-        </span>
-      </span>
-    </a>
-  );
-}
-
-/** The sign-off: the year on a lime tag, the rest in poster type lit by the cursor. */
-function SignOff(): JSX.Element {
-  const { t } = useLang();
-  const words = useRef<HTMLSpanElement>(null);
-  const light = (e: PointerEvent<HTMLElement>): void => {
-    const el = words.current;
-    if (!el || e.pointerType !== 'mouse') return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--sx', `${(e.clientX - r.left).toFixed(0)}px`);
-    el.style.setProperty('--sy', `${(e.clientY - r.top).toFixed(0)}px`);
-  };
-  return (
-    <div className="signoff" onPointerMove={light}>
-      <p className="signoff-line">
-        <span className="signoff-year" dir="ltr" suppressHydrationWarning>
-          © {new Date().getFullYear()}
-        </span>{' '}
-        <span ref={words} className="signoff-words">
-          {t(ui.footer.rights)}
-        </span>
-      </p>
-      <p className="signoff-credit">
-        {t(ui.footer.stickers)}{' '}
-        <a href="https://stickitupx.vercel.app/stickers" target="_blank" rel="noopener noreferrer" dir="ltr">
-          Stick It Up
-        </a>
-      </p>
-    </div>
-  );
-}
-
+/** One line of ways to reach me, then the name rising out of the page's edge. */
 export function Footer(): JSX.Element {
   const { t } = useLang();
+  const name = useRef<HTMLParagraphElement>(null);
+  const light = (e: PointerEvent<HTMLElement>): void => {
+    const el = name.current;
+    if (!el || e.pointerType !== 'mouse') return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--x', `${(e.clientX - r.left).toFixed(0)}px`);
+    el.style.setProperty('--y', `${(e.clientY - r.top).toFixed(0)}px`);
+  };
   return (
-    <footer className="footer">
-      <SignalField variant="footer" />
-
-      <div className="footer-deck">
-        <aside className="footer-cta" aria-labelledby="footer-cta-title">
-          <Sticker name="star" size={84} rot={14} className="stk-cta" drift={-10} delay={200} />
-          <p className="footer-cta-kicker mono">{t(ui.footer.ctaKicker)}</p>
-          <p id="footer-cta-title" className="footer-cta-title">
-            {t(ui.footer.ctaTitle)}
-          </p>
-          <a className="footer-cta-btn" href={`mailto:${identity.email}`}>
-            {t(ui.footer.ctaButton)}
-            <ArrowUpRight className="flip-rtl" size={20} strokeWidth={2} aria-hidden />
-          </a>
-        </aside>
-
-        <div className="footer-main">
-          <div className="footer-id">
-            <div className="footer-brand">
-              <Avatar size={76} />
-              <Signature />
-            </div>
-            <nav className="footer-links" aria-label={t(ui.footer.links)}>
-              <ul>
-                <li>
-                  <span className="footer-link is-locked">
-                    {t(ui.footer.resume)}
-                    <Status>{t(ui.status.soon)}</Status>
-                  </span>
-                </li>
-                {KANZ_URL ? (
-                  <li>
-                    <a className="footer-link" href={KANZ_URL} target="_blank" rel="noopener noreferrer">
-                      Kanz
-                      <ArrowUpRight className="flip-rtl" size={15} strokeWidth={2} aria-hidden />
-                    </a>
-                  </li>
-                ) : null}
-                <li>
-                  <a className="footer-link" href={`mailto:${identity.email}`}>
-                    {t(ui.footer.email)}
-                    <ArrowUpRight className="flip-rtl" size={15} strokeWidth={2} aria-hidden />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="footer-link"
-                    href="#brief"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openBrief();
-                    }}
-                  >
-                    {t(briefUi.menu)}
-                    <ArrowUpRight className="flip-rtl" size={15} strokeWidth={2} aria-hidden />
-                  </a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-          <BackToTop />
-        </div>
+    <footer className="foot" onPointerMove={light}>
+      <div className="foot-row">
+        <a className="foot-mail" href={`mailto:${identity.email}`} dir="ltr">
+          {identity.email}
+        </a>
+        <ul className="foot-links" aria-label={t(ui.footer.label)}>
+          {socials.map((s) =>
+            s.url && isBrand(s.id) ? (
+              <li key={s.id}>
+                <a href={s.url} target="_blank" rel="me noopener noreferrer" aria-label={t(s.name)} title={t(s.name)}>
+                  <BrandIcon id={s.id} size={21} />
+                </a>
+              </li>
+            ) : null,
+          )}
+        </ul>
+        <p className="foot-copy" suppressHydrationWarning>
+          © {new Date().getFullYear()} {t(identity.nameLocal)}
+        </p>
       </div>
-
-      <SignOff />
+      <p ref={name} className="foot-name" aria-hidden>
+        {t(identity.nameLocal)}
+      </p>
     </footer>
   );
 }

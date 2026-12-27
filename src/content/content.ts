@@ -87,7 +87,7 @@ export const howIWork: readonly { title: L; line: L }[] = [
 export type ProjectStatus = 'dev' | 'live' | 'local';
 
 export interface Project {
-  id: 'assas' | 'kanz' | 'studio' | 'prompt' | 'windows';
+  id: 'casefile' | 'kanz' | 'windows' | 'events' | 'prompt' | 'studio' | 'sentinel' | 'assas';
   name: string;
   role: L;
   kind: L;
@@ -107,6 +107,37 @@ export interface Project {
 }
 
 export const projects: readonly Project[] = [
+  {
+    id: 'casefile',
+    name: 'Casefile',
+    role: l('Creator & Security Developer', 'المُنشئ ومطوّر الأمن'),
+    kind: l('Own tool · SOC investigations', 'أداة خاصة · تحقيقات SOC'),
+    where: l('Morocco (Remote)', 'المغرب (عن بُعد)'),
+    status: 'local',
+    start: '2026-12',
+    problem: l('A security alert rarely says what happened. An analyst has to pull the facts out of raw logs, work out who did what and how it ended, then write it all up as a case, usually while the next alert is waiting.', 'نادرًا ما يقول التنبيه الأمني ما الذي حدث فعلًا. على المحلّل أن يستخرج الوقائع من سجلات خام، ويفهم من فعل ماذا وكيف انتهى الأمر، ثم يكتب كل ذلك في ملف حالة، بينما ينتظره التنبيه التالي.'),
+    does: [
+      l('Paste an alert, raw logs or a screenshot. It sorts the facts (machine, account, what ran, where it connected) and asks the one question the logs cannot answer.', 'ألصق تنبيهًا أو سجلات خامًا أو لقطة شاشة. يرتّب الوقائع (الجهاز والحساب وما شُغِّل ووجهة الاتصال) ويسألك السؤال الوحيد الذي لا تجيب عنه السجلات.'),
+      l('Tells the story: who did it, how, and how it ended, each from evidence in the input. When the logs do not say, it answers "not known yet".', 'يروي القصة: من فعلها وكيف وكيف انتهت، وكل جواب من دليل في المدخلات. وحين لا تقول السجلات، يجيب «غير معروف بعد».'),
+      l('Matches 29 detection patterns to MITRE ATT&CK techniques, decodes PowerShell commands and suggests the next checks as ready-to-paste KQL and ES|QL.', 'يطابق 29 نمط كشف مع تقنيات MITRE ATT&CK، ويفكّ ترميز أوامر PowerShell، ويقترح الفحوصات التالية كاستعلامات KQL وES|QL جاهزة للصق.'),
+      l('Builds a timeline around the alert, looks up public indicators when you press the button, and opens the finished case in Elastic.', 'يبني خطًا زمنيًا حول التنبيه، ويبحث عن المؤشّرات العامة عندما تضغط الزر، ويفتح الحالة المكتملة في Elastic.'),
+    ],
+    built: l('Python with its standard library only, so there is nothing to install and it runs on an isolated network. The analysis engine is plain JavaScript in the page. Screenshots are read on the machine by a bundled copy of Tesseract. It talks to Elasticsearch and Kibana through their APIs.', 'Python بمكتبته القياسية فقط، فلا شيء للتثبيت ويعمل على شبكة معزولة. محرّك التحليل JavaScript خالصة داخل الصفحة. وتُقرأ لقطات الشاشة على الجهاز نفسه بنسخة مرفقة من Tesseract. ويتّصل بـ Elasticsearch وKibana عبر واجهاتهما.'),
+    security: [
+      l('Nothing leaves the machine until you say so. Web lookups run only when you press the button.', 'لا شيء يغادر الجهاز حتى تأذن. عمليات البحث على الويب تعمل فقط عندما تضغط الزر.'),
+      l('Private addresses, internal names, accounts and machine names are blocked from lookups twice: in the page and in the program.', 'العناوين الخاصة والأسماء الداخلية والحسابات وأسماء الأجهزة محجوبة عن البحث مرّتين: في الصفحة وفي البرنامج.'),
+      l('Asks for a least-privilege API key: read access to the logs, and access to Cases.', 'يطلب مفتاح API بأقل الصلاحيات: قراءة السجلات والوصول إلى الحالات.'),
+      l('It names accounts and addresses, never the person behind them, and a source that did not answer is never counted as clean.', 'يذكر الحسابات والعناوين لا الشخص الذي خلفها، والمصدر الذي لم يُجب لا يُحسَب سليمًا أبدًا.'),
+    ],
+    statusNote: l('Working since 12.2026. It runs on the analyst\'s own machine; the hosted version sits behind a login, so there is no public link. Detection is a fixed list of patterns: no match does not mean safe, and the tool says so.', 'يعمل منذ 12.2026 على جهاز المحلّل نفسه، والنسخة المستضافة خلف تسجيل دخول، لذلك لا يوجد رابط عام. الكشف قائمة ثابتة من الأنماط: عدم المطابقة لا يعني الأمان، والأداة تقول ذلك.'),
+    tags: ['Python', 'JavaScript', 'Elasticsearch', 'Kibana', 'ES|QL', 'MITRE ATT&CK', 'Tesseract OCR'],
+    shipped: [
+      l('Reads Kibana alerts, Windows events, sshd, syslog and firewall logs', 'يقرأ تنبيهات Kibana وأحداث ويندوز وسجلات sshd وsyslog والجدار الناري'),
+      l('Story, evidence, next checks, timeline and recap tabs', 'تبويبات القصة والأدلة والفحوصات التالية والخط الزمني والخلاصة'),
+      l('Screenshots read offline, with doubtful characters flagged', 'قراءة لقطات الشاشة دون اتصال مع تعليم الأحرف المشكوك فيها'),
+      l('Cases saved as printable pages and opened in Elastic', 'حالات محفوظة كصفحات للطباعة وتُفتح في Elastic'),
+    ],
+  },
   {
     id: 'kanz',
     name: 'Kanz',
@@ -221,6 +252,35 @@ export const projects: readonly Project[] = [
       l('Copy buttons, card links and saved progress', 'أزرار نسخ وروابط للبطاقات وتقدّم محفوظ'),
       l('Daily health-check script with change detection', 'سكربت فحص صحي يومي مع كشف التغييرات'),
       l('52-page printable PDF built from the same data', 'ملف PDF للطباعة من 52 صفحة مبني من البيانات نفسها'),
+    ],
+  },
+  {
+    id: 'events',
+    name: 'Windows Event Families',
+    role: l('Author & Developer', 'المؤلف والمطوّر'),
+    kind: l('Own project · SOC reference', 'مشروع خاص · مرجع SOC'),
+    where: l('Morocco (Remote)', 'المغرب (عن بُعد)'),
+    status: 'live',
+    start: '2026-11',
+    url: 'https://windows-events.vercel.app',
+    problem: l('Windows writes hundreds of different event codes. Collect them all and the SIEM drowns in noise; collect too few and the attack is not there when you look for it.', 'يكتب ويندوز مئات رموز الأحداث المختلفة. اجمعها كلها فيغرق نظام SIEM في الضجيج، واجمع القليل منها فلن تجد الهجوم حين تبحث عنه.'),
+    does: [
+      l('298 event codes from Windows Security, System, Sysmon, Defender, BitLocker and PowerShell, grouped into 20 families.', '298 رمز حدث من Windows Security وSystem وSysmon وDefender وBitLocker وPowerShell، مجمّعة في 20 عائلة.'),
+      l('Every event has a triage priority (12 High, 93 Medium, 193 Low), a collection tier and the volume to expect.', 'لكل حدث أولوية فرز (12 عالية و93 متوسطة و193 منخفضة) ومستوى جمع والحجم المتوقّع.'),
+      l('Open an event for analyst guidance, its provider and channel, and a Kibana query ready to copy.', 'افتح أي حدث لتجد إرشادًا للمحلّل ومزوّده وقناته واستعلام Kibana جاهزًا للنسخ.'),
+    ],
+    built: l('One HTML file with plain JavaScript and the reference data inside it: no framework and no build step. Hosted as a static site on Vercel. The same data also drives a Kibana dashboard.', 'ملف HTML واحد مع JavaScript خالصة والبيانات المرجعية بداخله: دون إطار عمل ودون خطوة بناء. مستضاف كموقع ثابت على Vercel. والبيانات نفسها تشغّل لوحة Kibana.'),
+    security: [
+      l('Queries match the provider together with the code, because the same number means different things in different logs.', 'تطابق الاستعلامات المزوّد مع الرمز معًا، لأن الرقم نفسه يعني أشياء مختلفة في سجلات مختلفة.'),
+      l('Priority is labelled as an analyst\'s triage level, so nobody confuses it with the Windows event level.', 'الأولوية معلَّمة بأنها مستوى فرز يحدّده المحلّل، حتى لا يخلطها أحد بمستوى الحدث في ويندوز.'),
+      l('High-volume events are marked for tuning before anyone forwards them to a SIEM.', 'الأحداث كثيرة الحجم معلَّمة لضبطها قبل إرسالها إلى نظام SIEM.'),
+    ],
+    statusNote: l('Live since 11.2026, schema 1.0. The reference data was last verified on 20 November 2026.', 'متاح منذ 11.2026، المخطّط 1.0. آخر تحقّق من البيانات المرجعية كان في 20 نوفمبر 2026.'),
+    tags: ['Windows', 'Sysmon', 'Event logs', 'Kibana', 'JavaScript', 'Vercel'],
+    shipped: [
+      l('20 families with their High, Medium and Low split', '20 عائلة مع توزيع الأولويات'),
+      l('Search and filters by priority, channel, tier and volume', 'بحث وتصفية حسب الأولوية والقناة والمستوى والحجم'),
+      l('A ready-to-paste KQL query for every event', 'استعلام KQL جاهز لكل حدث'),
     ],
   },
   {
@@ -355,6 +415,35 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    id: 'sentinel',
+    name: 'Sentinel Ops Console',
+    role: l('Creator & Developer', 'المُنشئ والمطوّر'),
+    kind: l('Own project · SOC lab simulator', 'مشروع خاص · محاكي مختبر SOC'),
+    where: l('Morocco', 'المغرب'),
+    status: 'local',
+    start: '2026-09',
+    problem: l('Learning how a SOC is wired usually means buying hardware or reading diagrams. Neither lets you make mistakes for free.', 'تعلّم كيفية توصيل مركز عمليات أمنية يعني عادةً شراء عتاد أو قراءة مخطّطات، ولا يتيح لك أيٌّ منهما أن تخطئ مجانًا.'),
+    does: [
+      l('A 3D lab in the browser: a rack with firewall, switches, servers and storage, a monitor and an analyst workstation.', 'مختبر ثلاثي الأبعاد في المتصفح: خزانة فيها جدار ناري ومبدّلات وخوادم وتخزين، وشاشة ومحطة عمل للمحلّل.'),
+      l('Drag components in from a library, reorder the rack, and connect ports with the right cable: fiber, Cat6a, Cat6 or Cat5e.', 'اسحب المكوّنات من مكتبة، وأعد ترتيب الخزانة، ووصّل المنافذ بالكابل المناسب: ألياف أو Cat6a أو Cat6 أو Cat5e.'),
+      l('Click a device to set its address and VLAN, switch it on, or open a simulated console on it.', 'انقر على جهاز لضبط عنوانه وشبكة VLAN الخاصة به، أو لتشغيله، أو لفتح طرفية محاكاة عليه.'),
+      l('A ten-phase Blue Team roadmap, from networking basics to a home lab, with a lesson behind every module.', 'خارطة طريق للفريق الأزرق من عشر مراحل، من أساسيات الشبكات إلى مختبر منزلي، مع درس خلف كل وحدة.'),
+    ],
+    built: l('A single HTML file with Three.js built into it. Open it in a browser and it runs, with no server and no install.', 'ملف HTML واحد مدمج فيه Three.js. افتحه في المتصفح فيعمل، دون خادم ودون تثبيت.'),
+    security: [
+      l('Everything is simulated: the consoles never touch a real machine or network.', 'كل شيء محاكاة: الطرفيات لا تلمس أي جهاز أو شبكة حقيقية.'),
+      l('The firewall sits between the uplink and the rest of the kit, so the layout itself teaches where traffic gets inspected.', 'يقع الجدار الناري بين الوصلة الخارجية وبقية العتاد، فالتصميم نفسه يعلّم أين تُفحص حركة البيانات.'),
+    ],
+    statusNote: l('Working since 09.2026 as a local file. It is not hosted, so there is no public link yet.', 'يعمل منذ 09.2026 كملف محلي. ليس مستضافًا، لذلك لا يوجد رابط عام بعد.'),
+    tags: ['Three.js', 'JavaScript', 'Networking', 'pfSense', 'SOC lab'],
+    shipped: [
+      l('3D rack with drag, reorder and cabling', 'خزانة ثلاثية الأبعاد مع السحب وإعادة الترتيب والتوصيل'),
+      l('Device panels with interfaces, addressing and telemetry', 'لوحات للأجهزة مع الواجهات والعنونة والقياسات'),
+      l('Simulated device consoles', 'طرفيات محاكاة للأجهزة'),
+      l('Ten-phase Blue Team roadmap', 'خارطة طريق للفريق الأزرق من عشر مراحل'),
+    ],
+  },
+  {
     id: 'assas',
     name: 'ASSAS',
     role: l('Founder & Security Developer', 'المؤسس ومطوّر الأمن'),
@@ -482,9 +571,9 @@ export const stack: readonly StackGroup[] = [
     id: 'security',
     group: l('Security', 'الأمن'),
     items: [
-      { name: 'ELK Stack' },
+      { name: 'ELK Stack', usedIn: ['casefile'] },
       { name: 'OpenSearch' },
-      { name: 'Kibana' },
+      { name: 'Kibana', usedIn: ['casefile', 'events'] },
       { name: 'Threat intel (CTI)', label: l('Threat intel (CTI)', 'استخبارات التهديدات (CTI)') },
       { name: 'OSINT' },
       { name: 'Firecrawl', usedIn: ['assas'] },
@@ -494,9 +583,9 @@ export const stack: readonly StackGroup[] = [
     id: 'languages',
     group: l('Languages', 'لغات البرمجة'),
     items: [
-      { name: 'Python', usedIn: ['studio', 'prompt', 'assas', 'windows'] },
+      { name: 'Python', usedIn: ['casefile', 'studio', 'prompt', 'assas', 'windows'] },
       { name: 'TypeScript', usedIn: ['kanz'] },
-      { name: 'JavaScript', usedIn: ['prompt', 'windows'] },
+      { name: 'JavaScript', usedIn: ['casefile', 'windows', 'events', 'prompt', 'sentinel'] },
       { name: 'PowerShell', usedIn: ['windows'] },
       { name: 'SQL' },
     ],
@@ -504,7 +593,7 @@ export const stack: readonly StackGroup[] = [
   {
     id: 'frontend',
     group: l('Frontend', 'الواجهة الأمامية'),
-    items: [{ name: 'React', usedIn: ['kanz'] }, { name: 'Vite', usedIn: ['kanz'] }, { name: 'Tailwind CSS', usedIn: ['kanz'] }, { name: 'Three.js' }],
+    items: [{ name: 'React', usedIn: ['kanz'] }, { name: 'Vite', usedIn: ['kanz'] }, { name: 'Tailwind CSS', usedIn: ['kanz'] }, { name: 'Three.js', usedIn: ['sentinel'] }],
   },
   {
     id: 'backend',
@@ -525,7 +614,7 @@ export const stack: readonly StackGroup[] = [
       { name: 'Docker', usedIn: ['assas'] },
       { name: 'Git' },
       { name: 'GitHub' },
-      { name: 'Vercel', usedIn: ['kanz', 'prompt', 'windows'] },
+      { name: 'Vercel', usedIn: ['kanz', 'prompt', 'windows', 'events'] },
       { name: 'Ollama', usedIn: ['studio'] },
       { name: 'LaTeX', usedIn: ['studio'] },
       { name: 'Claude' },
@@ -746,6 +835,8 @@ export const ui = {
     working: l('Working today', 'يعمل اليوم'),
     screens: l('Screens from the live app', 'لقطات من التطبيق الفعلي'),
     screensScan: l('Screens from a real scan', 'لقطات من فحص حقيقي'),
+    screensApp: l('Screens from the app', 'لقطات من التطبيق'),
+    screensSamples: l('Screens on its built-in sample data', 'لقطات على بيانات العيّنة المرفقة'),
     screensSample: l('Screens from a run on a sample resume', 'لقطات من تشغيل على سيرة ذاتية تجريبية'),
     statusLocal: l('Works offline', 'يعمل دون اتصال'),
     zoom: l('View larger', 'عرض بحجم أكبر'),
@@ -780,6 +871,7 @@ export const ui = {
     based: l('Based in Morocco', 'مقيم في المغرب'),
     proof: l('Work you can check', 'أعمال يمكنك الاطّلاع عليها'),
     proofs: [
+      { id: 'case-casefile', text: l('Built a SOC tool that turns alerts into finished cases', 'بنيت أداة SOC تحوّل التنبيهات إلى حالات مكتملة'), name: 'Casefile' },
       { id: 'case-kanz', text: l('Shipped a live product end to end', 'أطلقت منتجًا حيًّا من البداية إلى النهاية'), name: 'Kanz' },
       { id: 'case-windows', text: l('Wrote a 189-command Windows troubleshooting manual with risk labels', 'ألّفت دليلًا من 189 أمرًا لإصلاح ويندوز مع وسوم للخطورة'), name: 'Windows Field Manual' },
       { id: 'case-prompt', text: l('Built a prompt security scanner mapped to OWASP for LLMs', 'بنيت ماسحًا أمنيًا للأوامر مربوطًا بـ OWASP للنماذج اللغوية'), name: 'Prompt Engine' },
@@ -810,16 +902,7 @@ export const ui = {
     ruler: l('Log entries by date', 'مدخلات السجل حسب التاريخ'),
   },
   footer: {
-    rights: l('All rights reserved', 'جميع الحقوق محفوظة'),
-    top: l('Back to top', 'إلى الأعلى'),
-    links: l('Links', 'روابط'),
-    resume: l('Resume', 'السيرة الذاتية'),
-    email: l('Email', 'البريد'),
-    socials: l('Elsewhere', 'في أماكن أخرى'),
-    ctaKicker: l('Have an idea?', 'لديك فكرة؟'),
-    ctaTitle: l("Let's build it, and build it safe.", 'لنبنِها معًا، وبأمان.'),
-    ctaButton: l('Write to me', 'راسلني'),
-    stickers: l('Stickers from', 'الملصقات من'),
+    label: l('Find me online', 'تجدني على الإنترنت'),
   },
   stickers: {
     hint: l('psst, drag me', 'اسحبني'),
@@ -832,7 +915,7 @@ export const ui = {
   meta: {
     title: l('Fouad Barkaoui · SOC analyst & fullstack developer', 'فؤاد البركاوي · محلّل SOC ومطوّر ويب متكامل'),
     description: l(
-      'Fouad Barkaoui, a security-minded builder from Morocco, open to SOC analyst and fullstack roles. Projects: Kanz, Windows Field Manual, Prompt Engine, Resume Studio and ASSAS.',
+      'Fouad Barkaoui, a security-minded builder from Morocco, open to SOC analyst and fullstack roles. Projects: Casefile, Kanz, Windows Field Manual, Windows Event Families, Prompt Engine and more.',
       'فؤاد البركاوي، مطوّر من المغرب يفكّر بعقلية أمنية، ومتاح لأدوار محلّل SOC والتطوير المتكامل. المشاريع: كنز وWindows Field Manual وPrompt Engine وResume Studio وASSAS.',
     ),
   },
@@ -854,6 +937,75 @@ export interface Diagram {
 }
 
 export const diagrams: Record<Project['id'], Diagram> = {
+  casefile: {
+    lanes: [
+      {
+        label: l('Input', 'المدخلات'),
+        nodes: [
+          { title: l('Alert or logs', 'تنبيه أو سجلات'), items: ['Kibana JSON · CSV', 'Windows · sshd · syslog'] },
+          { title: l('Screenshot', 'لقطة شاشة'), items: [l('read on the machine', 'تُقرأ على الجهاز')] },
+        ],
+      },
+      {
+        label: l('On the machine', 'على الجهاز'),
+        nodes: [
+          { title: l('Engine', 'المحرّك'), items: [l('29 patterns · ATT&CK', '29 نمطًا · ATT&CK'), l('who, how, how it ended', 'من وكيف وكيف انتهى')], accent: true },
+          { title: l('One question', 'سؤال واحد'), items: [l('what the logs cannot say', 'ما لا تقوله السجلات')] },
+        ],
+      },
+      {
+        label: l('Output', 'المخرجات'),
+        nodes: [
+          { title: l('Case in Elastic', 'حالة في Elastic'), items: [l('evidence · timeline · recap', 'أدلة · خط زمني · خلاصة')], accent: true },
+          { title: l('Next checks', 'الفحوصات التالية'), items: ['KQL · ES|QL'] },
+        ],
+      },
+    ],
+    links: [l('read', 'قراءة'), l('open', 'فتح')],
+    foot: l('Python standard library · JavaScript · no install', 'مكتبة Python القياسية · JavaScript · دون تثبيت'),
+  },
+  events: {
+    lanes: [
+      {
+        label: l('Reference data', 'البيانات المرجعية'),
+        nodes: [
+          { title: l('298 event codes', '298 رمز حدث'), items: ['Security · System · Sysmon', 'Defender · PowerShell'], accent: true },
+          { title: l('Analyst fields', 'حقول المحلّل'), items: [l('priority · tier · volume', 'أولوية · مستوى · حجم')] },
+        ],
+      },
+      {
+        label: l('What it gives', 'ما يقدّمه'),
+        nodes: [
+          { title: l('Explorer', 'المستكشف'), items: [l('20 families · filters', '20 عائلة · تصفية')] },
+          { title: l('Event sheet', 'بطاقة الحدث'), items: [l('guidance · KQL to copy', 'إرشاد · KQL للنسخ')], accent: true },
+          { title: l('Kibana dashboard', 'لوحة Kibana'), items: [l('same data', 'البيانات نفسها')] },
+        ],
+      },
+    ],
+    links: [l('drives', 'تشغّل')],
+    foot: l('One HTML file · static on Vercel', 'ملف HTML واحد · موقع ثابت على Vercel'),
+  },
+  sentinel: {
+    lanes: [
+      {
+        label: l('Build the kit', 'ابنِ العتاد'),
+        nodes: [
+          { title: l('Component library', 'مكتبة المكوّنات'), items: [l('firewall · switches · servers', 'جدار ناري · مبدّلات · خوادم')] },
+          { title: l('Four cable types', 'أربعة أنواع كابلات'), items: ['SFP+ · Cat6a · Cat6 · Cat5e'] },
+        ],
+      },
+      {
+        label: l('Run it', 'شغّله'),
+        nodes: [
+          { title: l('3D topology', 'طوبولوجيا ثلاثية الأبعاد'), items: [l('ports · VLANs · power', 'منافذ · VLAN · طاقة')], accent: true },
+          { title: l('Simulated console', 'طرفية محاكاة'), items: [l('one per device', 'لكل جهاز')] },
+          { title: l('Roadmap', 'خارطة الطريق'), items: [l('ten phases', 'عشر مراحل')] },
+        ],
+      },
+    ],
+    links: [l('wire up', 'توصيل')],
+    foot: l('One HTML file · Three.js built in', 'ملف HTML واحد · Three.js مدمجة'),
+  },
   kanz: {
     lanes: [
       {
@@ -1037,6 +1189,75 @@ export const kanzScreens = [
       en: 'The "Here\'s what\'s in Kanz" tour dialog, with tabs for Start here, Free tools, Pro, Coming next and Your ideas.',
       ar: 'نافذة جولة «إليك ما في كنز»، مع تبويبات ابدأ من هنا والأدوات المجانية وPro والقادم وأفكارك.',
     },
+  },
+] satisfies readonly Screen[];
+
+/* ── Casefile, on its own bundled samples (src/assets/casefile) ───────── */
+
+export const casefileScreens = [
+  {
+    id: 'casefile-story' as const,
+    wide: true,
+    caption: { en: 'Story: who did it, how, and how it ended', ar: 'القصة: من فعلها وكيف وكيف انتهت' },
+    alt: { en: 'Casefile after reading a phishing sample: facts on the left (machine WS-FIN-042, account s.haddad, winword.exe and powershell.exe), one question to answer, a priority of Critical 90 of 100, and the story step by step.', ar: 'Casefile بعد قراءة عيّنة تصيّد: الوقائع على اليسار (الجهاز WS-FIN-042 والحساب s.haddad وwinword.exe وpowershell.exe)، وسؤال واحد للإجابة، وأولوية حرجة 90 من 100، والقصة خطوة بخطوة.' },
+  },
+  {
+    id: 'casefile-next' as const,
+    caption: { en: 'Next checks, ready to paste', ar: 'الفحوصات التالية جاهزة للصق' },
+    alt: { en: 'The Check next tab with KQL queries: who else talked to the address, who else looked up the domain, and what else started on the machine.', ar: 'تبويب الفحوصات التالية مع استعلامات KQL: من اتصل أيضًا بالعنوان، ومن بحث عن النطاق، وماذا بدأ أيضًا على الجهاز.' },
+  },
+  {
+    id: 'casefile-timeline' as const,
+    caption: { en: 'Timeline of an SSH break-in', ar: 'خط زمني لاختراق SSH' },
+    alt: { en: 'The Timeline tab for a server log sample: 14 failed sign-ins, then a successful one, then curl running a downloaded script.', ar: 'تبويب الخط الزمني لعيّنة سجل خادم: 14 محاولة دخول فاشلة ثم دخول ناجح ثم curl يشغّل سكربتًا منزَّلًا.' },
+  },
+  {
+    id: 'casefile-recap' as const,
+    caption: { en: 'Recap with an editable commentary', ar: 'خلاصة مع تعليق قابل للتعديل' },
+    alt: { en: 'The Recap tab: two high matches with their counts and a closing commentary that goes into the case.', ar: 'تبويب الخلاصة: مطابقتان عاليتان مع عددهما وتعليق ختامي يدخل في الحالة.' },
+  },
+] satisfies readonly Screen[];
+
+/* ── Windows Event Families, the live site (src/assets/events) ────────── */
+
+export const eventsScreens = [
+  {
+    id: 'events-home' as const,
+    wide: true,
+    caption: { en: '298 event codes at a glance', ar: '298 رمز حدث في نظرة' },
+    alt: { en: 'Windows Event Families home: 298 event codes, 20 families, 7 providers, 5 log channels and 12 high-priority events, with charts for triage priority, collection tier, channels and volume.', ar: 'الصفحة الرئيسية لـ Windows Event Families: 298 رمز حدث و20 عائلة و7 مزوّدين و5 قنوات و12 حدثًا عالي الأولوية، مع رسوم للأولوية ومستوى الجمع والقنوات والحجم.' },
+  },
+  {
+    id: 'events-event' as const,
+    wide: true,
+    caption: { en: 'One event: 4625, failed logon', ar: 'حدث واحد: 4625، فشل تسجيل الدخول' },
+    alt: { en: 'The detail panel for event 4625: analyst guidance about brute force, its priority, tier, volume, provider and channel, and a Kibana query with a Copy button.', ar: 'لوحة تفاصيل الحدث 4625: إرشاد للمحلّل عن هجمات التخمين، وأولويته ومستواه وحجمه ومزوّده وقناته، واستعلام Kibana مع زر نسخ.' },
+  },
+] satisfies readonly Screen[];
+
+/* ── Sentinel Ops Console, the real file (src/assets/sentinel) ────────── */
+
+export const sentinelScreens = [
+  {
+    id: 'sentinel-lab' as const,
+    wide: true,
+    caption: { en: 'The lab, with the firewall selected', ar: 'المختبر مع تحديد الجدار الناري' },
+    alt: { en: 'A 3D rack of six devices beside a monitor and an analyst workstation. The firewall is selected and its panel shows power, interfaces, address and VLAN.', ar: 'خزانة ثلاثية الأبعاد من ستة أجهزة بجانب شاشة ومحطة عمل. الجدار الناري محدّد وتعرض لوحته الطاقة والواجهات والعنوان وVLAN.' },
+  },
+  {
+    id: 'sentinel-library' as const,
+    caption: { en: 'Drag parts from the library', ar: 'اسحب القطع من المكتبة' },
+    alt: { en: 'The component library open over the lab: firewall, core and access switches, servers, aggregator, NAS and patch panels.', ar: 'مكتبة المكوّنات مفتوحة فوق المختبر: جدار ناري ومبدّلات وخوادم ومجمِّع وتخزين ولوحات توصيل.' },
+  },
+  {
+    id: 'sentinel-console' as const,
+    caption: { en: 'A console on any device', ar: 'طرفية على أي جهاز' },
+    alt: { en: 'A simulated console session on a device, answering the help and show interfaces commands.', ar: 'جلسة طرفية محاكاة على جهاز، تردّ على أمرَي help وshow interfaces.' },
+  },
+  {
+    id: 'sentinel-roadmap' as const,
+    caption: { en: 'The Blue Team roadmap', ar: 'خارطة طريق الفريق الأزرق' },
+    alt: { en: 'The Blue Team Roadmap page, from zero to SOC analyst, with phase 1, Networking Fundamentals, open.', ar: 'صفحة خارطة طريق الفريق الأزرق، من الصفر إلى محلّل SOC، والمرحلة الأولى «أساسيات الشبكات» مفتوحة.' },
   },
 ] satisfies readonly Screen[];
 

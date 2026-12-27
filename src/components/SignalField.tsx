@@ -7,7 +7,7 @@ import { finePointer, prefersReducedMotion } from '@/lib/motion';
  * only feeds the cursor position and the grid offset; on touch screens and
  * with reduced motion the dots simply stay still.
  */
-export function SignalField({ variant }: { variant: 'hero' | 'footer' }): JSX.Element {
+export function SignalField(): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export function SignalField({ variant }: { variant: 'hero' | 'footer' }): JSX.El
   }, []);
 
   return (
-    <div ref={ref} className="field" data-variant={variant} data-intro={variant === 'hero' ? 'field' : undefined} aria-hidden>
+    <div ref={ref} className="field" data-intro="field" aria-hidden>
       <span className="field-dots" />
     </div>
   );

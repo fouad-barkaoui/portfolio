@@ -24,7 +24,7 @@ export function Hero(): JSX.Element {
 
   return (
     <section className="hero" aria-labelledby="hero-name">
-      <SignalField variant="hero" />
+      <SignalField />
       <div className="hero-guides" aria-hidden>
         <i data-intro="guide" style={{ top: '18%' }} />
         <i data-intro="guide" style={{ top: '82%' }} />

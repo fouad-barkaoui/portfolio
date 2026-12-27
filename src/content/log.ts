@@ -34,6 +34,14 @@ export interface LogEntry {
 const items: readonly LogItem[] = [
   {
     date: '2026-09',
+    project: 'sentinel',
+    lines: [
+      l('A SOC lab you can wire up in 3D: rack, cables, VLANs and a console on every device.', 'مختبر SOC توصّله بنفسك في ثلاثة أبعاد: خزانة وكابلات وVLAN وطرفية على كل جهاز.'),
+      l('One HTML file with `Three.js` built in, plus a ten-phase Blue Team roadmap.', 'ملف HTML واحد مدمج فيه `Three.js`، مع خارطة طريق للفريق الأزرق من عشر مراحل.'),
+    ],
+  },
+  {
+    date: '2026-09',
     project: 'kanz',
     lines: [
       l('A private workspace for notes, tasks, articles and courses on one spatial canvas.', 'مساحة عمل خاصة للملاحظات والمهام والمقالات والدورات على لوحة مكانية واحدة.'),
@@ -80,6 +88,22 @@ const items: readonly LogItem[] = [
     lines: [
       l('189 Windows commands in 13 chapters, each tagged by how risky it is to run.', '189 أمر ويندوز في 13 فصلًا، وكل أمر يحمل وسمًا يبيّن خطورة تشغيله.'),
       l('A plain static site; a `Python` script builds the 52-page PDF from the same data file.', 'موقع ثابت بسيط، وسكربت `Python` يبني ملف PDF من 52 صفحة من ملف البيانات نفسه.'),
+    ],
+  },
+  {
+    date: '2026-11',
+    project: 'events',
+    lines: [
+      l('298 Windows event codes in 20 families, each with a triage priority and collection advice.', '298 رمز حدث في ويندوز ضمن 20 عائلة، لكل منها أولوية فرز ونصيحة للجمع.'),
+      l('Every event comes with a `KQL` query ready to paste into Kibana.', 'مع كل حدث استعلام `KQL` جاهز للصق في Kibana.'),
+    ],
+  },
+  {
+    date: '2026-12',
+    project: 'casefile',
+    lines: [
+      l('Reads an alert, logs or a screenshot, then says who did what, how, and how it ended.', 'يقرأ تنبيهًا أو سجلات أو لقطة شاشة، ثم يقول من فعل ماذا وكيف وكيف انتهى الأمر.'),
+      l('29 detection patterns mapped to `MITRE ATT&CK`, with `ES|QL` to prove each step and a case opened in Elastic.', '29 نمط كشف مربوطًا بإطار `MITRE ATT&CK`، مع `ES|QL` لإثبات كل خطوة وحالة تُفتح في Elastic.'),
     ],
   },
 ];

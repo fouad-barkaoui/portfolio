@@ -23,12 +23,25 @@ import studioHome from '@/assets/studio/home.avif?w=800;1400;2400&format=avif;we
 import studioKeywords from '@/assets/studio/keyword-scan.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import studioParse from '@/assets/studio/parse-check.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import studioXyz from '@/assets/studio/xyz-rewrite.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefileStory from '@/assets/casefile/story.avif?w=800;1400;2304&format=avif;webp&as=picture';
+import casefileNext from '@/assets/casefile/next.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefileTimeline from '@/assets/casefile/timeline.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefileRecap from '@/assets/casefile/recap.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import eventsHome from '@/assets/events/home.avif?w=800;1400;2304&format=avif;webp&as=picture';
+import eventsEvent from '@/assets/events/event.avif?w=800;1400;2304&format=avif;webp&as=picture';
+import sentinelLab from '@/assets/sentinel/lab.avif?w=800;1440&format=avif;webp&as=picture';
+import sentinelLibrary from '@/assets/sentinel/library.avif?w=800;1440&format=avif;webp&as=picture';
+import sentinelConsole from '@/assets/sentinel/console.avif?w=800;1440&format=avif;webp&as=picture';
+import sentinelRoadmap from '@/assets/sentinel/roadmap.avif?w=800;1440&format=avif;webp&as=picture';
 import {
   assasScreens,
+  casefileScreens,
   diagrams,
+  eventsScreens,
   kanzScreens,
   projects,
   promptScreens,
+  sentinelScreens,
   studioScreens,
   tagLabels,
   ui,
@@ -47,12 +60,25 @@ import { Sticker } from './Sticker';
 
 type ShotId =
   | (typeof kanzScreens)[number]['id']
+  | (typeof casefileScreens)[number]['id']
+  | (typeof eventsScreens)[number]['id']
+  | (typeof sentinelScreens)[number]['id']
   | (typeof assasScreens)[number]['id']
   | (typeof studioScreens)[number]['id']
   | (typeof promptScreens)[number]['id']
   | (typeof windowsScreens)[number]['id'];
 
 const SHOT_PICS: Record<ShotId, ImagetoolsPicture> = {
+  'casefile-story': casefileStory,
+  'casefile-next': casefileNext,
+  'casefile-timeline': casefileTimeline,
+  'casefile-recap': casefileRecap,
+  'events-home': eventsHome,
+  'events-event': eventsEvent,
+  'sentinel-lab': sentinelLab,
+  'sentinel-library': sentinelLibrary,
+  'sentinel-console': sentinelConsole,
+  'sentinel-roadmap': sentinelRoadmap,
   'news-dark': newsDark,
   'arabic-rtl': arabicRtl,
   'salary-light': salaryLight,
@@ -80,6 +106,9 @@ const SHOT_PICS: Record<ShotId, ImagetoolsPicture> = {
 
 /** Real screenshots per case study, and the heading above them. */
 const SCREENS: Record<Project['id'], { title: L; list: readonly (Screen & { id: ShotId })[] }> = {
+  casefile: { title: ui.project.screensSamples, list: casefileScreens },
+  events: { title: ui.project.screens, list: eventsScreens },
+  sentinel: { title: ui.project.screensApp, list: sentinelScreens },
   kanz: { title: ui.project.screens, list: kanzScreens },
   windows: { title: ui.project.screens, list: windowsScreens },
   prompt: { title: ui.project.screens, list: promptScreens },

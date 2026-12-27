@@ -2,8 +2,8 @@
 
 **Live:** https://fouad-barkaoui.vercel.app
 
-SOC analyst and fullstack developer from Morocco. Case studies for Kanz (live
-product), Windows Field Manual (189-command Windows troubleshooting reference), Prompt Engine (prompt quality and security scanner), Resume Studio
+SOC analyst and fullstack developer from Morocco. Case studies for Casefile (SOC investigation tool), Kanz (live
+product), Windows Event Families, Sentinel Ops Console, Windows Field Manual (189-command Windows troubleshooting reference), Prompt Engine (prompt quality and security scanner), Resume Studio
 (offline AI resume optimizer) and ASSAS (codebase security scanner), the
 security learning path, the stack in context and every way to reach me. English and Arabic (full right-to-left), dark by default with
 a light theme. Stickers you can peel off and move around, sections on rounded sheets that
@@ -40,22 +40,22 @@ npm run preview   # serve dist/
 | Styles and theme tokens | `src/styles/index.css` |
 | Header logo (emoji portrait) | `src/components/Avatar.tsx` |
 | Portrait photo (social preview image only) | `src/assets/portrait/fouad.avif` |
-| Screenshots | `src/assets/kanz/`, `src/assets/prompt/`, `src/assets/studio/`, `src/assets/assas/` |
+| Screenshots | `src/assets/kanz/`, `src/assets/prompt/`, `src/assets/studio/`, `src/assets/assas/`, `src/assets/casefile/`, `src/assets/events/`, `src/assets/sentinel/` |
 | Official "Built with" logos (drop-in) | `src/assets/logos/` — see the README there |
 | Social preview image | generated at build by `scripts/og.mjs` → `public/og-image.jpg` |
 | Security headers (CSP, HSTS, …) | `vercel.json` |
 | Stickers (files, credits, license) | `src/assets/stickers/` · component in `src/components/Sticker.tsx` |
 | Scroll reveals | `src/lib/reveal.ts` (mark an element with `data-reveal="up"`, `pop`, `wipe`…) |
 | Moving band of roles | `src/components/Marquee.tsx` |
-| Crossing tape before Contact | `src/components/Tape.tsx` (both bands share `src/lib/useScrollMarquee.ts`) |
+| Crossing tape before Security | `src/components/Tape.tsx` (both bands share `src/lib/useScrollMarquee.ts`) |
 | Section sheets (rounded sheets that rise over each other) | `src/components/Sheet.tsx`, layout in `src/App.tsx`, styles under "Sheets" in `index.css` |
 | Menu transition (lime scribble that covers, jumps, wipes off) | `src/lib/wipe.ts` + `src/components/Wipe.tsx`; used by the header menu and the scroll index |
 | **Learning log entries** (add a day here) | `src/content/log.ts`; the ruler is `src/components/LearningLog.tsx` |
-| Signature "Fouad Barkaoui" (opening quote and footer) | lettering and pen path in `src/assets/brand/signature.json` (outlined from Mrs Saint Delafield, SIL OFL), `src/components/Signature.tsx`, styles under "Signature" in `index.css` |
+| Signature (opening quote) | ink and pen path in `src/assets/brand/signature.json`, drawn by `vite.config.ts`, styles under "Signature" in `index.css` |
 | Stack keyboard | `src/components/Stack.tsx` (icons by name at the top), styles under `.kb` in `index.css` |
 | Favicon | `public/favicon.svg`; `.ico` and the home-screen icon are generated from it by `scripts/og.mjs` |
 | Opening quote (before the page is revealed) | text in `index.html`, styles under "Opening quote" in `index.css`, skip in `src/lib/quote.ts` |
-| Footer (back-to-top lift, sign-off) | `src/components/Closing.tsx`, styles under "Footer" in `index.css` |
+| Footer (contact row, the name cut off by the page edge) | `src/components/Closing.tsx`, styles under "Footer" in `index.css` |
 | Menu (centred button; opens a card, or a full screen on phones) | `src/components/Header.tsx`, styles under "Header" in `index.css` |
 
 Change content only in `content.ts`; layout never needs touching.
@@ -74,7 +74,6 @@ from this folder, or connect the GitHub repo for automatic deploys.
 - Resume PDF (the Resume tile says "Soon")
 - Experience entries and Recognition (certificates, courses)
 - ASSAS architecture details to publish (the current diagram is labelled as a concept)
-- Smaller project cards — Sentinel Ops Console, Hrbān, the CTI aggregation tool,
-  the Resume Optimizer Studio, Spatial Notes — each needs a yes first
+- Smaller project cards — Hrbān, the CTI aggregation tool — each needs a yes first
 - Contact form backend (currently mailto only, by design)
 - Official logo files for the "Built with" row (optional: Simple Icons marks stand in until then, and MITRE ATT&CK shows a text label)

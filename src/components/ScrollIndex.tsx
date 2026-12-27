@@ -13,10 +13,13 @@ interface Entry {
 const ENTRIES: readonly Entry[] = [
   { id: 'about', label: ui.nav.about, level: 2 },
   { id: 'work', label: ui.nav.work, level: 2 },
+  { id: 'case-casefile', label: { en: 'Casefile', ar: 'Casefile' }, level: 3 },
   { id: 'case-kanz', label: { en: 'Kanz', ar: 'Kanz' }, level: 3 },
   { id: 'case-windows', label: { en: 'Windows Manual', ar: 'Windows Manual' }, level: 3 },
+  { id: 'case-events', label: { en: 'Event Families', ar: 'Event Families' }, level: 3 },
   { id: 'case-prompt', label: { en: 'Prompt Engine', ar: 'Prompt Engine' }, level: 3 },
   { id: 'case-studio', label: { en: 'Resume Studio', ar: 'Resume Studio' }, level: 3 },
+  { id: 'case-sentinel', label: { en: 'Sentinel Ops', ar: 'Sentinel Ops' }, level: 3 },
   { id: 'case-assas', label: { en: 'ASSAS', ar: 'ASSAS' }, level: 3 },
   { id: 'security', label: ui.nav.security, level: 2 },
   { id: 'log', label: ui.section.log, level: 2 },
