@@ -3127,104 +3127,494 @@ img {
 .contact-main .section-head {
   margin-bottom: 0;
 }
-.socials {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+/* Social wall (SocialHub.tsx): each tile owns a scene and a light colour. */
+.contact-socials {
+  container-type: inline-size;
+}
+.hub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.social {
+.hub-cell {
+  --glow: 228 242 34;
+  --px: 0;
+  --py: 0;
+  position: relative;
+  perspective: 900px;
+}
+.hub-cell[data-id='linkedin'] {
+  --glow: 74 158 255;
+}
+.hub-cell[data-id='instagram'] {
+  --glow: 253 73 120;
+}
+.hub-cell[data-id='resume'] {
+  --glow: 247 190 80;
+}
+.hub-cell:is([data-id='github'], [data-id='resume']) {
+  grid-column: 1 / -1;
+}
+.hub-tile {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-height: 248px;
+  box-sizing: border-box;
+  border-radius: 22px;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: color-mix(in oklab, var(--bg-2) 80%, transparent);
+  background: var(--bg-2);
   color: var(--ink);
   text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transform: rotateX(calc(var(--py) * -7deg)) rotateY(calc(var(--px) * 8deg));
   transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
+    transform 0.45s var(--ease-out),
+    scale 0.2s var(--ease-out);
 }
-a.social:hover {
-  border-color: var(--line-2);
-  background: rgb(var(--tint) / 0.05);
+.hub-tile:active {
+  scale: 0.98;
 }
-a.social:hover .social-go {
-  color: var(--ink);
-  transform: translate(2px, -2px);
+.hub-cell[data-id='resume'] .hub-tile {
+  min-height: 196px;
 }
-[dir='rtl'] a.social:hover .social-go {
-  transform: scaleX(-1) translate(2px, -2px);
+/* The shared light: a wash on the surface and a bright run along the edge. */
+.hub-tile::before,
+.hub-tile::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
 }
-.social.is-locked {
-  border-style: dashed;
-  background: transparent;
+.hub-tile::before {
+  z-index: -1;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--glow) / 0.16), transparent 72%);
 }
-.social-icon {
+.hub-tile::after {
+  z-index: 3;
+  padding: 1.5px;
+  background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--glow)), transparent 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.hub:hover .hub-tile::after,
+.hub-tile:focus-visible::after,
+.hub-tile:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+.hub-tile:focus-visible {
+  outline-offset: 4px;
+  border-radius: 22px;
+}
+.hub-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  translate: calc(var(--px) * -10px) calc(var(--py) * -10px);
+  transition: translate 0.45s var(--ease-out);
+}
+.hub-go {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 2;
   display: grid;
   place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    rotate 0.45s var(--ease-jump),
+    scale 0.45s var(--ease-jump);
+}
+.hub-tile:is(:hover, :focus-visible) .hub-go {
+  background: var(--ink);
+  color: var(--bg);
+  scale: 1.1;
+}
+.hub-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 46px 18px 18px;
+  background: linear-gradient(to top, var(--bg-2) 56%, transparent);
+}
+.hub-mark {
+  display: grid;
   flex-shrink: 0;
+  place-items: center;
+  align-self: flex-start;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--line-2);
+  border-radius: 11px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
 }
-.social.is-locked .social-icon {
-  color: var(--muted);
-}
-.social-text {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 1px;
-}
-.social-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-weight: 650;
-}
-.social-handle {
-  color: var(--muted);
-  font-size: 14.5px;
-}
-.social-note {
-  color: var(--muted);
-  font-size: 13.5px;
-  font-style: italic;
-}
-:lang(ar) .social-note {
-  font-style: normal;
-}
-.social-go {
-  flex-shrink: 0;
-  color: var(--muted);
-  transition:
-    transform 0.2s var(--ease-out),
-    color 0.15s ease;
-}
-
-/* Official brand tiles on the contact cards */
-.social-icon[data-brand] {
-  border: 0;
+.hub-mark[data-brand] {
   color: #fff;
-  transition: transform 0.35s var(--ease-snap);
 }
-.social-icon[data-brand='github'] {
+.hub-mark[data-brand='github'] {
   background: #181717;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
-.social-icon[data-brand='linkedin'] {
+.hub-mark[data-brand='linkedin'] {
   background: #0a66c2;
+  box-shadow: none;
 }
-.social-icon[data-brand='instagram'] {
+.hub-mark[data-brand='instagram'] {
   background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  box-shadow: none;
+}
+.hub-text {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.hub-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.hub-handle,
+.hub-note {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.hub-handle {
+  justify-self: start;
+}
+.hub-note {
+  text-wrap: pretty;
+}
+/* Half-width tiles stack: mark, then words. */
+.hub-cell:is([data-id='linkedin'], [data-id='instagram']) .hub-foot {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 40px 16px 16px;
+}
+.hub-cell:is([data-id='linkedin'], [data-id='instagram']) .hub-tile {
+  min-height: 292px;
+}
+
+/* GitHub: a grid of squares that spells the name. */
+.hub-grid {
+  position: absolute;
+  top: 18px;
+  inset-inline: 18px;
+  width: calc(100% - 36px);
+  height: auto;
+  overflow: visible;
+}
+.hub-grid rect {
+  fill: rgb(var(--tint) / 0.055);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.9s ease,
+    scale 0.6s var(--ease-out);
+}
+.hub-grid [data-v='1'] {
+  fill: color-mix(in oklab, var(--accent) 20%, var(--bg-2));
+}
+.hub-grid [data-v='2'] {
+  fill: var(--accent);
+}
+:root[data-theme='light'] .hub-grid [data-v='2'] {
+  fill: #a9b800;
+}
+.hub-grid [data-hot] {
+  fill: var(--ink);
+  scale: 1.22;
+  transition-duration: 0.05s;
+}
+.hub-cell[data-id='github'] .hub-go {
+  top: auto;
+  bottom: 18px;
+}
+.hub-cell[data-id='github'] .hub-foot {
+  padding-inline-end: 66px;
+}
+
+/* LinkedIn: a network around one node. */
+.hub-net {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 176px;
+}
+.hub-net path {
+  fill: none;
+  stroke: rgb(var(--glow) / 0.34);
+  stroke-width: 1.1;
+}
+.hub-net .hub-pulse {
+  stroke: rgb(var(--glow));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.14 2;
+  stroke-dashoffset: 0.15;
+  opacity: 0;
+}
+.hub-net circle {
+  fill: color-mix(in oklab, rgb(var(--glow)) 55%, var(--bg-2));
+}
+.hub-net [data-me] {
+  fill: rgb(var(--glow));
+  stroke: rgb(var(--glow) / 0.28);
+  stroke-width: 9;
+}
+
+/* Instagram: his face in a story ring. */
+.hub-ring {
+  position: absolute;
+  top: 26px;
+  inset-inline-start: 20px;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+}
+.hub-ring > svg:first-child {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.hub-ring > svg:first-child circle {
+  fill: none;
+  stroke: url(#hub-insta);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 100 0;
+  transform-origin: center;
+}
+.hub-tile:is(:hover, :focus-visible) .avatar-head {
+  rotate: 7deg;
+}
+.hub-tile:is(:hover, :focus-visible) .avatar-wink {
+  scale: 1 0.16;
+}
+
+/* Resume: a page still under seal. */
+.hub-paper {
+  position: absolute;
+  top: 26px;
+  inset-inline-end: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 132px;
+  height: 200px;
+  box-sizing: border-box;
+  padding: 16px 14px;
+  border-radius: 8px;
+  background: #f6f3ea;
+  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.55);
+  rotate: 7deg;
+  overflow: hidden;
+  transition:
+    rotate 0.55s var(--ease-jump),
+    translate 0.55s var(--ease-jump);
+}
+[dir='rtl'] .hub-paper {
+  rotate: -7deg;
+}
+.hub-tile:is(:hover, :focus-visible) .hub-paper {
+  rotate: 2deg;
+  translate: 0 -10px;
+}
+.hub-paper-head {
+  width: 34px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: #c2202b;
+}
+.hub-bar {
+  width: var(--w);
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: #17161a;
+}
+.hub-lock {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f7be50;
+  color: #2b1c00;
+  box-shadow: 0 0 0 5px #f6f3ea;
+  translate: -50% 0;
+}
+.hub-scan {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46px;
+  background: linear-gradient(to bottom, transparent, rgb(247 190 80 / 0.42));
+  border-bottom: 2px solid #e89b12;
+  opacity: 0;
+}
+.hub-cell[data-id='resume'] .hub-foot {
+  max-width: 62%;
+  padding-top: 18px;
+  background: none;
+}
+.hub-cell[data-id='resume'] .hub-go {
+  top: auto;
+  bottom: 18px;
+}
+
+/* Wide single column (tablets): four across the wall. */
+@container (min-width: 700px) {
+  .hub {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hub-cell[data-id='github'] {
+    grid-column: span 2;
+  }
+}
+@container (max-width: 400px) {
+  .hub-paper {
+    inset-inline-end: 22px;
+    width: 106px;
+    padding: 14px 11px;
+  }
+  .hub-cell[data-id='resume'] .hub-foot {
+    max-width: 64%;
+    padding-inline-end: 6px;
+  }
+}
+@container (max-width: 330px) {
+  .hub-cell[data-id='resume'] .hub-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 52%;
+    padding: 18px 0 16px 16px;
+  }
+  [dir='rtl'] .hub-cell[data-id='resume'] .hub-foot {
+    padding: 18px 16px 16px 0;
+  }
+  .hub-paper {
+    inset-inline-end: 16px;
+  }
+  .hub-cell {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The name is typed in, square by square, each time it comes on screen. */
+  .hub-tile[data-live] .hub-grid [data-v='2'] {
+    animation: hub-pop 0.6s calc(var(--c) * 34ms) var(--ease-jump) both;
+  }
+  .hub-tile[data-live] .hub-net circle {
+    animation: hub-bob 5s calc(var(--c) * -0.7s) ease-in-out infinite alternate;
+  }
+  .hub-tile[data-live]:is(:hover, :focus-visible) .hub-pulse {
+    animation: hub-send 1.5s calc(var(--c) * 90ms) ease-in-out infinite;
+  }
+  .hub-tile[data-live] .hub-ring > svg:first-child circle {
+    animation: hub-story 1.5s 0.25s var(--ease-osmo) both;
+  }
+  .hub-tile[data-live]:is(:hover, :focus-visible) .hub-ring > svg:first-child circle {
+    animation: hub-spin 2.4s linear infinite;
+  }
+  .hub-tile[data-live] .hub-scan {
+    animation: hub-scan 1.9s 0.7s ease-in-out 2;
+  }
+  .hub-tile[data-live]:is(:hover, :focus-visible) .hub-scan {
+    animation: hub-scan 1.7s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-tile,
+  .hub-art,
+  .hub-go,
+  .hub-paper,
+  .hub-grid rect {
+    transition: none;
+  }
+}
+@keyframes hub-pop {
+  from {
+    fill: rgb(var(--tint) / 0.055);
+    transform: scale(0.3);
+  }
+}
+@keyframes hub-bob {
+  from {
+    transform: translate(-1.5px, -2px);
+  }
+  to {
+    transform: translate(1.5px, 2.5px);
+  }
+}
+@keyframes hub-send {
+  0% {
+    opacity: 1;
+    stroke-dashoffset: 0.15;
+  }
+  70%,
+  100% {
+    opacity: 1;
+    stroke-dashoffset: -1.05;
+  }
+}
+@keyframes hub-story {
+  from {
+    stroke-dasharray: 0 100;
+    rotate: -90deg;
+  }
+}
+@keyframes hub-spin {
+  0% {
+    stroke-dasharray: 18 7;
+    rotate: 0deg;
+  }
+  100% {
+    stroke-dasharray: 18 7;
+    rotate: 360deg;
+  }
+}
+@keyframes hub-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(200px);
+  }
 }
 
 /* ── Reading progress pill (ScrollIndex.tsx, ported from Kanz) ────────── */

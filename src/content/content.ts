@@ -668,7 +668,7 @@ export const socials: readonly Social[] = [
     name: l('Resume', 'السيرة الذاتية'),
     handle: l('PDF · on its way', 'PDF · في الطريق'),
     status: 'soon',
-    note: l('My resume is coming soon.', 'سيرتي الذاتية ستكون متاحة قريبًا.'),
+    note: l('Need it now? Ask me by email.', 'تحتاجها الآن؟ اطلبها عبر البريد.'),
   },
   {
     id: 'github',
@@ -676,7 +676,7 @@ export const socials: readonly Social[] = [
     handle: l('fouad-barkaoui', 'fouad-barkaoui'),
     url: 'https://github.com/fouad-barkaoui',
     status: 'building',
-    note: l('A brand-new account. Repositories are on their way.', 'حساب جديد كليًا، والمستودعات في الطريق.'),
+    note: l('The code of this site is public here, with more on the way.', 'شيفرة هذا الموقع متاحة هنا للجميع، والمزيد في الطريق.'),
   },
   {
     id: 'linkedin',
@@ -684,7 +684,7 @@ export const socials: readonly Social[] = [
     handle: l('fouad-barkaoui', 'fouad-barkaoui'),
     url: 'https://www.linkedin.com/in/fouad-barkaoui/',
     status: 'inProgress',
-    note: l('The profile is still being put together.', 'ما زلت أجهّز الملف الشخصي.'),
+    note: l('Still being put together.', 'ما زلت أجهّزه.'),
   },
   {
     id: 'instagram',
@@ -819,6 +819,8 @@ export const ui = {
     languages: l('Languages', 'اللغات'),
     email: l('Email', 'البريد'),
   },
+  /** Subject line when someone asks for the resume. */
+  resumeSubject: 'Resume request',
   copyEmail: l('Copy email address', 'نسخ عنوان البريد الإلكتروني'),
   copied: l('Copied', 'تم النسخ'),
   copiedLive: l('Email address copied to clipboard', 'تم نسخ البريد الإلكتروني إلى الحافظة'),

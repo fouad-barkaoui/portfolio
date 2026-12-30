@@ -57,6 +57,7 @@ npm run preview   # serve dist/
 | Stack wiring map (tools ↔ projects) | `src/components/Stack.tsx` (icons by name at the top; links come from `usedIn` in `content.ts`), styles under `.wire` in `index.css` |
 | Favicon | `public/favicon.svg`; `.ico` and the home-screen icon are generated from it by `scripts/og.mjs` |
 | Opening (signature, count to 100%, chip and board) | markup in `index.html`, look and timing under "Opening" in `index.css`, circuit board in `src/lib/board.ts`, skip in `src/lib/opening.ts` |
+| Social wall (four living tiles; words in `content.ts`) | `src/components/SocialHub.tsx`, styles under "Social wall" in `index.css` |
 | Footer (contact row, the name cut off by the page edge) | `src/components/Closing.tsx`, styles under "Footer" in `index.css` |
 | Menu (centred button; opens a card, or a full screen on phones) | `src/components/Header.tsx`, styles under "Header" in `index.css` |
 

@@ -4,15 +4,14 @@ import {
   BriefcaseBusiness,
   FileBadge,
   FilePenLine,
-  FileText,
   GraduationCap,
   IdCard,
   Mail,
   Route,
   type LucideIcon,
 } from 'lucide-react';
-import { useRef, type CSSProperties, type PointerEvent } from 'react';
-import { identity, motto, socials, soon, ui, type L, type Slot, type SlotId, type Social } from '@/content/content';
+import { useRef, type PointerEvent } from 'react';
+import { identity, motto, socials, soon, ui, type L, type Slot, type SlotId } from '@/content/content';
 import { useLang } from '@/lib/i18n';
 import { useMagnetic } from '@/lib/motion';
 import { scrollToId } from '@/lib/scroll';
@@ -20,6 +19,7 @@ import { briefUi } from '@/content/brief';
 import { openBrief } from '@/lib/brief';
 import { BrandIcon, isBrand } from './BrandIcons';
 import { CopyEmail, SectionHead, Status } from './primitives';
+import { SocialHub } from './SocialHub';
 import { Sticker } from './Sticker';
 
 /* ── Experience & Recognition: empty on purpose ────────────────────────
@@ -112,42 +112,6 @@ export function Motto(): JSX.Element {
 }
 
 /* ── Contact ──────────────────────────────────────────────────────────── */
-
-function SocialTile({ s }: { s: Social }): JSX.Element {
-  const { t } = useLang();
-  const noteId = s.note ? `social-note-${s.id}` : undefined;
-  const body = (
-    <>
-      <span className="social-icon" data-brand={isBrand(s.id) ? s.id : undefined} aria-hidden>
-        {isBrand(s.id) ? <BrandIcon id={s.id} size={20} /> : <FileText size={18} strokeWidth={1.7} />}
-      </span>
-      <span className="social-text">
-        <span className="social-name">
-          {t(s.name)}
-          {s.status ? <Status>{t(ui.status[s.status])}</Status> : null}
-        </span>
-        <span className="social-handle" dir="auto">
-          {t(s.handle)}
-        </span>
-        {s.note ? (
-          <span id={noteId} className="social-note">
-            {t(s.note)}
-          </span>
-        ) : null}
-      </span>
-      {s.url ? <ArrowUpRight className="social-go flip-rtl" size={16} strokeWidth={1.8} aria-hidden /> : null}
-    </>
-  );
-  return s.url ? (
-    <a className="social" href={s.url} target="_blank" rel="noopener noreferrer me" aria-describedby={noteId}>
-      {body}
-    </a>
-  ) : (
-    <div className="social is-locked" aria-describedby={noteId}>
-      {body}
-    </div>
-  );
-}
 
 /** The 30-second version for recruiters: roles, proof, how to reach me. */
 function HireCard(): JSX.Element {
@@ -246,13 +210,7 @@ export function Contact(): JSX.Element {
           <h3 className="sub-title" data-reveal="up">
             {t(ui.section.socials)}
           </h3>
-          <ul className="socials">
-            {socials.map((s, k) => (
-              <li key={s.id} data-reveal="up" style={{ '--k': k } as CSSProperties}>
-                <SocialTile s={s} />
-              </li>
-            ))}
-          </ul>
+          <SocialHub />
         </div>
       </div>
     </section>
