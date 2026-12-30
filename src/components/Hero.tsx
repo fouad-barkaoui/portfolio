@@ -58,8 +58,8 @@ export function Hero(): JSX.Element {
               </span>
             ))}
           </h1>
-          <Sticker name="nazar" size={104} rot={-11} className="stk-hero-nazar" drift={-26} delay={0} intro />
-          <Sticker name="sparkle-trio" size={66} rot={10} className="stk-hero-spark" drift={34} delay={180} intro float />
+          <Sticker name="lock" size={150} rot={0} className="stk-hero-lock" drift={-26} delay={0} intro />
+          <Sticker name="code" size={84} rot={0} className="stk-hero-code" drift={34} delay={180} intro float />
           <span className="sticker-hint" aria-hidden>
             <span className="note-text">{t(ui.stickers.hint)}</span>
             <svg className="note-arrow" viewBox="0 0 44 40" width="44" height="40">

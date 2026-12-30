@@ -16,8 +16,8 @@ still for visitors who prefer reduced motion.
 React 18 · TypeScript (strict) · Vite · Tailwind CSS v4 · Lenis (smooth scroll) ·
 lucide-react · vite-imagetools (AVIF/WebP) · self-hosted fonts via Fontsource
 (Source Sans 3, Unbounded, Caveat, JetBrains Mono, IBM Plex Sans Arabic) ·
-SVG stickers from [Stick It Up](https://stickitupx.vercel.app/stickers) by Samiran De
-(self-hosted, license in `src/assets/stickers/LICENSE.md`).
+Isometric 3D drawings from [Overflow Design](https://www.overflow.design/isometric/)
+(free set, self-hosted, licence in `src/assets/iso/LICENSE.md`).
 
 The page is prerendered at build time (`scripts/prerender.mjs`), so the first
 paint needs no JavaScript; React then hydrates it.
@@ -44,7 +44,7 @@ npm run preview   # serve dist/
 | Official "Built with" logos (drop-in) | `src/assets/logos/` — see the README there |
 | Social preview image | generated at build by `scripts/og.mjs` → `public/og-image.jpg` |
 | Security headers (CSP, HSTS, …) | `vercel.json` |
-| Stickers (files, credits, license) | `src/assets/stickers/` · component in `src/components/Sticker.tsx` |
+| 3D drawings (files, licence) | `src/assets/iso/` · component in `src/components/Sticker.tsx` |
 | Scroll reveals | `src/lib/reveal.ts` (mark an element with `data-reveal="up"`, `pop`, `wipe`…) |
 | Moving band of roles | `src/components/Marquee.tsx` |
 | Crossing tape before Security | `src/components/Tape.tsx` (both bands share `src/lib/useScrollMarquee.ts`) |

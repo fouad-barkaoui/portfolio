@@ -1,40 +1,38 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
-import cosmicEye from '@/assets/stickers/cosmic-eye.svg?url';
-import eyeSplat from '@/assets/stickers/eye-splat.svg?url';
-import flame from '@/assets/stickers/flame.svg?url';
-import globe from '@/assets/stickers/globe.svg?url';
-import kuroLaptop from '@/assets/stickers/kuro-laptop.svg?url';
-import kuroRocket from '@/assets/stickers/kuro-rocket.svg?url';
-import nazar from '@/assets/stickers/nazar.svg?url';
-import peaceHand from '@/assets/stickers/peace-hand.svg?url';
-import pipCoffee from '@/assets/stickers/pip-coffee.svg?url';
-import pipDetective from '@/assets/stickers/pip-detective.svg?url';
-import pipHeadphones from '@/assets/stickers/pip-headphones.svg?url';
-import sparkleTrio from '@/assets/stickers/sparkle-trio.svg?url';
-import sparkles from '@/assets/stickers/sparkles.svg?url';
-import star from '@/assets/stickers/star.svg?url';
+import branch from '@/assets/iso/branch.svg?url';
+import browser from '@/assets/iso/browser.svg?url';
+import cloud from '@/assets/iso/cloud.svg?url';
+import code from '@/assets/iso/code.svg?url';
+import database from '@/assets/iso/database.svg?url';
+import deploy from '@/assets/iso/deploy.svg?url';
+import devices from '@/assets/iso/devices.svg?url';
+import growth from '@/assets/iso/growth.svg?url';
+import layers from '@/assets/iso/layers.svg?url';
+import lock from '@/assets/iso/lock.svg?url';
+import mail from '@/assets/iso/mail.svg?url';
+import server from '@/assets/iso/server.svg?url';
+import shield from '@/assets/iso/shield.svg?url';
 import { finePointer, prefersReducedMotion } from '@/lib/motion';
 
 /**
- * Die-cut vinyl stickers from the "Stick It Up" pack by Samiran De
- * (see src/assets/stickers/LICENSE.md). Self-hosted, so the CSP's
+ * Isometric 3D drawings of IT things, free stills from Overflow Design in the
+ * site's colours (see src/assets/iso/LICENSE.md). Self-hosted, so the CSP's
  * img-src 'self' holds. Width and height are the files' own, for layout.
  */
 export const STICKERS = {
-  'cosmic-eye': { src: cosmicEye, w: 516, h: 464 },
-  'eye-splat': { src: eyeSplat, w: 305, h: 300 },
-  flame: { src: flame, w: 248, h: 275 },
-  globe: { src: globe, w: 320, h: 320 },
-  'kuro-laptop': { src: kuroLaptop, w: 528, h: 528 },
-  'kuro-rocket': { src: kuroRocket, w: 528, h: 528 },
-  nazar: { src: nazar, w: 400, h: 400 },
-  'peace-hand': { src: peaceHand, w: 289, h: 301 },
-  'pip-coffee': { src: pipCoffee, w: 456, h: 456 },
-  'pip-detective': { src: pipDetective, w: 456, h: 456 },
-  'pip-headphones': { src: pipHeadphones, w: 456, h: 456 },
-  'sparkle-trio': { src: sparkleTrio, w: 307, h: 307 },
-  sparkles: { src: sparkles, w: 302, h: 301 },
-  star: { src: star, w: 725, h: 637 },
+  branch: { src: branch, w: 400, h: 331 },
+  browser: { src: browser, w: 364, h: 400 },
+  cloud: { src: cloud, w: 400, h: 246 },
+  code: { src: code, w: 400, h: 280 },
+  database: { src: database, w: 301, h: 400 },
+  deploy: { src: deploy, w: 231, h: 400 },
+  devices: { src: devices, w: 348, h: 400 },
+  growth: { src: growth, w: 400, h: 258 },
+  layers: { src: layers, w: 400, h: 325 },
+  lock: { src: lock, w: 400, h: 373 },
+  mail: { src: mail, w: 337, h: 400 },
+  server: { src: server, w: 377, h: 400 },
+  shield: { src: shield, w: 278, h: 400 },
 } as const;
 
 export type StickerName = keyof typeof STICKERS;
@@ -62,7 +60,7 @@ const DRAG_SLOP = 4;
 
 /**
  * A sticker slapped onto the page. It lands with a little overshoot when it
- * scrolls in, lifts and tilts toward the cursor with a vinyl sheen, and with a
+ * scrolls in, lifts and tilts toward the cursor with a soft sheen, and with a
  * mouse it can be peeled off and stuck somewhere else in its section (double
  * click puts it back). A tap or click without moving gives it a wiggle.
  * Decorative only: hidden from assistive tech and never focusable.

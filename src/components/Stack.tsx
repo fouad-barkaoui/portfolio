@@ -152,7 +152,7 @@ export function Stack(): JSX.Element {
         title={ui.section.stack}
         count={KEYS.length}
         sub={ui.section.stackSub}
-        sticker={<Sticker name="pip-headphones" size={84} rot={-7} drift={-18} float />}
+        sticker={<Sticker name="layers" size={112} rot={0} drift={-18} float />}
       />
 
       <div className="kb" data-reveal="up">

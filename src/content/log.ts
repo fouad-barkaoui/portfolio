@@ -102,8 +102,9 @@ const items: readonly LogItem[] = [
     date: '2026-12',
     project: 'casefile',
     lines: [
-      l('Reads an alert, logs or a screenshot, then says who did what, how, and how it ended.', 'يقرأ تنبيهًا أو سجلات أو لقطة شاشة، ثم يقول من فعل ماذا وكيف وكيف انتهى الأمر.'),
-      l('29 detection patterns mapped to `MITRE ATT&CK`, with `ES|QL` to prove each step and a case opened in Elastic.', '29 نمط كشف مربوطًا بإطار `MITRE ATT&CK`، مع `ES|QL` لإثبات كل خطوة وحالة تُفتح في Elastic.'),
+      l('Reads an alert export from any tool, joins related alerts into incidents and scores each with its reasons.', 'يقرأ تنبيهات مُصدَّرة من أي أداة، ويجمع المترابط منها في حوادث، ويقيّم كلًّا منها مع أسبابه.'),
+      l('39 detections mapped to `MITRE ATT&CK`, with `ES|QL` to prove each step and a case opened in Elastic.', '39 كشفًا مربوطًا بإطار `MITRE ATT&CK`، مع `ES|QL` لإثبات كل خطوة وحالة تُفتح في Elastic.'),
+      l('New: response playbooks. A person approves each action, and it is sent through a signed webhook.', 'جديد: أدلة استجابة. يوافق شخص على كل إجراء، ثم يُرسَل عبر webhook موقَّع.'),
     ],
   },
 ];

@@ -66,7 +66,7 @@ export function About(): JSX.Element {
 
         <aside className="facts card" aria-label={t(ui.notes.basics)} data-reveal="up" style={{ '--k': 2 } as CSSProperties}>
           <Note>{t(ui.notes.basics)}</Note>
-          <Sticker name="kuro-laptop" size={108} rot={9} className="stk-facts" drift={18} />
+          <Sticker name="devices" size={124} rot={0} className="stk-facts" drift={18} />
           <dl>
             {facts.map((f) => {
               const Icon = f.icon;
@@ -85,7 +85,7 @@ export function About(): JSX.Element {
       </div>
 
       <div className="how">
-        <Sticker name="pip-coffee" size={78} rot={-8} className="stk-how" drift={-16} delay={120} float />
+        <Sticker name="database" size={62} rot={0} className="stk-how" drift={-16} delay={120} float />
         <h3 className="how-title" data-reveal="up">
           {t(ui.section.howIWork)}
         </h3>

@@ -23,10 +23,10 @@ import studioHome from '@/assets/studio/home.avif?w=800;1400;2400&format=avif;we
 import studioKeywords from '@/assets/studio/keyword-scan.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import studioParse from '@/assets/studio/parse-check.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import studioXyz from '@/assets/studio/xyz-rewrite.avif?w=600;1000;1800&format=avif;webp&as=picture';
-import casefileStory from '@/assets/casefile/story.avif?w=800;1400;2304&format=avif;webp&as=picture';
-import casefileNext from '@/assets/casefile/next.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefileInvestigation from '@/assets/casefile/investigation.avif?w=800;1400;2304&format=avif;webp&as=picture';
+import casefileStory from '@/assets/casefile/story.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefileResponse from '@/assets/casefile/response.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import casefileTimeline from '@/assets/casefile/timeline.avif?w=600;1000;1800&format=avif;webp&as=picture';
-import casefileRecap from '@/assets/casefile/recap.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import eventsHome from '@/assets/events/home.avif?w=800;1400;2304&format=avif;webp&as=picture';
 import eventsEvent from '@/assets/events/event.avif?w=800;1400;2304&format=avif;webp&as=picture';
 import sentinelLab from '@/assets/sentinel/lab.avif?w=800;1440&format=avif;webp&as=picture';
@@ -70,9 +70,9 @@ type ShotId =
 
 const SHOT_PICS: Record<ShotId, ImagetoolsPicture> = {
   'casefile-story': casefileStory,
-  'casefile-next': casefileNext,
+  'casefile-investigation': casefileInvestigation,
+  'casefile-response': casefileResponse,
   'casefile-timeline': casefileTimeline,
-  'casefile-recap': casefileRecap,
   'events-home': eventsHome,
   'events-event': eventsEvent,
   'sentinel-lab': sentinelLab,
@@ -501,7 +501,7 @@ export function Projects(): JSX.Element {
         note={ui.notes.building}
         title={ui.section.projects}
         count={projects.length}
-        sticker={<Sticker name="kuro-rocket" size={86} rot={-12} drift={-20} float />}
+        sticker={<Sticker name="browser" size={92} rot={0} drift={-20} float />}
       />
       <div className="carousel" aria-roledescription={t(ui.project.carousel)}>
         <div ref={bar} className="carousel-bar">

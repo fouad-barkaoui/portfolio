@@ -117,24 +117,27 @@ export const projects: readonly Project[] = [
     start: '2026-12',
     problem: l('A security alert rarely says what happened. An analyst has to pull the facts out of raw logs, work out who did what and how it ended, then write it all up as a case, usually while the next alert is waiting.', 'نادرًا ما يقول التنبيه الأمني ما الذي حدث فعلًا. على المحلّل أن يستخرج الوقائع من سجلات خام، ويفهم من فعل ماذا وكيف انتهى الأمر، ثم يكتب كل ذلك في ملف حالة، بينما ينتظره التنبيه التالي.'),
     does: [
-      l('Paste an alert, raw logs or a screenshot. It sorts the facts (machine, account, what ran, where it connected) and asks the one question the logs cannot answer.', 'ألصق تنبيهًا أو سجلات خامًا أو لقطة شاشة. يرتّب الوقائع (الجهاز والحساب وما شُغِّل ووجهة الاتصال) ويسألك السؤال الوحيد الذي لا تجيب عنه السجلات.'),
+      l('Drop a CSV export from any security tool and the investigation starts. It works out what each column holds, in English or French, and also reads single alerts, raw logs and screenshots.', 'أفلت ملف CSV مُصدَّرًا من أي أداة أمنية فيبدأ التحقيق. يفهم ما يحمله كل عمود، بالإنجليزية أو الفرنسية، ويقرأ أيضًا التنبيهات المفردة والسجلات الخام ولقطات الشاشة.'),
+      l('Joins related alerts into incidents, scores each one with every point for and against, says what to do first, and sets the noise aside with a reason.', 'يجمع التنبيهات المترابطة في حوادث، ويقيّم كلًّا منها مع كل نقطة لها وعليها، ويقول ما يجب فعله أولًا، ويضع الضجيج جانبًا مع ذكر السبب.'),
       l('Tells the story: who did it, how, and how it ended, each from evidence in the input. When the logs do not say, it answers "not known yet".', 'يروي القصة: من فعلها وكيف وكيف انتهت، وكل جواب من دليل في المدخلات. وحين لا تقول السجلات، يجيب «غير معروف بعد».'),
-      l('Matches 29 detection patterns to MITRE ATT&CK techniques, decodes PowerShell commands and suggests the next checks as ready-to-paste KQL and ES|QL.', 'يطابق 29 نمط كشف مع تقنيات MITRE ATT&CK، ويفكّ ترميز أوامر PowerShell، ويقترح الفحوصات التالية كاستعلامات KQL وES|QL جاهزة للصق.'),
-      l('Builds a timeline around the alert, looks up public indicators when you press the button, and opens the finished case in Elastic.', 'يبني خطًا زمنيًا حول التنبيه، ويبحث عن المؤشّرات العامة عندما تضغط الزر، ويفتح الحالة المكتملة في Elastic.'),
+      l('Gives each incident a response playbook: before acting, contain, clean up, recover, close. Steps such as isolating a machine or blocking an address can be sent to your own tools once a person approves them.', 'يعطي كل حادث دليل استجابة: قبل التصرّف، الاحتواء، التنظيف، الاستعادة، الإغلاق. ويمكن إرسال خطوات مثل عزل جهاز أو حجب عنوان إلى أدواتك بعد أن يوافق عليها شخص.'),
+      l('Matches 39 detections to MITRE ATT&CK, ten of which need many events to show, and opens the finished case in Elastic with its evidence, timeline and next checks.', 'يطابق 39 كشفًا مع MITRE ATT&CK، عشرة منها لا تظهر إلا عبر أحداث كثيرة، ويفتح الحالة المكتملة في Elastic مع أدلتها وخطها الزمني وفحوصاتها التالية.'),
     ],
-    built: l('Python with its standard library only, so there is nothing to install and it runs on an isolated network. The analysis engine is plain JavaScript in the page. Screenshots are read on the machine by a bundled copy of Tesseract. It talks to Elasticsearch and Kibana through their APIs.', 'Python بمكتبته القياسية فقط، فلا شيء للتثبيت ويعمل على شبكة معزولة. محرّك التحليل JavaScript خالصة داخل الصفحة. وتُقرأ لقطات الشاشة على الجهاز نفسه بنسخة مرفقة من Tesseract. ويتّصل بـ Elasticsearch وKibana عبر واجهاتهما.'),
+    built: l('Python with its standard library only, so there is nothing to install and it runs on an isolated network. The investigation engine is plain JavaScript in the page: fixed rules, no AI model, so the same file always gives the same answer. Screenshots are read on the machine by a bundled copy of Tesseract. It talks to Elasticsearch and Kibana through their APIs, and to response tools through a signed webhook.', 'Python بمكتبته القياسية فقط، فلا شيء للتثبيت ويعمل على شبكة معزولة. محرّك التحقيق JavaScript خالصة داخل الصفحة: قواعد ثابتة دون نموذج ذكاء اصطناعي، فالملف نفسه يعطي دائمًا الجواب نفسه. وتُقرأ لقطات الشاشة على الجهاز نفسه بنسخة مرفقة من Tesseract. ويتّصل بـ Elasticsearch وKibana عبر واجهاتهما، وبأدوات الاستجابة عبر webhook موقَّع.'),
     security: [
-      l('Nothing leaves the machine until you say so. Web lookups run only when you press the button.', 'لا شيء يغادر الجهاز حتى تأذن. عمليات البحث على الويب تعمل فقط عندما تضغط الزر.'),
-      l('Private addresses, internal names, accounts and machine names are blocked from lookups twice: in the page and in the program.', 'العناوين الخاصة والأسماء الداخلية والحسابات وأسماء الأجهزة محجوبة عن البحث مرّتين: في الصفحة وفي البرنامج.'),
-      l('Asks for a least-privilege API key: read access to the logs, and access to Cases.', 'يطلب مفتاح API بأقل الصلاحيات: قراءة السجلات والوصول إلى الحالات.'),
+      l('No action is ever sent without a person. An approval asks for a name, works once, for that action on that target, within ten minutes.', 'لا يُرسَل أي إجراء دون موافقة شخص. تطلب الموافقة اسمًا، وتعمل مرّة واحدة، لذلك الإجراء على ذلك الهدف، خلال عشر دقائق.'),
+      l('Response starts in dry run, never touches protected names such as domain controllers, is limited per hour and logs before it sends.', 'تبدأ الاستجابة في وضع التجربة، ولا تمسّ أبدًا الأسماء المحمية مثل وحدات التحكّم بالنطاق، ولها حدّ في الساعة، وتُسجّل قبل أن ترسل.'),
+      l('Web lookups run only when you press the button. Private addresses, internal names, accounts and machine names are blocked twice: in the page and in the program.', 'عمليات البحث على الويب تعمل فقط عندما تضغط الزر. العناوين الخاصة والأسماء الداخلية والحسابات وأسماء الأجهزة محجوبة مرّتين: في الصفحة وفي البرنامج.'),
       l('It names accounts and addresses, never the person behind them, and a source that did not answer is never counted as clean.', 'يذكر الحسابات والعناوين لا الشخص الذي خلفها، والمصدر الذي لم يُجب لا يُحسَب سليمًا أبدًا.'),
     ],
-    statusNote: l('Working since 12.2026. It runs on the analyst\'s own machine; the hosted version sits behind a login, so there is no public link. Detection is a fixed list of patterns: no match does not mean safe, and the tool says so.', 'يعمل منذ 12.2026 على جهاز المحلّل نفسه، والنسخة المستضافة خلف تسجيل دخول، لذلك لا يوجد رابط عام. الكشف قائمة ثابتة من الأنماط: عدم المطابقة لا يعني الأمان، والأداة تقول ذلك.'),
+    statusNote: l('Working since 12.2026 and still growing. It runs on the analyst\'s own machine; the hosted version sits behind a login, so there is no public link. Detection is a fixed list of rules: no match does not mean safe, and the tool says so.', 'يعمل منذ 12.2026 وما زال ينمو. يعمل على جهاز المحلّل نفسه، والنسخة المستضافة خلف تسجيل دخول، لذلك لا يوجد رابط عام. الكشف قائمة ثابتة من القواعد: عدم المطابقة لا يعني الأمان، والأداة تقول ذلك.'),
     tags: ['Python', 'JavaScript', 'Elasticsearch', 'Kibana', 'ES|QL', 'MITRE ATT&CK', 'Tesseract OCR'],
     shipped: [
-      l('Reads Kibana alerts, Windows events, sshd, syslog and firewall logs', 'يقرأ تنبيهات Kibana وأحداث ويندوز وسجلات sshd وsyslog والجدار الناري'),
-      l('Story, evidence, next checks, timeline and recap tabs', 'تبويبات القصة والأدلة والفحوصات التالية والخط الزمني والخلاصة'),
-      l('Screenshots read offline, with doubtful characters flagged', 'قراءة لقطات الشاشة دون اتصال مع تعليم الأحرف المشكوك فيها'),
+      l('CSV exports from any tool, up to 50,000 events at a time', 'ملفات CSV من أي أداة، حتى 50,000 حدث في المرّة'),
+      l('Incidents scored with stated reasons, noise set aside', 'حوادث مقيَّمة بأسباب معلنة، والضجيج جانبًا'),
+      l('Response playbooks with approve, undo and a log', 'أدلة استجابة مع الموافقة والتراجع وسجلّ'),
+      l('Remembers how earlier cases ended when scoring new ones', 'يتذكّر كيف انتهت الحالات السابقة عند تقييم الجديدة'),
+      l('Next checks ready to paste as KQL and ES|QL', 'فحوصات تالية جاهزة للصق بصيغتي KQL وES|QL'),
       l('Cases saved as printable pages and opened in Elastic', 'حالات محفوظة كصفحات للطباعة وتُفتح في Elastic'),
     ],
   },
@@ -871,7 +874,7 @@ export const ui = {
     based: l('Based in Morocco', 'مقيم في المغرب'),
     proof: l('Work you can check', 'أعمال يمكنك الاطّلاع عليها'),
     proofs: [
-      { id: 'case-casefile', text: l('Built a SOC tool that turns alerts into finished cases', 'بنيت أداة SOC تحوّل التنبيهات إلى حالات مكتملة'), name: 'Casefile' },
+      { id: 'case-casefile', text: l('Built a SOC tool that investigates alerts and plans the response', 'بنيت أداة SOC تحقّق في التنبيهات وتخطّط للاستجابة'), name: 'Casefile' },
       { id: 'case-kanz', text: l('Shipped a live product end to end', 'أطلقت منتجًا حيًّا من البداية إلى النهاية'), name: 'Kanz' },
       { id: 'case-windows', text: l('Wrote a 189-command Windows troubleshooting manual with risk labels', 'ألّفت دليلًا من 189 أمرًا لإصلاح ويندوز مع وسوم للخطورة'), name: 'Windows Field Manual' },
       { id: 'case-prompt', text: l('Built a prompt security scanner mapped to OWASP for LLMs', 'بنيت ماسحًا أمنيًا للأوامر مربوطًا بـ OWASP للنماذج اللغوية'), name: 'Prompt Engine' },
@@ -942,14 +945,14 @@ export const diagrams: Record<Project['id'], Diagram> = {
       {
         label: l('Input', 'المدخلات'),
         nodes: [
-          { title: l('Alert or logs', 'تنبيه أو سجلات'), items: ['Kibana JSON · CSV', 'Windows · sshd · syslog'] },
+          { title: l('Alerts or logs', 'تنبيهات أو سجلات'), items: ['CSV · Kibana JSON', 'Windows · sshd · syslog'] },
           { title: l('Screenshot', 'لقطة شاشة'), items: [l('read on the machine', 'تُقرأ على الجهاز')] },
         ],
       },
       {
         label: l('On the machine', 'على الجهاز'),
         nodes: [
-          { title: l('Engine', 'المحرّك'), items: [l('29 patterns · ATT&CK', '29 نمطًا · ATT&CK'), l('who, how, how it ended', 'من وكيف وكيف انتهى')], accent: true },
+          { title: l('Engine', 'المحرّك'), items: [l('39 detections · ATT&CK', '39 كشفًا · ATT&CK'), l('alerts joined and scored', 'تنبيهات مجمّعة ومقيَّمة')], accent: true },
           { title: l('One question', 'سؤال واحد'), items: [l('what the logs cannot say', 'ما لا تقوله السجلات')] },
         ],
       },
@@ -957,7 +960,7 @@ export const diagrams: Record<Project['id'], Diagram> = {
         label: l('Output', 'المخرجات'),
         nodes: [
           { title: l('Case in Elastic', 'حالة في Elastic'), items: [l('evidence · timeline · recap', 'أدلة · خط زمني · خلاصة')], accent: true },
-          { title: l('Next checks', 'الفحوصات التالية'), items: ['KQL · ES|QL'] },
+          { title: l('Response playbook', 'دليل الاستجابة'), items: [l('a person approves', 'يوافق عليه شخص')] },
         ],
       },
     ],
@@ -1196,25 +1199,25 @@ export const kanzScreens = [
 
 export const casefileScreens = [
   {
-    id: 'casefile-story' as const,
+    id: 'casefile-investigation' as const,
     wide: true,
-    caption: { en: 'Story: who did it, how, and how it ended', ar: 'القصة: من فعلها وكيف وكيف انتهت' },
-    alt: { en: 'Casefile after reading a phishing sample: facts on the left (machine WS-FIN-042, account s.haddad, winword.exe and powershell.exe), one question to answer, a priority of Critical 90 of 100, and the story step by step.', ar: 'Casefile بعد قراءة عيّنة تصيّد: الوقائع على اليسار (الجهاز WS-FIN-042 والحساب s.haddad وwinword.exe وpowershell.exe)، وسؤال واحد للإجابة، وأولوية حرجة 90 من 100، والقصة خطوة بخطوة.' },
+    caption: { en: 'A day of alerts: 58 read, one likely attack', ar: 'يوم من التنبيهات: قُرئ 58، وهجوم واحد محتمل' },
+    alt: { en: 'The Investigation tab for a CSV sample: 58 alerts read, 12 belong to 2 incidents. The worst, ransomware being prepared on SRV-FILES-01 and WS-FIN-042, scores 97 with its attack steps and what to do first.', ar: 'تبويب التحقيق لعيّنة CSV: قُرئ 58 تنبيهًا، 12 منها تنتمي إلى حادثين. أسوؤهما، تحضير لبرمجية فدية على SRV-FILES-01 وWS-FIN-042، بتقييم 97 مع خطوات الهجوم وما يجب فعله أولًا.' },
   },
   {
-    id: 'casefile-next' as const,
-    caption: { en: 'Next checks, ready to paste', ar: 'الفحوصات التالية جاهزة للصق' },
-    alt: { en: 'The Check next tab with KQL queries: who else talked to the address, who else looked up the domain, and what else started on the machine.', ar: 'تبويب الفحوصات التالية مع استعلامات KQL: من اتصل أيضًا بالعنوان، ومن بحث عن النطاق، وماذا بدأ أيضًا على الجهاز.' },
+    id: 'casefile-response' as const,
+    caption: { en: 'Response playbook, in dry run', ar: 'دليل الاستجابة في وضع التجربة' },
+    alt: { en: 'The Response tab with a ransomware playbook: tell the team, keep the machines on, then isolate SRV-FILES-01 with a warning that it is a server. Each action has a Review button.', ar: 'تبويب الاستجابة مع دليل برمجية الفدية: أبلغ الفريق، أبقِ الأجهزة مشغّلة، ثم اعزل SRV-FILES-01 مع تحذير بأنه خادم. ولكل إجراء زر مراجعة.' },
+  },
+  {
+    id: 'casefile-story' as const,
+    caption: { en: 'Story: who did it, how, and how it ended', ar: 'القصة: من فعلها وكيف وكيف انتهت' },
+    alt: { en: 'The Story tab for a phishing sample: the account s.haddad on WS-FIN-042, a document that started PowerShell, a connection out to 203.0.113.66, and one question for the analyst.', ar: 'تبويب القصة لعيّنة تصيّد: الحساب s.haddad على WS-FIN-042، ومستند شغّل PowerShell، واتصال خارجي بالعنوان 203.0.113.66، وسؤال واحد للمحلّل.' },
   },
   {
     id: 'casefile-timeline' as const,
     caption: { en: 'Timeline of an SSH break-in', ar: 'خط زمني لاختراق SSH' },
     alt: { en: 'The Timeline tab for a server log sample: 14 failed sign-ins, then a successful one, then curl running a downloaded script.', ar: 'تبويب الخط الزمني لعيّنة سجل خادم: 14 محاولة دخول فاشلة ثم دخول ناجح ثم curl يشغّل سكربتًا منزَّلًا.' },
-  },
-  {
-    id: 'casefile-recap' as const,
-    caption: { en: 'Recap with an editable commentary', ar: 'خلاصة مع تعليق قابل للتعديل' },
-    alt: { en: 'The Recap tab: two high matches with their counts and a closing commentary that goes into the case.', ar: 'تبويب الخلاصة: مطابقتان عاليتان مع عددهما وتعليق ختامي يدخل في الحالة.' },
   },
 ] satisfies readonly Screen[];
 

@@ -16,7 +16,7 @@ export function SecurityCorner(): JSX.Element {
         note={ui.notes.practise}
         title={ui.section.security}
         sub={ui.section.securitySub}
-        sticker={<Sticker name="pip-detective" size={88} rot={8} drift={20} />}
+        sticker={<Sticker name="shield" size={66} rot={0} drift={20} />}
       />
 
       <ul className="sec-grid">
@@ -45,7 +45,7 @@ export function SecurityCorner(): JSX.Element {
       </ul>
 
       <figure className="attack" aria-labelledby="attack-cap">
-        <Sticker name="cosmic-eye" size={92} rot={-9} className="stk-attack" drift={-24} delay={200} />
+        <Sticker name="server" size={88} rot={0} className="stk-attack" drift={-24} delay={200} />
         <ol className="attack-row" dir="ltr">
           {attackTactics.map((tac, k) => (
             <li key={tac} className="attack-cell" data-reveal="scan" style={{ '--k': k } as CSSProperties}>

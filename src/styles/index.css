@@ -4877,7 +4877,7 @@ html.is-locked {
 }
 
 /* ── Stickers ─────────────────────────────────────────────────────────────
-   Die-cut vinyl stickers (Stick It Up pack, see assets/stickers/LICENSE.md).
+   Isometric 3D drawings (Overflow Design, see assets/iso/LICENSE.md).
    .sticker places it and drifts with scroll, .sticker-float bobs, and
    .sticker-body takes the pointer: slap-in, tilt, sheen, drag, wiggle.     */
 
@@ -4934,7 +4934,7 @@ html.is-locked {
 :root[data-theme='light'] .sticker-body img {
   filter: drop-shadow(0 5px 7px rgb(0 0 0 / 0.2));
 }
-/* Vinyl sheen, cut to the sticker's own outline. */
+/* Sheen, cut to the drawing's own outline. */
 .sticker-gloss {
   position: absolute;
   inset: 0;
@@ -5070,18 +5070,21 @@ html.is-locked {
 /* Placements. Offsets shrink on phones so nothing hangs off the screen. */
 /* Edge-hugging stickers never reach past the page padding on mid widths. */
 /* Beside the short first line of the name. */
-.stk-hero-nazar {
-  top: -18px;
+.stk-hero-lock {
+  top: -70px;
   inset-inline-end: 0;
 }
-.stk-hero-spark {
-  top: -34px;
-  inset-inline-end: 112px;
+.stk-hero-code {
+  top: -66px;
+  inset-inline-end: 150px;
 }
 /* Less room: drop into the first line, clear of the badges above. */
 @media (max-width: 1099px) {
-  .stk-hero-spark {
-    top: 12px;
+  .stk-hero-lock {
+    top: -46px;
+  }
+  .stk-hero-code {
+    top: -14px;
   }
 }
 .stk-facts {
@@ -5099,7 +5102,7 @@ html.is-locked {
   position: relative;
 }
 .stk-attack {
-  top: -40px;
+  top: -78px;
   inset-inline-end: max(-18px, calc(8px - var(--pad)));
 }
 .stk-motto {
@@ -5123,13 +5126,15 @@ html.is-locked {
   inset-inline-end: 24%;
 }
 @media (max-width: 639px) {
-  .stk-hero-nazar {
-    top: -14px;
+  .stk-hero-lock {
+    --scale: 0.42;
+    top: -24px;
     inset-inline-end: 0;
   }
-  .stk-hero-spark {
-    top: -4px;
-    inset-inline-end: 66px;
+  .stk-hero-code {
+    --scale: 0.5;
+    top: 4px;
+    inset-inline-end: 80px;
   }
   .stk-facts {
     bottom: -26px;
@@ -5140,7 +5145,7 @@ html.is-locked {
     inset-inline-start: 104px;
   }
   .stk-attack {
-    top: -34px;
+    top: -50px;
     inset-inline-end: -4px;
   }
   .stk-motto {
@@ -5159,6 +5164,11 @@ html.is-locked {
   .stk-cta {
     top: 10px;
     inset-inline-end: 22%;
+  }
+}
+@media (max-width: 359px) {
+  .stk-hero-code {
+    display: none;
   }
 }
 /* A sticker that rides just past the end of a section title. */

@@ -127,7 +127,7 @@ export function LearningLog(): JSX.Element {
         title={ui.section.log}
         count={log.length}
         sub={ui.section.logSub}
-        sticker={<Sticker name="sparkles" size={76} rot={10} drift={-18} />}
+        sticker={<Sticker name="branch" size={92} rot={0} drift={-18} />}
       />
 
       <div className="log card" data-reveal="up">
