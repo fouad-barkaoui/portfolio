@@ -1,4 +1,4 @@
-import { BookOpen, FilePenLine, Menu, Moon, Sun, X } from 'lucide-react';
+import { BookOpen, FilePenLine, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { briefUi } from '@/content/brief';
 import { ui } from '@/content/content';
@@ -10,6 +10,7 @@ import { useTheme } from '@/lib/theme';
 import { lockScroll } from '@/lib/scroll';
 import { navigateTo } from '@/lib/wipe';
 import { Avatar } from './Avatar';
+import { iconFor, ThemeIcon } from './ThemeIcon';
 
 const LINKS = [
   { id: 'about', label: ui.nav.about },
@@ -168,11 +169,11 @@ export function Header(): JSX.Element {
           <button
             type="button"
             className="icon-btn"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e.currentTarget)}
             aria-label={theme === 'dark' ? t(ui.themeToLight) : t(ui.themeToDark)}
             title={theme === 'dark' ? t(ui.themeToLight) : t(ui.themeToDark)}
           >
-            {theme === 'dark' ? <Sun size={16} strokeWidth={1.8} aria-hidden /> : <Moon size={16} strokeWidth={1.8} aria-hidden />}
+            <ThemeIcon shows={iconFor(theme)} />
           </button>
           <a
             href="#brief"

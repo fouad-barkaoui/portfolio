@@ -50,6 +50,7 @@ npm run preview   # serve dist/
 | Moving band of roles | `src/components/Marquee.tsx` |
 | Crossing tape before Security | `src/components/Tape.tsx` (both bands share `src/lib/useScrollMarquee.ts`) |
 | Section sheets (rounded sheets that rise over each other) | `src/components/Sheet.tsx`, layout in `src/App.tsx`, styles under "Sheets" in `index.css` |
+| Theme switch (sunrise out of the button, nightfall back into it) | `src/lib/themeWave.ts`, icon in `src/components/ThemeIcon.tsx`, styles under "Theme switch" in `index.css` |
 | Menu transition (lime scribble that covers, jumps, wipes off) | `src/lib/wipe.ts` + `src/components/Wipe.tsx`; used by the header menu and the scroll index |
 | **Learning log entries** (add a day here) | `src/content/log.ts`; the ruler is `src/components/LearningLog.tsx` |
 | Signature (opening) | pen strokes in `src/assets/brand/signature.json`, drawn by `vite.config.ts`, styles under "Signature" in `index.css` |

@@ -6077,3 +6077,82 @@ html.is-locked {
     transform: translateY(5px);
   }
 }
+
+/* ── Theme switch (lib/themeWave.ts, ThemeIcon.tsx) ───────────────────────
+   Two photographs of the page, one per theme; the script opens or closes a
+   circle on one of them and draws the glowing edge on .theme-wave. */
+:root[data-sweep]::view-transition-group(root),
+:root[data-sweep]::view-transition-group(theme-wave) {
+  animation: none;
+}
+:root[data-sweep]::view-transition-old(root),
+:root[data-sweep]::view-transition-new(root),
+:root[data-sweep]::view-transition-new(theme-wave) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-sweep='light']::view-transition-new(root),
+:root[data-sweep='dark']::view-transition-old(root) {
+  z-index: 1;
+}
+/* The new theme has to be fully there in its photograph, not fading in. */
+:root[data-sweep] :not(.theme-icon, .theme-icon *) {
+  transition: none !important;
+}
+.theme-wave {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  view-transition-name: theme-wave;
+}
+.theme-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.theme-icon,
+.theme-core,
+.theme-bite,
+.theme-rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.7s var(--ease-jump),
+    opacity 0.3s ease;
+}
+.theme-core {
+  fill: currentColor;
+  stroke: none;
+}
+.theme-bite {
+  transform: translate(12px, -12px);
+}
+.theme-icon[data-shows='moon'] {
+  transform: rotate(-20deg);
+}
+.theme-icon[data-shows='moon'] .theme-core {
+  transform: scale(1.95);
+}
+.theme-icon[data-shows='moon'] .theme-bite {
+  transform: none;
+}
+.theme-icon[data-shows='moon'] .theme-rays {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.3);
+}
+/* At nightfall the button is the last thing uncovered: let the sun come back then. */
+:root[data-sweep='dark'] :is(.theme-icon, .theme-core, .theme-bite, .theme-rays) {
+  transition-delay: 0.78s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon,
+  .theme-core,
+  .theme-bite,
+  .theme-rays {
+    transition: none;
+  }
+}
