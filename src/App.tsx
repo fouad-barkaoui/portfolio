@@ -13,10 +13,42 @@ import { ScrollIndex } from './components/ScrollIndex';
 import { SecurityCorner } from './components/SecurityCorner';
 import { Sheet } from './components/Sheet';
 import { Tape } from './components/Tape';
+import type { Point } from './components/Story';
 import { Wipe } from './components/Wipe';
 import { BuiltWith, Stack } from './components/Stack';
 
 const BriefForm = lazy(() => import('./components/BriefForm'));
+const Story = lazy(() => import('./components/Story'));
+
+/** Mounts the story book on demand (hero button, menu, or a #story link). */
+function StoryHost(): JSX.Element | null {
+  const [from, setFrom] = useState<{ at: Point | null } | null>(null);
+  useEffect(() => {
+    const show = (e: Event): void => setFrom({ at: (e as CustomEvent<Point | null>).detail });
+    const onHash = (): void => {
+      if (window.location.hash === '#story') setFrom({ at: null });
+    };
+    onHash();
+    window.addEventListener('fb:story', show);
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      window.removeEventListener('fb:story', show);
+      window.removeEventListener('hashchange', onHash);
+    };
+  }, []);
+  if (!from) return null;
+  return (
+    <Suspense fallback={null}>
+      <Story
+        origin={from.at}
+        onClose={() => {
+          setFrom(null);
+          if (window.location.hash === '#story') history.replaceState(null, '', window.location.pathname + window.location.search);
+        }}
+      />
+    </Suspense>
+  );
+}
 
 /** Mounts the project brief on demand (menu, buttons, or a #brief link). */
 function BriefHost(): JSX.Element | null {
@@ -65,6 +97,7 @@ function Page(): JSX.Element {
       <ScrollIndex />
       <Wipe />
       <BriefHost />
+      <StoryHost />
       <main id="main" className="page">
         <div className="frame hero-frame">
           <Hero />

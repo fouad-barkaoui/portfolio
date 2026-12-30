@@ -1,8 +1,10 @@
-import { FilePenLine, Menu, Moon, Sun, X } from 'lucide-react';
+import { BookOpen, FilePenLine, Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { briefUi } from '@/content/brief';
 import { ui } from '@/content/content';
+import { story } from '@/content/story';
 import { openBrief } from '@/lib/brief';
+import { openStory } from '@/lib/story';
 import { useLang } from '@/lib/i18n';
 import { useTheme } from '@/lib/theme';
 import { lockScroll } from '@/lib/scroll';
@@ -119,7 +121,23 @@ export function Header(): JSX.Element {
                   </a>
                 </li>
               ))}
-              <li className="nav-brief" style={{ '--i': LINKS.length } as CSSProperties}>
+              <li style={{ '--i': LINKS.length } as CSSProperties}>
+                <a
+                  href="#story"
+                  className="nav-story"
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setOpen(false);
+                    openStory(trigger.current);
+                    trigger.current?.focus({ preventScroll: true });
+                  }}
+                >
+                  <BookOpen size={17} strokeWidth={1.9} aria-hidden />
+                  {t(story.open)}
+                </a>
+              </li>
+              <li className="nav-brief" style={{ '--i': LINKS.length + 1 } as CSSProperties}>
                 <a
                   href="#brief"
                   onClick={(e) => {

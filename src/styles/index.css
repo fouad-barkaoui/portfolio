@@ -5721,3 +5721,286 @@ html.is-locked {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ── Story (Story.tsx) ────────────────────────────────────────────────────
+   A picture book on paper, the same in both themes: terracotta ink for the
+   tale, black for the asides. */
+.btn-story {
+  border: 1px dashed var(--line-2);
+  color: var(--ink);
+}
+.btn-story:hover {
+  border-color: var(--accent-text);
+  background: rgb(var(--tint) / 0.05);
+}
+.nav a.nav-story {
+  gap: 9px;
+}
+.story {
+  --paper: #fcfbf4;
+  --clay: #a83a12;
+  --coal: #1c1714;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--clay);
+  overflow: hidden;
+  color-scheme: light;
+}
+.story::backdrop {
+  background: transparent;
+}
+.story :focus-visible {
+  outline-color: var(--clay);
+}
+.story-book {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  outline: none;
+}
+.story-close {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 22px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--coal);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.story-close:hover {
+  background: rgb(0 0 0 / 0.07);
+}
+.story-leaf {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100dvh;
+  padding: 72px clamp(20px, 5vw, 88px) 104px;
+  place-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+}
+.story-home {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(46vw, 640px, 78dvh)) minmax(0, 1fr);
+  gap: clamp(16px, 2.6vw, 44px);
+}
+.story-computer {
+  justify-items: center;
+  gap: clamp(20px, 4dvh, 40px);
+  padding-block: 56px;
+}
+.story-frame {
+  position: relative;
+  width: 100%;
+}
+.story-computer .story-frame {
+  width: min(88vw, 620px, 68dvh);
+}
+.story-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.story-ink {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(27px, 2.5vw, 38px);
+  font-weight: 500;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.story-ink strong {
+  font-weight: 700;
+}
+:lang(ar) .story-ink,
+:lang(ar) .story-turn,
+:lang(ar) .story-work {
+  font-family: 'IBM Plex Sans Arabic', var(--font-sans);
+  line-height: 1.6;
+}
+:lang(ar) .story-ink {
+  font-size: clamp(20px, 1.8vw, 27px);
+}
+.story-before {
+  justify-self: end;
+  max-width: 9.5em;
+  text-align: end;
+  rotate: -3deg;
+}
+.story-after {
+  max-width: 10.5em;
+  rotate: -2deg;
+}
+.story-copy {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 760px;
+  text-align: center;
+  rotate: 0.8deg;
+}
+.story-aside {
+  color: var(--coal);
+  font-size: clamp(23px, 2vw, 30px);
+}
+:lang(ar) .story-aside {
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+.story-sun {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  width: 11%;
+  overflow: visible;
+}
+.story-sun path,
+.story-turn path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.story-turn path {
+  stroke-width: 2.2;
+}
+.story-turn {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--clay);
+  font: 500 22px/1.1 var(--font-hand);
+  white-space: nowrap;
+  cursor: pointer;
+  translate: -50% 0;
+}
+:lang(ar) .story-turn {
+  font-size: 16px;
+}
+.story-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 4px 24px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--clay);
+  color: #fffdf6;
+  font: 700 24px/1.1 var(--font-hand);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.story-work:hover {
+  background: #8a2d0b;
+}
+:lang(ar) .story-work {
+  font-size: 17px;
+}
+.story-brush {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 200;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 860px) {
+  .story-home {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+  .story-home .story-frame {
+    width: min(100%, 520px, 62dvh);
+  }
+  .story-before,
+  .story-after {
+    justify-self: center;
+    max-width: 15em;
+    text-align: center;
+  }
+  .story-close {
+    top: 10px;
+    inset-inline-end: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-brush {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 1.1;
+  }
+  .story-leaf[data-on] .story-brush {
+    animation: story-paint 2.6s 0.35s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+  }
+  .story-ink,
+  .story-sun,
+  .story-turn,
+  .story-work {
+    opacity: 0;
+  }
+  .story-leaf[data-on] :is(.story-ink, .story-sun, .story-turn, .story-work) {
+    animation: story-write 0.8s var(--at, 0.5s) var(--ease-out) forwards;
+  }
+  .story-after,
+  .story-aside {
+    --at: 1.5s;
+  }
+  .story-sun,
+  .story-work {
+    --at: 2.3s;
+  }
+  .story-turn {
+    --at: 2.8s;
+  }
+  .story-turn svg {
+    animation: story-nudge 2.2s ease-in-out infinite;
+  }
+}
+@media (max-height: 520px) {
+  .story-book {
+    scroll-snap-type: none;
+  }
+}
+@keyframes story-paint {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes story-write {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes story-nudge {
+  50% {
+    transform: translateY(5px);
+  }
+}
