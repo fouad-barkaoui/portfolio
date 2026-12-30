@@ -7,12 +7,12 @@ import '@fontsource/caveat/latin-500.css';
 import '@fontsource/anton/latin-400.css';
 import './styles/index.css';
 import { App } from './App';
-import { QUOTE_MS, skippableQuote } from './lib/quote';
+import { OPENING_MS, startOpening } from './lib/opening';
 import { startReveal } from './lib/reveal';
 
 // Scroll reveals work on the prerendered HTML, so they start before React does.
 startReveal();
-skippableQuote();
+startOpening();
 
 const container = document.getElementById('root')!;
 const app = (
@@ -33,4 +33,4 @@ else if (typeof window.requestIdleCallback === 'function') window.requestIdleCal
 else window.setTimeout(start, 200);
 
 // The intro plays once; later re-mounts (e.g. a language switch) stay still.
-window.setTimeout(() => document.documentElement.classList.remove('intro'), QUOTE_MS + 2600);
+window.setTimeout(() => document.documentElement.classList.remove('intro'), OPENING_MS + 3000);

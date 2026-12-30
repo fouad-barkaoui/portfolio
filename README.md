@@ -51,10 +51,10 @@ npm run preview   # serve dist/
 | Section sheets (rounded sheets that rise over each other) | `src/components/Sheet.tsx`, layout in `src/App.tsx`, styles under "Sheets" in `index.css` |
 | Menu transition (lime scribble that covers, jumps, wipes off) | `src/lib/wipe.ts` + `src/components/Wipe.tsx`; used by the header menu and the scroll index |
 | **Learning log entries** (add a day here) | `src/content/log.ts`; the ruler is `src/components/LearningLog.tsx` |
-| Signature (opening quote) | ink and pen path in `src/assets/brand/signature.json`, drawn by `vite.config.ts`, styles under "Signature" in `index.css` |
+| Signature (opening) | pen strokes in `src/assets/brand/signature.json`, drawn by `vite.config.ts`, styles under "Signature" in `index.css` |
 | Stack keyboard | `src/components/Stack.tsx` (icons by name at the top), styles under `.kb` in `index.css` |
 | Favicon | `public/favicon.svg`; `.ico` and the home-screen icon are generated from it by `scripts/og.mjs` |
-| Opening quote (before the page is revealed) | markup in `index.html`, a copy of `Motto` in `Closing.tsx` that shares its `.motto` styles (change the text in both), layout and timing under "Opening quote" in `index.css`, skip in `src/lib/quote.ts` |
+| Opening (signature, count to 100%, chip and board) | markup in `index.html`, look and timing under "Opening" in `index.css`, circuit board in `src/lib/board.ts`, skip in `src/lib/opening.ts` |
 | Footer (contact row, the name cut off by the page edge) | `src/components/Closing.tsx`, styles under "Footer" in `index.css` |
 | Menu (centred button; opens a card, or a full screen on phones) | `src/components/Header.tsx`, styles under "Header" in `index.css` |
 
