@@ -2460,324 +2460,234 @@ img {
 
 /* ── Stack ────────────────────────────────────────────────────────────── */
 
-/* A keyboard: every cap is solid colour with a darker skirt, so it reads as
-   something you press. --cap is the group's colour. */
-[data-group='security'] {
-  --cap: #e5484d;
-  --cap-ink: #fff;
+/* A wiring map: tools, projects, and a board trace for every real use. One
+   accent; whatever is connected lights up, the rest steps back. */
+.wire {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--bg-2);
 }
-[data-group='languages'] {
-  --cap: #e4f222;
-  --cap-ink: #0b0c10;
-}
-[data-group='frontend'] {
-  --cap: #7a5cff;
-  --cap-ink: #fff;
-}
-[data-group='backend'] {
-  --cap: #f4f4ef;
-  --cap-ink: #0b0c10;
-}
-[data-group='infra'] {
-  --cap: #505465;
-  --cap-ink: #fff;
-}
-.kb {
-  --case: #17181f;
-  --case-edge: #0b0c10;
-  padding: 16px;
-  border-radius: 28px;
-  background: var(--case);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
-    0 10px 0 var(--case-edge),
-    0 36px 60px -24px rgb(0 0 0 / 0.65);
-  color: #fff;
-}
-:root[data-theme='light'] .kb {
-  --case: #d3d3cb;
-  --case-edge: #aeaea4;
-  color: #0b0c10;
-}
-.kb-screen {
+.wire-map {
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
-  min-height: 206px;
-  padding: 24px 28px 24px 24px;
-  border-radius: 14px;
-  background: #060709;
-  color: #fff;
+  grid-template-columns: minmax(0, 1fr) 224px;
+  column-gap: 96px;
+  padding: 22px;
 }
-[dir='rtl'] .kb-screen {
-  padding: 24px 24px 24px 28px;
+.wire-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
-.kb-tile {
+.wire-lines path {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.wire-lines .is-lit {
+  stroke: var(--wire);
+  stroke-width: 1.75;
+  stroke-dasharray: 1 1;
+  animation: wire-on 0.55s cubic-bezier(0.5, 0, 0.1, 1) backwards;
+}
+.wire-lines .is-data {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.035 1.2;
+  stroke-dashoffset: 0.1;
+  animation: wire-data 2.2s 0.5s linear infinite;
+}
+.wire,
+.wire-lines {
+  --wire: var(--accent-text);
+}
+@keyframes wire-on {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes wire-data {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+.wire-tools {
   display: grid;
-  place-items: center;
-  width: 116px;
-  height: 116px;
-  border-radius: 18px;
-  background: var(--cap);
-  color: var(--cap-ink);
-  transition: background-color 0.2s ease;
+  gap: 16px;
+  align-content: space-between;
 }
-.kb-tile .key-icon {
-  width: 58px;
-  height: 58px;
+.wire-group {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
 }
-.kb-read p,
-.kb-used p {
+.wire-group > p {
   margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 34px;
 }
-.kb-group {
-  color: #a9abb8;
-  font-size: 16px;
+.wire-group > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 6px;
 }
-.kb-name {
-  margin-top: 6px !important;
-  font-family: var(--font-display);
-  font-size: clamp(24px, 4.1vw, 48px);
-  font-weight: 780;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 9px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 600 14px/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
-:lang(ar) .kb-name {
-  line-height: 1.35;
-  letter-spacing: 0;
+[dir='rtl'] .tool {
+  padding: 0 8px 0 9px;
 }
-.kb-used {
-  color: #a9abb8;
-  font-size: 15px;
-  text-align: end;
+.tool-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
 }
-.kb-used ul {
+.tool:active {
+  scale: 0.97;
+}
+.tool[data-on],
+.wire-projects li[data-on] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.wire-projects {
   display: grid;
-  gap: 0;
-  margin: 4px 0 0;
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.kb-used a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 0;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 650;
-  text-decoration: none;
-}
-.kb-used a:hover {
-  color: #e4f222;
-}
-.kb-keys {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 18px 10px;
-  margin: 16px 0 0;
-  padding: 0 0 10px;
-  list-style: none;
-}
-.key {
-  --drop: 9px;
-  position: relative;
+.wire-projects li {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  height: 108px;
-  padding: 14px;
+  align-items: stretch;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.wire-projects button {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
   border: 0;
-  border-radius: 14px;
-  background: var(--cap);
-  color: var(--cap-ink);
+  border-radius: inherit;
+  background: none;
+  color: inherit;
   font: 650 14.5px/1.2 var(--font-sans);
   text-align: start;
   cursor: pointer;
-  /* Lit top edge, then the skirt the cap sinks into. */
-  box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 0.28),
-    0 var(--drop) 0 color-mix(in oklab, var(--cap) 58%, #000);
-  transition:
-    translate 0.11s ease-out,
-    box-shadow 0.11s ease-out,
-    background-color 0.25s ease,
-    color 0.25s ease;
 }
-.key-icon {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-}
-@media (hover: hover) {
-  .key:hover {
-    translate: 0 -3px;
-    --drop: 12px;
-  }
-}
-.key[data-down] {
-  translate: 0 6px;
-  --drop: 3px;
-}
-.key:active {
-  translate: 0 8px;
-  --drop: 1px;
-}
-.key:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
-/* Not part of the chosen project or group: pushed in and switched off. */
-.key[data-off] {
-  translate: 0 7px;
-  --drop: 2px;
-  --cap: #23242d;
-  --cap-ink: #8b8d9b;
-}
-:root[data-theme='light'] .key[data-off] {
-  --cap: #c4c4bb;
-  --cap-ink: #62635d;
-}
-.kb-filters {
+.wire-projects a {
   display: grid;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 0 4px 4px;
-}
-.kb-filters > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.kb-filters span {
-  min-width: 92px;
-  font-size: 15px;
-  opacity: 0.75;
-}
-.kb-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid color-mix(in oklab, currentColor 28%, transparent);
-  border-radius: 10px;
-  background: none;
+  place-items: center;
+  width: 40px;
+  border-radius: inherit;
   color: inherit;
-  font: 600 15px/1 var(--font-sans);
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+  opacity: 0.65;
 }
-.kb-filter i {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-  background: var(--cap);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+.wire-projects a:hover {
+  opacity: 1;
 }
-@media (hover: hover) {
-  .kb-filter:hover {
-    background: color-mix(in oklab, currentColor 12%, transparent);
-  }
+.wire-status {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 13px 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
 }
-.kb-filter[aria-pressed='true'] {
-  border-color: transparent;
-  background: #fff;
-  color: #0b0c10;
+.wire-status b {
+  flex-shrink: 0;
+  color: var(--ink);
+  font-weight: 700;
 }
-:root[data-theme='light'] .kb-filter[aria-pressed='true'] {
-  background: #0b0c10;
-  color: #fff;
-}
-@media (max-width: 900px) {
-  .kb-screen {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    align-content: start;
-    gap: 16px 18px;
-    min-height: 236px;
-    padding: 18px;
+/* Too narrow for wires: projects on top, tools under, lit chips do the talking. */
+@media (max-width: 959px) {
+  .wire-map {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+    padding: 14px;
   }
-  [dir='rtl'] .kb-screen {
-    padding: 18px;
+  .wire-projects {
+    order: -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .kb-tile {
-    width: 84px;
-    height: 84px;
-    border-radius: 14px;
+  .wire-projects li {
+    min-height: 44px;
   }
-  .kb-tile .key-icon {
-    width: 42px;
-    height: 42px;
+  .wire-projects button {
+    padding: 0 0 0 11px;
+    font-size: 14px;
   }
-  .kb-read {
-    align-self: center;
+  [dir='rtl'] .wire-projects button {
+    padding: 0 11px 0 0;
   }
-  .kb-used {
-    grid-column: 1 / -1;
-    text-align: start;
+  .wire-projects a {
+    width: 32px;
   }
-  .kb-used ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
+  .wire-group > div {
+    gap: 7px 6px;
+  }
+  .wire-status {
+    flex-direction: column;
+    gap: 0;
+    min-height: 92px;
+    padding: 12px 14px;
   }
 }
-@media (max-width: 1060px) {
-  .key {
-    padding: 12px 9px;
+@media (max-width: 599px) {
+  .wire-tools {
+    gap: 12px;
+  }
+  .wire-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wire-group > p {
     font-size: 13.5px;
+    line-height: 26px;
   }
-}
-@media (max-width: 759px) {
-  .kb {
-    padding: 10px;
-    border-radius: 22px;
-  }
-  .kb-screen {
-    min-height: 262px;
-  }
-  :lang(ar) .key {
-    height: 100px;
-  }
-  .kb-keys {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px 7px;
-  }
-  .key {
-    height: 88px;
-    padding: 11px 6px 9px 7px;
-    border-radius: 11px;
-    font-size: 12px;
-    letter-spacing: -0.015em;
-  }
-  .key-icon {
-    width: 26px;
-    height: 26px;
-  }
-  .kb-filters span {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 370px) {
-  .kb-keys {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .kb-screen {
-    min-height: 292px;
+  .tool {
+    height: 36px;
+    font-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .key {
-    transition: none;
+  .wire-lines .is-lit {
+    animation: none;
+  }
+  .wire-lines .is-data {
+    display: none;
   }
 }
 

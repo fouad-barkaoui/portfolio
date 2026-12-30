@@ -52,7 +52,7 @@ npm run preview   # serve dist/
 | Menu transition (lime scribble that covers, jumps, wipes off) | `src/lib/wipe.ts` + `src/components/Wipe.tsx`; used by the header menu and the scroll index |
 | **Learning log entries** (add a day here) | `src/content/log.ts`; the ruler is `src/components/LearningLog.tsx` |
 | Signature (opening) | pen strokes in `src/assets/brand/signature.json`, drawn by `vite.config.ts`, styles under "Signature" in `index.css` |
-| Stack keyboard | `src/components/Stack.tsx` (icons by name at the top), styles under `.kb` in `index.css` |
+| Stack wiring map (tools ↔ projects) | `src/components/Stack.tsx` (icons by name at the top; links come from `usedIn` in `content.ts`), styles under `.wire` in `index.css` |
 | Favicon | `public/favicon.svg`; `.ico` and the home-screen icon are generated from it by `scripts/og.mjs` |
 | Opening (signature, count to 100%, chip and board) | markup in `index.html`, look and timing under "Opening" in `index.css`, circuit board in `src/lib/board.ts`, skip in `src/lib/opening.ts` |
 | Footer (contact row, the name cut off by the page edge) | `src/components/Closing.tsx`, styles under "Footer" in `index.css` |

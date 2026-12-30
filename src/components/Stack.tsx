@@ -24,7 +24,7 @@ import {
   siVite,
   type SimpleIcon,
 } from 'simple-icons';
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { builtWith, projects, stack, ui, type Project } from '@/content/content';
 import { useLang } from '@/lib/i18n';
 import { scrollToId } from '@/lib/scroll';
@@ -56,7 +56,7 @@ function markColor(hex: string): string | undefined {
 }
 
 /** Brand marks from Simple Icons, one colour, by stack name. */
-const KEY_MARKS: Readonly<Record<string, SimpleIcon | undefined>> = {
+const TOOL_MARKS: Readonly<Record<string, SimpleIcon | undefined>> = {
   'ELK Stack': siElastic,
   OpenSearch: siOpensearch,
   Kibana: siKibana,
@@ -80,7 +80,7 @@ const KEY_MARKS: Readonly<Record<string, SimpleIcon | undefined>> = {
   Claude: siClaude,
 };
 /** Plain symbols for what has no brand mark (practices, or not in the set). */
-const KEY_SYMBOLS: Readonly<Record<string, LucideIcon | undefined>> = {
+const TOOL_SYMBOLS: Readonly<Record<string, LucideIcon | undefined>> = {
   'Threat intel (CTI)': Radar,
   OSINT: ScanEye,
   Firecrawl: Flame,
@@ -90,58 +90,126 @@ const KEY_SYMBOLS: Readonly<Record<string, LucideIcon | undefined>> = {
   IndexedDB: HardDrive,
 };
 
-const KEYS = stack.flatMap((g) => g.items.map((it) => ({ ...it, group: g })));
-const START = Math.max(0, KEYS.findIndex((k) => k.name === 'Python'));
+type Pick = { kind: 'tool' | 'project'; id: string };
+interface Wire {
+  tool: string;
+  project: string;
+  d: string;
+}
 
-function KeyIcon({ name }: { name: string }): JSX.Element {
-  const mark = KEY_MARKS[name];
-  const Symbol = KEY_SYMBOLS[name] ?? Braces;
+const TOOLS = stack.flatMap((g) => g.items);
+const START: Pick = { kind: 'project', id: projects[0]!.id };
+/** Space between the vertical lanes, one lane per project. */
+const LANE = 9;
+
+function ToolIcon({ name }: { name: string }): JSX.Element {
+  const mark = TOOL_MARKS[name];
+  const Symbol = TOOL_SYMBOLS[name] ?? Braces;
   return mark ? (
-    <svg className="key-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden focusable="false">
+    <svg className="tool-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden focusable="false">
       <path d={mark.path} />
     </svg>
   ) : (
-    <Symbol className="key-icon" strokeWidth={1.9} aria-hidden />
+    <Symbol className="tool-icon" strokeWidth={2} aria-hidden />
   );
 }
 
+/** A path through the points with its corners cut at 45°, like a board trace. */
+function trace(points: readonly (readonly [number, number])[], cut = 6): string {
+  let d = `M${points[0]![0]} ${points[0]![1]}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const [ax, ay] = points[i - 1]!;
+    const [x, y] = points[i]!;
+    const [bx, by] = points[i + 1]!;
+    const before = Math.min(cut, Math.hypot(x - ax, y - ay) / 2);
+    const after = Math.min(cut, Math.hypot(bx - x, by - y) / 2);
+    d += `L${x - Math.sign(x - ax) * before} ${y - Math.sign(y - ay) * before}L${x + Math.sign(bx - x) * after} ${y + Math.sign(by - y) * after}`;
+  }
+  const end = points[points.length - 1]!;
+  return `${d}L${end[0]} ${end[1]}`;
+}
+
 /**
- * The stack as a keyboard: one cap per technology, coloured by group. The
- * screen shows the pressed key (hover previews it) and the projects it runs
- * in; picking a project or a group leaves only its keys up.
+ * Routes every tool to its projects: down into the gap under the tool's row,
+ * along it to the project's own lane, then across to the project. Offsets, not
+ * client rects, so the sheet's scroll scaling doesn't skew them.
+ */
+function routeWires(map: HTMLElement): Wire[] {
+  const first = map.querySelector<HTMLElement>('.wire-projects');
+  const tools = map.querySelector<HTMLElement>('.wire-tools');
+  // Stacked on small screens: no room for wires, the lit chips say it.
+  if (!first || !tools || first.offsetTop !== tools.offsetTop) return [];
+  const rtl = first.offsetLeft < tools.offsetLeft;
+  const edge = rtl ? first.offsetLeft + first.offsetWidth : first.offsetLeft;
+  const away = rtl ? 1 : -1;
+
+  return projects.flatMap((p, lane) => {
+    const row = map.querySelector<HTMLElement>(`[data-project="${p.id}"]`);
+    if (!row) return [];
+    const y = row.offsetTop + row.offsetHeight / 2;
+    const x = edge + away * (16 + lane * LANE);
+    return TOOLS.filter((k) => k.usedIn?.includes(p.id)).flatMap((k) => {
+      const chip = map.querySelector<HTMLElement>(`[data-tool="${k.name}"]`);
+      if (!chip) return [];
+      const cx = chip.offsetLeft + chip.offsetWidth / 2;
+      const bottom = chip.offsetTop + chip.offsetHeight;
+      const gap = bottom + 6;
+      return { tool: k.name, project: p.id, d: trace([[cx, bottom], [cx, gap], [x, gap], [x, y], [edge, y]]) };
+    });
+  });
+}
+
+/**
+ * The stack as a wiring map: tools on one side, projects on the other, and a
+ * trace for every place a tool is really used. Hover previews, a click pins.
  */
 export function Stack(): JSX.Element {
-  const { t } = useLang();
-  const [pressed, setPressed] = useState(START);
-  const [peek, setPeek] = useState<number | null>(null);
-  const [filter, setFilter] = useState<string | null>(null);
-  const board = useRef<HTMLUListElement>(null);
+  const { t, lang } = useLang();
+  const [pinned, setPinned] = useState<Pick>(START);
+  const [peek, setPeek] = useState<Pick | null>(null);
+  const [wires, setWires] = useState<Wire[]>([]);
+  const map = useRef<HTMLDivElement>(null);
 
-  const shown = KEYS[peek ?? pressed]!;
-  const used = projects.filter((p) => shown.usedIn?.includes(p.id));
-  const matches = (k: (typeof KEYS)[number]): boolean => filter === null || k.group.id === filter || Boolean(k.usedIn?.includes(filter as Project['id']));
+  useEffect(() => {
+    const el = map.current;
+    if (!el) return;
+    const measure = (): void => setWires(routeWires(el));
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    // Late fonts change chip widths without always changing the map's size.
+    void document.fonts?.ready.then(measure);
+    return () => watch.disconnect();
+  }, [lang]);
 
-  const pick = (id: string): void => {
-    const next = filter === id ? null : id;
-    setFilter(next);
-    if (next === null) return;
-    const first = KEYS.findIndex((k) => k.group.id === next || k.usedIn?.includes(next as Project['id']));
-    if (first >= 0) setPressed(first);
+  const on = peek ?? pinned;
+  const linked = (tool: (typeof TOOLS)[number], project: string): boolean => Boolean(tool.usedIn?.includes(project as Project['id']));
+  const toolOn = (k: (typeof TOOLS)[number]): boolean => (on.kind === 'tool' ? on.id === k.name : linked(k, on.id));
+  const shown = TOOLS.find((k) => on.kind === 'tool' && k.name === on.id);
+  const projectOn = (id: string): boolean => (shown ? linked(shown, id) : on.id === id);
+  const lit = wires.filter((w) => (on.kind === 'tool' ? w.tool : w.project) === on.id);
+
+  const label = (k: (typeof TOOLS)[number]): string => (k.label ? t(k.label) : k.name);
+  const title = shown ? label(shown) : (projects.find((p) => p.id === on.id)?.name ?? '');
+  const ends = shown ? projects.filter((p) => linked(shown, p.id)).map((p) => p.name) : TOOLS.filter((k) => linked(k, on.id)).map(label);
+
+  const hover = (pick: Pick) => (e: PointerEvent<HTMLElement>): void => {
+    if (e.pointerType === 'mouse') setPeek(pick);
+  };
+  const pin = (pick: Pick) => (): void => {
+    setPeek(null);
+    setPinned(pick);
   };
 
-  // One tab stop for the whole board; the arrows move inside it.
-  const onKeyDown = (e: KeyboardEvent<HTMLUListElement>): void => {
-    const rtl = document.documentElement.dir === 'rtl' ? -1 : 1;
-    const cols = board.current ? getComputedStyle(board.current).gridTemplateColumns.split(' ').length : 1;
-    const step: Record<string, number> = { ArrowRight: rtl, ArrowLeft: -rtl, ArrowDown: cols, ArrowUp: -cols, Home: -pressed, End: KEYS.length - 1 - pressed };
-    const by = step[e.key];
-    if (by === undefined) return;
+  // One tab stop for all the tools; the arrows move between them.
+  const current = Math.max(0, TOOLS.findIndex((k) => pinned.kind === 'tool' && k.name === pinned.id));
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>): void => {
+    const ahead = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const step: Record<string, number> = { ArrowRight: ahead, ArrowLeft: -ahead, ArrowDown: 1, ArrowUp: -1, Home: -current, End: TOOLS.length - 1 - current };
+    const next = TOOLS[current + (step[e.key] ?? NaN)];
+    if (!next) return;
     e.preventDefault();
-    const next = pressed + by;
-    if (next < 0 || next >= KEYS.length) return;
-    setPeek(null);
-    setPressed(next);
-    board.current?.querySelectorAll<HTMLButtonElement>('.key')[next]?.focus();
+    pin({ kind: 'tool', id: next.name })();
+    map.current?.querySelector<HTMLButtonElement>(`[data-tool="${next.name}"]`)?.focus();
   };
 
   return (
@@ -150,92 +218,78 @@ export function Stack(): JSX.Element {
         id="stack-title"
         note={ui.notes.tools}
         title={ui.section.stack}
-        count={KEYS.length}
+        count={TOOLS.length}
         sub={ui.section.stackSub}
         sticker={<Sticker name="layers" size={112} rot={0} drift={-18} float />}
       />
 
-      <div className="kb" data-reveal="up">
-        <div className="kb-screen" data-group={shown.group.id}>
-          <span className="kb-tile" aria-hidden>
-            <KeyIcon name={shown.name} />
-          </span>
-          <div className="kb-read" aria-live="polite">
-            <p className="kb-group">{t(shown.group.group)}</p>
-            <p className="kb-name">{shown.label ? t(shown.label) : shown.name}</p>
-          </div>
-          <div className="kb-used">
-            {used.length ? (
-              <>
-                <p>{t(ui.stack.runsIn)}</p>
-                <ul>
-                  {used.map((p) => (
-                    <li key={p.id}>
-                      <a
-                        href="#work"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          scrollToId(`case-${p.id}`);
-                        }}
-                      >
-                        {p.name}
-                        <ArrowUpRight className="flip-rtl" size={15} strokeWidth={2.2} aria-hidden />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
-              <p>{t(ui.stack.toolkit)}</p>
-            )}
-          </div>
-        </div>
-
-        <ul ref={board} className="kb-keys" onKeyDown={onKeyDown} onPointerLeave={() => setPeek(null)}>
-          {KEYS.map((k, i) => (
-            <li key={k.name}>
-              <button
-                type="button"
-                className="key"
-                data-group={k.group.id}
-                data-down={i === pressed || undefined}
-                data-off={!matches(k) || undefined}
-                aria-pressed={i === pressed}
-                tabIndex={i === pressed ? 0 : -1}
-                onClick={() => {
-                  setPeek(null);
-                  setPressed(i);
-                }}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') setPeek(i);
-                }}
-              >
-                <KeyIcon name={k.name} />
-                <span>{k.label ? t(k.label) : k.name}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        <div className="kb-filters">
-          <div role="group" aria-label={t(ui.stack.byProject)}>
-            <span>{t(ui.stack.byProject)}</span>
-            {projects.map((p) => (
-              <button key={p.id} type="button" className="kb-filter" aria-pressed={filter === p.id} onClick={() => pick(p.id)}>
-                {p.name}
-              </button>
+      <div className="wire" data-reveal="up">
+        <div ref={map} className="wire-map" onPointerLeave={() => setPeek(null)}>
+          <svg className="wire-lines" aria-hidden focusable="false">
+            {wires.map((w) => (
+              <path key={`${w.tool}-${w.project}`} d={w.d} />
             ))}
-          </div>
-          <div role="group" aria-label={t(ui.stack.byGroup)}>
-            <span>{t(ui.stack.byGroup)}</span>
+            {lit.map((w) => (
+              <g key={`${on.id}-${w.tool}-${w.project}`}>
+                <path className="is-lit" pathLength={1} d={w.d} />
+                <path className="is-data" pathLength={1} d={w.d} />
+              </g>
+            ))}
+          </svg>
+
+          <div className="wire-tools" onKeyDown={onKeyDown}>
             {stack.map((g) => (
-              <button key={g.id} type="button" className="kb-filter" data-group={g.id} aria-pressed={filter === g.id} onClick={() => pick(g.id)}>
-                <i aria-hidden />
-                {t(g.group)}
-              </button>
+              <div key={g.id} className="wire-group" role="group" aria-label={t(g.group)}>
+                <p aria-hidden>{t(g.group)}</p>
+                <div>
+                  {g.items.map((k) => (
+                    <button
+                      key={k.name}
+                      type="button"
+                      className="tool"
+                      data-tool={k.name}
+                      data-on={toolOn(k) || undefined}
+                      aria-pressed={pinned.kind === 'tool' && pinned.id === k.name}
+                      tabIndex={TOOLS[current] === k ? 0 : -1}
+                      onClick={pin({ kind: 'tool', id: k.name })}
+                      onPointerEnter={hover({ kind: 'tool', id: k.name })}
+                    >
+                      <ToolIcon name={k.name} />
+                      {label(k)}
+                    </button>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
+
+          <ul className="wire-projects">
+            {projects.map((p) => (
+              <li key={p.id} data-project={p.id} data-on={projectOn(p.id) || undefined} onPointerEnter={hover({ kind: 'project', id: p.id })}>
+                <button type="button" aria-pressed={pinned.kind === 'project' && pinned.id === p.id} onClick={pin({ kind: 'project', id: p.id })}>
+                  {p.name}
+                </button>
+                <a
+                  href="#work"
+                  aria-label={`${t(ui.log.caseStudy)}: ${p.name}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToId(`case-${p.id}`);
+                  }}
+                >
+                  <ArrowUpRight className="flip-rtl" size={16} strokeWidth={2.2} aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <p className="wire-status" aria-live="polite">
+          <b>{title}</b>
+          <span>
+            {ends.length ? `${t(shown ? ui.stack.runsIn : ui.stack.builtWith)} ${ends.join(lang === 'ar' ? '، ' : ', ')}` : t(ui.stack.toolkit)}
+          </span>
+        </p>
       </div>
     </section>
   );

@@ -800,7 +800,7 @@ export const ui = {
     log: l('Learning log', 'سجل التعلّم'),
     logSub: l('The projects I created, and the technologies behind each one.', 'المشاريع التي أنشأتها، والتقنيات وراء كل منها.'),
     stack: l('Stack', 'الأدوات والتقنيات'),
-    stackSub: l('Press a key to see where I use it, or pick a project to see what runs it.', 'اضغط مفتاحًا لترى أين أستخدمه، أو اختر مشروعًا لترى ما يشغّله.'),
+    stackSub: l('What I use, and which project each tool runs in. Pick either side to trace it.', 'ما أستخدمه، وفي أي مشروع تعمل كل أداة. اختر من أي جانب لتتبّع الروابط.'),
     builtWith: l('Built with', 'بُني باستخدام'),
     builtWithSub: l('The tools, platforms and frameworks behind my work.', 'الأدوات والمنصّات والأُطر التي يقوم عليها عملي.'),
     experience: l('Experience', 'الخبرة'),
@@ -889,8 +889,7 @@ export const ui = {
   stack: {
     runsIn: l('Runs in', 'يعمل في'),
     toolkit: l('Part of my toolkit', 'ضمن أدواتي'),
-    byProject: l('By project', 'حسب المشروع'),
-    byGroup: l('By type', 'حسب النوع'),
+    builtWith: l('Built with', 'مبني باستخدام'),
   },
   log: {
     prev: l('Earlier entry', 'المدخل السابق'),
