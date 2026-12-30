@@ -654,7 +654,7 @@ export const builtWith: readonly BuiltWithItem[] = [
 export type SocialStatus = 'soon' | 'building' | 'inProgress';
 
 export interface Social {
-  id: 'resume' | 'github' | 'linkedin' | 'instagram' | 'facebook';
+  id: 'resume' | 'github' | 'linkedin' | 'instagram';
   name: L;
   handle: L;
   url?: string;
@@ -691,12 +691,6 @@ export const socials: readonly Social[] = [
     name: l('Instagram', 'Instagram'),
     handle: l('@heyfouad', '@heyfouad'),
     url: 'https://www.instagram.com/heyfouad/',
-  },
-  {
-    id: 'facebook',
-    name: l('Facebook', 'Facebook'),
-    handle: l('Fouad Barkaoui', 'فؤاد البركاوي'),
-    url: 'https://www.facebook.com/share/16E8VLshmwD/',
   },
 ];
 
