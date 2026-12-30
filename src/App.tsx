@@ -20,7 +20,7 @@ import { BuiltWith, Stack } from './components/Stack';
 const BriefForm = lazy(() => import('./components/BriefForm'));
 const Story = lazy(() => import('./components/Story'));
 
-/** Mounts the story book on demand (hero button, menu, or a #story link). */
+/** Mounts the story book on demand (header button, menu, or a #story link). */
 function StoryHost(): JSX.Element | null {
   const [from, setFrom] = useState<{ at: Point | null } | null>(null);
   useEffect(() => {

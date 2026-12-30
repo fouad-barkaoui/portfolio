@@ -28,8 +28,8 @@ export const story = {
       'ومنذ ذلك الحين وهو يتعلّم كيف تُبنى الأنظمة، وكيف تتعرّض للهجوم.',
     ),
     alt: l(
-      'Painting of Fouad at a wooden desk with a computer full of code, a stack of books and a glass of mint tea.',
-      'لوحة لفؤاد أمام مكتب خشبي عليه حاسوب مليء بالشيفرة، وكتب، وكأس شاي بالنعناع.',
+      'Painted portrait of Fouad in a black suit against deep red.',
+      'لوحة شخصية لفؤاد ببدلة سوداء على خلفية حمراء داكنة.',
     ),
   },
 } as const;

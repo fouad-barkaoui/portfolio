@@ -1,11 +1,9 @@
-import { ArrowDown, ArrowUpRight, BookOpen, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { identity, ui } from '@/content/content';
-import { story } from '@/content/story';
 import { Rich, useLang } from '@/lib/i18n';
 import { useMagnetic } from '@/lib/motion';
 import { scrollToId } from '@/lib/scroll';
-import { openStory } from '@/lib/story';
 import { LocalTime } from './primitives';
 import { RoleTicker } from './RoleTicker';
 import { SignalField } from './SignalField';
@@ -23,7 +21,6 @@ export function Hero(): JSX.Element {
   const { t } = useLang();
   const primary = useMagnetic<HTMLAnchorElement>();
   const secondary = useMagnetic<HTMLAnchorElement>();
-  const third = useMagnetic<HTMLAnchorElement>();
 
   return (
     <section className="hero" aria-labelledby="hero-name">
@@ -100,19 +97,6 @@ export function Hero(): JSX.Element {
           >
             {t(ui.seeWork)}
             <ArrowDown size={16} strokeWidth={1.9} aria-hidden />
-          </a>
-          <a
-            ref={third}
-            className="btn btn-story"
-            href="#story"
-            aria-haspopup="dialog"
-            onClick={(e) => {
-              e.preventDefault();
-              openStory(e.currentTarget);
-            }}
-          >
-            <BookOpen size={17} strokeWidth={1.9} aria-hidden />
-            {t(story.open)}
           </a>
         </div>
       </div>

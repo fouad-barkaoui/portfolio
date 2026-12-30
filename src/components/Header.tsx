@@ -93,9 +93,15 @@ export function Header(): JSX.Element {
     <div className="nav-overlay" data-open={open || undefined} aria-hidden />
     <header className="site-header" data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className="site-header-inner">
+        <div className="header-start">
         <a href="#top" className="brand" onClick={go('top')} aria-label={t(ui.home)}>
           <Avatar size={42} />
         </a>
+        <button type="button" className="story-btn" aria-haspopup="dialog" aria-label={t(story.open)} onClick={(e) => openStory(e.currentTarget)}>
+          <BookOpen size={17} strokeWidth={2.1} aria-hidden />
+          <span>{t(story.open)}</span>
+        </button>
+        </div>
 
         <div className="menu" ref={menu}>
           <button

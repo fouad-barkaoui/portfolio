@@ -1,7 +1,8 @@
 import { ArrowRight, X } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, type ReactNode } from 'react';
-import '@fontsource/caveat/latin-700.css';
-import computer from '@/assets/story/fouad-computer.webp?w=1400&format=webp&quality=82&as=url';
+import '@fontsource-variable/playpen-sans';
+import '@fontsource-variable/playpen-sans-arabic';
+import portrait from '@/assets/story/fouad.webp?w=1000&format=webp&quality=82&as=url';
 import ouarzazate from '@/assets/story/ouarzazate.webp?w=1400&format=webp&quality=82&as=url';
 import { story } from '@/content/story';
 import { Rich, useLang } from '@/lib/i18n';
@@ -14,17 +15,17 @@ export interface Point {
 }
 
 /** One wide brush, back and forth down the picture; it uncovers the painting. */
-const BRUSH = 'M-60 60 L1460 20 L-60 200 L1460 170 L-60 350 L1460 320 L-60 500 L1460 470 L-60 650 L1460 620 L-60 800 L1460 780 L-60 950 L1460 930 L-60 1090';
+const BRUSH = 'M-60 60 L1460 20 L-60 200 L1460 170 L-60 350 L1460 320 L-60 500 L1460 470 L-60 650 L1460 620 L-60 800 L1460 780 L-60 950 L1460 930 L-60 1090 L1460 1080 L-60 1240 L1460 1230 L-60 1390';
 
 /** A painting that is brushed onto the paper when its page comes up. */
-function Painting({ src, alt, height }: { src: string; alt: string; height: number }): JSX.Element {
+function Painting({ src, alt, width = 1400, height }: { src: string; alt: string; width?: number; height: number }): JSX.Element {
   const id = useId().replace(/:/g, '');
   return (
-    <svg className="story-art" viewBox={`0 0 1400 ${height}`} role="img" aria-label={alt}>
-      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height={height}>
+    <svg className="story-art" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={alt}>
+      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
         <path className="story-brush" d={BRUSH} pathLength={1} />
       </mask>
-      <image href={src} width="1400" height={height} mask={`url(#${id})`} />
+      <image href={src} width={width} height={height} mask={`url(#${id})`} />
     </svg>
   );
 }
@@ -139,7 +140,7 @@ export default function Story({ origin, onClose }: { origin: Point | null; onClo
         <div ref={second}>
           <Leaf label={t(story.computer.label)} className="story-computer">
             <div className="story-frame">
-              <Painting src={computer} alt={t(story.computer.alt)} height={853} />
+              <Painting src={portrait} alt={t(story.computer.alt)} width={1000} height={1175} />
             </div>
             <div className="story-copy">
               <p className="story-ink">

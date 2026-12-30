@@ -36,7 +36,7 @@ npm run preview   # serve dist/
 | What | Where |
 | --- | --- |
 | **All words, EN + AR** (identity, bio, projects, stack, socials, "soon" panels, UI strings) | `src/content/content.ts` |
-| **My story** (picture book: words in `src/content/story.ts`, paintings in `src/assets/story/`) | `src/components/Story.tsx`, styles under "Story" in `index.css`; opens from the hero, the menu or a `/#story` link |
+| **My story** (picture book: words in `src/content/story.ts`, paintings in `src/assets/story/`) | `src/components/Story.tsx`, styles under "Story" in `index.css`; opens from the header, the menu or a `/#story` link |
 | Sections | `src/components/` (Hero, About, Projects, SecurityCorner, Stack, Closing) |
 | Styles and theme tokens | `src/styles/index.css` |
 | Header logo (emoji portrait) | `src/components/Avatar.tsx` |
