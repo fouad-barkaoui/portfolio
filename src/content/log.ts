@@ -44,7 +44,7 @@ const items: readonly LogItem[] = [
     date: '2026-09',
     project: 'kanz',
     lines: [
-      l('A private workspace for notes, tasks, articles and courses on one spatial canvas.', 'مساحة عمل خاصة للملاحظات والمهام والمقالات والدورات على لوحة مكانية واحدة.'),
+      l('A private workspace for notes, tasks, articles and courses, under one top bar.', 'مساحة عمل خاصة للملاحظات والمهام والمقالات والدورات، تحت شريط علوي واحد.'),
       l('Works offline first, then syncs through `Supabase`, with row-level security on every table.', 'يعمل دون اتصال أولًا ثم يتزامن عبر `Supabase`، مع أمان على مستوى الصفوف في كل جدول.'),
     ],
   },
@@ -104,7 +104,8 @@ const items: readonly LogItem[] = [
     lines: [
       l('Reads an alert export from any tool, joins related alerts into incidents and scores each with its reasons.', 'يقرأ تنبيهات مُصدَّرة من أي أداة، ويجمع المترابط منها في حوادث، ويقيّم كلًّا منها مع أسبابه.'),
       l('39 detections mapped to `MITRE ATT&CK`, with `ES|QL` to prove each step and a case opened in Elastic.', '39 كشفًا مربوطًا بإطار `MITRE ATT&CK`، مع `ES|QL` لإثبات كل خطوة وحالة تُفتح في Elastic.'),
-      l('New: response playbooks. A person approves each action, and it is sent through a signed webhook.', 'جديد: أدلة استجابة. يوافق شخص على كل إجراء، ثم يُرسَل عبر webhook موقَّع.'),
+      l('Response playbooks: a person approves each action, and it is sent through a signed webhook.', 'أدلة استجابة: يوافق شخص على كل إجراء، ثم يُرسَل عبر webhook موقَّع.'),
+      l('New: forensics on raw event logs and registry hives, a filled-in shift handover form, and files up to 2 GB.', 'جديد: تحليل جنائي لسجلات الأحداث وملفات الريجستري الخام، واستمارة تسليم مناوبة مملوءة، وملفات حتى 2 غيغابايت.'),
     ],
   },
 ];

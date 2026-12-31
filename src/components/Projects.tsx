@@ -1,9 +1,9 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Maximize2, ShieldCheck } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import arabicRtl from '@/assets/kanz/arabic-rtl.avif?w=600;1000;1600&format=avif;webp&as=picture';
-import newsDark from '@/assets/kanz/news-dark.avif?w=800;1400;2400&format=avif;webp&as=picture';
+import kanzHome from '@/assets/kanz/home.avif?w=800;1400;1800&format=avif;webp&as=picture';
 import salaryLight from '@/assets/kanz/salary-light.avif?w=600;1000;1600&format=avif;webp&as=picture';
-import startHere from '@/assets/kanz/start-here.avif?w=600;1000;1600&format=avif;webp&as=picture';
+import kanzSettings from '@/assets/kanz/settings.avif?w=600;1000;1600&format=avif;webp&as=picture';
 import createReport from '@/assets/assas/create-report.avif?w=600;1000;1600&format=avif;webp&as=picture';
 import offlineInstall from '@/assets/assas/offline-install.avif?w=600;1040&format=avif;webp&as=picture';
 import repoMap from '@/assets/assas/repo-map.avif?w=600;1000;1472&format=avif;webp&as=picture';
@@ -24,9 +24,10 @@ import studioKeywords from '@/assets/studio/keyword-scan.avif?w=600;1000;1800&fo
 import studioParse from '@/assets/studio/parse-check.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import studioXyz from '@/assets/studio/xyz-rewrite.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import casefileInvestigation from '@/assets/casefile/investigation.avif?w=800;1400;2304&format=avif;webp&as=picture';
-import casefileStory from '@/assets/casefile/story.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefileForensics from '@/assets/casefile/forensics.avif?w=800;1400;2304&format=avif;webp&as=picture';
 import casefileResponse from '@/assets/casefile/response.avif?w=600;1000;1800&format=avif;webp&as=picture';
-import casefileTimeline from '@/assets/casefile/timeline.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefileShift from '@/assets/casefile/shift.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import casefilePath from '@/assets/casefile/path.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import eventsHome from '@/assets/events/home.avif?w=800;1400;2304&format=avif;webp&as=picture';
 import eventsEvent from '@/assets/events/event.avif?w=800;1400;2304&format=avif;webp&as=picture';
 import sentinelLab from '@/assets/sentinel/lab.avif?w=800;1440&format=avif;webp&as=picture';
@@ -69,20 +70,21 @@ type ShotId =
   | (typeof windowsScreens)[number]['id'];
 
 const SHOT_PICS: Record<ShotId, ImagetoolsPicture> = {
-  'casefile-story': casefileStory,
+  'casefile-forensics': casefileForensics,
   'casefile-investigation': casefileInvestigation,
   'casefile-response': casefileResponse,
-  'casefile-timeline': casefileTimeline,
+  'casefile-path': casefilePath,
+  'casefile-shift': casefileShift,
   'events-home': eventsHome,
   'events-event': eventsEvent,
   'sentinel-lab': sentinelLab,
   'sentinel-library': sentinelLibrary,
   'sentinel-console': sentinelConsole,
   'sentinel-roadmap': sentinelRoadmap,
-  'news-dark': newsDark,
+  'kanz-home': kanzHome,
   'arabic-rtl': arabicRtl,
   'salary-light': salaryLight,
-  'start-here': startHere,
+  'kanz-settings': kanzSettings,
   'report-summary': reportSummary,
   'scan-sweep': scanSweep,
   'repo-map': repoMap,

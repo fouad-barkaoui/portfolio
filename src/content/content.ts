@@ -117,10 +117,12 @@ export const projects: readonly Project[] = [
     start: '2026-12',
     problem: l('A security alert rarely says what happened. An analyst has to pull the facts out of raw logs, work out who did what and how it ended, then write it all up as a case, usually while the next alert is waiting.', 'نادرًا ما يقول التنبيه الأمني ما الذي حدث فعلًا. على المحلّل أن يستخرج الوقائع من سجلات خام، ويفهم من فعل ماذا وكيف انتهى الأمر، ثم يكتب كل ذلك في ملف حالة، بينما ينتظره التنبيه التالي.'),
     does: [
-      l('Drop a CSV export from any security tool and the investigation starts. It works out what each column holds, in English or French, and also reads single alerts, raw logs and screenshots.', 'أفلت ملف CSV مُصدَّرًا من أي أداة أمنية فيبدأ التحقيق. يفهم ما يحمله كل عمود، بالإنجليزية أو الفرنسية، ويقرأ أيضًا التنبيهات المفردة والسجلات الخام ولقطات الشاشة.'),
+      l('Drop a CSV export from any security tool and the investigation starts. It works out what each column holds, in English or French, and also reads single alerts, raw logs and screenshots. Text files can be up to 2 GB.', 'أفلت ملف CSV مُصدَّرًا من أي أداة أمنية فيبدأ التحقيق. يفهم ما يحمله كل عمود، بالإنجليزية أو الفرنسية، ويقرأ أيضًا التنبيهات المفردة والسجلات الخام ولقطات الشاشة. ويمكن أن يصل حجم الملف النصي إلى 2 غيغابايت.'),
       l('Joins related alerts into incidents, scores each one with every point for and against, says what to do first, and sets the noise aside with a reason.', 'يجمع التنبيهات المترابطة في حوادث، ويقيّم كلًّا منها مع كل نقطة لها وعليها، ويقول ما يجب فعله أولًا، ويضع الضجيج جانبًا مع ذكر السبب.'),
       l('Tells the story: who did it, how, and how it ended, each from evidence in the input. When the logs do not say, it answers "not known yet".', 'يروي القصة: من فعلها وكيف وكيف انتهت، وكل جواب من دليل في المدخلات. وحين لا تقول السجلات، يجيب «غير معروف بعد».'),
       l('Gives each incident a response playbook: before acting, contain, clean up, recover, close. Steps such as isolating a machine or blocking an address can be sent to your own tools once a person approves them.', 'يعطي كل حادث دليل استجابة: قبل التصرّف، الاحتواء، التنظيف، الاستعادة، الإغلاق. ويمكن إرسال خطوات مثل عزل جهاز أو حجب عنوان إلى أدواتك بعد أن يوافق عليها شخص.'),
+      l('Forensics: takes raw evidence from one or many machines (event logs, registry hives, change journals, Entra ID exports) and answers nine questions, such as whose credentials were stolen, which way the attacker moved and where they could come back from. Each answer says if it is proven, likely or possible, and shows the records behind it.', 'التحليل الجنائي: يأخذ الأدلة الخام من جهاز أو عدّة أجهزة (سجلات الأحداث، وملفات الريجستري، وسجلات التغييرات، وتصديرات Entra ID) ويجيب عن تسعة أسئلة، مثل: بيانات دخول مَن سُرقت، وأي طريق سلكه المهاجم، ومن أين قد يعود. وكل جواب يقول إن كان مُثبتًا أو مرجّحًا أو ممكنًا، ويعرض السجلات التي بُني عليها.'),
+      l('Fills in the shift handover form: alerts by severity, false positives, incidents opened and closed, and what the next operator must follow up. Any cell can be corrected before printing.', 'يملأ استمارة تسليم المناوبة: التنبيهات حسب الخطورة، والإنذارات الكاذبة، والحوادث المفتوحة والمغلقة، وما على المشغّل التالي متابعته. ويمكن تصحيح أي خانة قبل الطباعة.'),
       l('Matches 39 detections to MITRE ATT&CK, ten of which need many events to show, and opens the finished case in Elastic with its evidence, timeline and next checks.', 'يطابق 39 كشفًا مع MITRE ATT&CK، عشرة منها لا تظهر إلا عبر أحداث كثيرة، ويفتح الحالة المكتملة في Elastic مع أدلتها وخطها الزمني وفحوصاتها التالية.'),
     ],
     built: l('Python with its standard library only, so there is nothing to install and it runs on an isolated network. The investigation engine is plain JavaScript in the page: fixed rules, no AI model, so the same file always gives the same answer. Screenshots are read on the machine by a bundled copy of Tesseract. It talks to Elasticsearch and Kibana through their APIs, and to response tools through a signed webhook.', 'Python بمكتبته القياسية فقط، فلا شيء للتثبيت ويعمل على شبكة معزولة. محرّك التحقيق JavaScript خالصة داخل الصفحة: قواعد ثابتة دون نموذج ذكاء اصطناعي، فالملف نفسه يعطي دائمًا الجواب نفسه. وتُقرأ لقطات الشاشة على الجهاز نفسه بنسخة مرفقة من Tesseract. ويتّصل بـ Elasticsearch وKibana عبر واجهاتهما، وبأدوات الاستجابة عبر webhook موقَّع.'),
@@ -131,14 +133,16 @@ export const projects: readonly Project[] = [
       l('It names accounts and addresses, never the person behind them, and a source that did not answer is never counted as clean.', 'يذكر الحسابات والعناوين لا الشخص الذي خلفها، والمصدر الذي لم يُجب لا يُحسَب سليمًا أبدًا.'),
     ],
     statusNote: l('Working since 12.2026 and still growing. It runs on the analyst\'s own machine; the hosted version sits behind a login, so there is no public link. Detection is a fixed list of rules: no match does not mean safe, and the tool says so.', 'يعمل منذ 12.2026 وما زال ينمو. يعمل على جهاز المحلّل نفسه، والنسخة المستضافة خلف تسجيل دخول، لذلك لا يوجد رابط عام. الكشف قائمة ثابتة من القواعد: عدم المطابقة لا يعني الأمان، والأداة تقول ذلك.'),
-    tags: ['Python', 'JavaScript', 'Elasticsearch', 'Kibana', 'ES|QL', 'MITRE ATT&CK', 'Tesseract OCR'],
+    tags: ['Python', 'JavaScript', 'Elasticsearch', 'Kibana', 'ES|QL', 'MITRE ATT&CK', 'Digital forensics', 'Tesseract OCR'],
     shipped: [
-      l('CSV exports from any tool, up to 50,000 events at a time', 'ملفات CSV من أي أداة، حتى 50,000 حدث في المرّة'),
+      l('CSV exports and logs up to 2 GB, read inside the browser', 'ملفات CSV وسجلات حتى 2 غيغابايت، تُقرأ داخل المتصفح'),
+      l('Forensics: nine answers from raw evidence files', 'التحليل الجنائي: تسعة أجوبة من ملفات الأدلة الخام'),
+      l('Shift handover form, filled in and ready to print', 'استمارة تسليم المناوبة، مملوءة وجاهزة للطباعة'),
       l('Incidents scored with stated reasons, noise set aside', 'حوادث مقيَّمة بأسباب معلنة، والضجيج جانبًا'),
       l('Response playbooks with approve, undo and a log', 'أدلة استجابة مع الموافقة والتراجع وسجلّ'),
       l('Remembers how earlier cases ended when scoring new ones', 'يتذكّر كيف انتهت الحالات السابقة عند تقييم الجديدة'),
       l('Next checks ready to paste as KQL and ES|QL', 'فحوصات تالية جاهزة للصق بصيغتي KQL وES|QL'),
-      l('Cases saved as printable pages and opened in Elastic', 'حالات محفوظة كصفحات للطباعة وتُفتح في Elastic'),
+      l('Saved cases to reopen, print, delete or send to Elastic', 'حالات محفوظة يمكن إعادة فتحها أو طباعتها أو حذفها أو إرسالها إلى Elastic'),
     ],
   },
   {
@@ -151,13 +155,13 @@ export const projects: readonly Project[] = [
     start: '2026-09',
     url: 'https://kanz-workspace.vercel.app',
     problem: l(
-      'Notes, tasks, articles, courses, docs and analytics usually live in separate apps. Kanz keeps them together, privately, on one spatial canvas.',
-      'الملاحظات والمهام والمقالات والدورات والوثائق والتحليلات تعيش عادةً في تطبيقات منفصلة. كنز يجمعها بخصوصية على لوحة مكانية واحدة.',
+      'Notes, tasks, articles, courses, docs and analytics usually live in separate apps. Kanz keeps them together in one private place.',
+      'الملاحظات والمهام والمقالات والدورات والوثائق والتحليلات تعيش عادةً في تطبيقات منفصلة. كنز يجمعها في مكان واحد خاص.',
     ),
     does: [
       l(
-        'A private workspace that keeps notes, tasks, articles, courses, docs and analytics on one spatial canvas.',
-        'مساحة عمل خاصة تجمع الملاحظات والمهام والمقالات والدورات والوثائق والتحليلات على لوحة مكانية واحدة.',
+        'A private workspace that keeps notes, tasks, articles, courses, docs and analytics in one place, under a single top bar: Plan, Library, Workspace and Insight.',
+        'مساحة عمل خاصة تجمع الملاحظات والمهام والمقالات والدورات والوثائق والتحليلات في مكان واحد، تحت شريط علوي واحد: التخطيط والمكتبة ومساحة العمل والرؤى.',
       ),
       l('Google sign-in, team invites and roles, and a private contact inbox.', 'تسجيل الدخول عبر Google، ودعوات الفريق والأدوار، وصندوق رسائل خاص للتواصل.'),
       l(
@@ -187,7 +191,8 @@ export const projects: readonly Project[] = [
       l('Salary Planner: admin beta and an animated public preview', 'مخطّط الراتب: نسخة تجريبية للمشرف + معاينة عامة متحرّكة'),
       l('Medications catalog (Pro)', 'كتالوج الأدوية (Pro)'),
       l('Cookie and terms onboarding', 'ترحيب بملفات تعريف الارتباط والشروط'),
-      l('A "Start here" tour', 'جولة «ابدأ من هنا»'),
+      l('Home page that opens every tool, and search with Ctrl K', 'صفحة رئيسية تفتح كل الأدوات، وبحث بـ Ctrl K'),
+      l('Settings page for theme, language and account', 'صفحة إعدادات للمظهر واللغة والحساب'),
     ],
   },
   {
@@ -507,6 +512,7 @@ export const tagLabels: Record<string, L> = {
   'Static analysis': l('Static analysis', 'التحليل الثابت'),
   'Dependency scanning': l('Dependency scanning', 'فحص الاعتماديات'),
   'Prompt engineering': l('Prompt engineering', 'هندسة الأوامر'),
+  'Digital forensics': l('Digital forensics', 'التحليل الجنائي الرقمي'),
   Canvas: l('Canvas', 'Canvas'),
 };
 
@@ -870,7 +876,7 @@ export const ui = {
     based: l('Based in Morocco', 'مقيم في المغرب'),
     proof: l('Work you can check', 'أعمال يمكنك الاطّلاع عليها'),
     proofs: [
-      { id: 'case-casefile', text: l('Built a SOC tool that investigates alerts and plans the response', 'بنيت أداة SOC تحقّق في التنبيهات وتخطّط للاستجابة'), name: 'Casefile' },
+      { id: 'case-casefile', text: l('Built a SOC tool that investigates alerts, reads raw evidence and plans the response', 'بنيت أداة SOC تحقّق في التنبيهات وتقرأ الأدلة الخام وتخطّط للاستجابة'), name: 'Casefile' },
       { id: 'case-kanz', text: l('Shipped a live product end to end', 'أطلقت منتجًا حيًّا من البداية إلى النهاية'), name: 'Kanz' },
       { id: 'case-windows', text: l('Wrote a 189-command Windows troubleshooting manual with risk labels', 'ألّفت دليلًا من 189 أمرًا لإصلاح ويندوز مع وسوم للخطورة'), name: 'Windows Field Manual' },
       { id: 'case-prompt', text: l('Built a prompt security scanner mapped to OWASP for LLMs', 'بنيت ماسحًا أمنيًا للأوامر مربوطًا بـ OWASP للنماذج اللغوية'), name: 'Prompt Engine' },
@@ -942,6 +948,7 @@ export const diagrams: Record<Project['id'], Diagram> = {
         nodes: [
           { title: l('Alerts or logs', 'تنبيهات أو سجلات'), items: ['CSV · Kibana JSON', 'Windows · sshd · syslog'] },
           { title: l('Screenshot', 'لقطة شاشة'), items: [l('read on the machine', 'تُقرأ على الجهاز')] },
+          { title: l('Raw evidence', 'أدلة خام'), items: [l('event logs · registry', 'سجلات الأحداث · الريجستري')] },
         ],
       },
       {
@@ -949,6 +956,7 @@ export const diagrams: Record<Project['id'], Diagram> = {
         nodes: [
           { title: l('Engine', 'المحرّك'), items: [l('39 detections · ATT&CK', '39 كشفًا · ATT&CK'), l('alerts joined and scored', 'تنبيهات مجمّعة ومقيَّمة')], accent: true },
           { title: l('One question', 'سؤال واحد'), items: [l('what the logs cannot say', 'ما لا تقوله السجلات')] },
+          { title: l('Forensics', 'التحليل الجنائي'), items: [l('nine answers with proof', 'تسعة أجوبة مع الدليل')] },
         ],
       },
       {
@@ -956,6 +964,7 @@ export const diagrams: Record<Project['id'], Diagram> = {
         nodes: [
           { title: l('Case in Elastic', 'حالة في Elastic'), items: [l('evidence · timeline · recap', 'أدلة · خط زمني · خلاصة')], accent: true },
           { title: l('Response playbook', 'دليل الاستجابة'), items: [l('a person approves', 'يوافق عليه شخص')] },
+          { title: l('Shift handover', 'تسليم المناوبة'), items: [l('filled-in form', 'استمارة مملوءة')] },
         ],
       },
     ],
@@ -1156,20 +1165,20 @@ export interface Screen {
 
 export const kanzScreens = [
   {
-    id: 'news-dark' as const,
+    id: 'kanz-home' as const,
     wide: true,
-    caption: { en: 'News feed: dark theme', ar: 'صفحة الأخبار: المظهر الداكن' },
+    caption: { en: 'The new home page: dark theme', ar: 'الصفحة الرئيسية الجديدة: المظهر الداكن' },
     alt: {
-      en: 'Kanz News page in dark theme: a "Welcome to Kanz" card with three first steps, next to cards for Pro and the Salary Planner beta.',
-      ar: 'صفحة الأخبار في كنز بالمظهر الداكن: بطاقة «مرحبًا بك في كنز» بثلاث خطوات أولى، بجانب بطاقات Pro ومخطّط الراتب التجريبي.',
+      en: 'Kanz home page in dark theme: a top bar with Home, Plan, Library, Workspace and Insight, and a list that opens Tasks, Notebook, SaveIt, Habits & Goals, Calendar and Docs Storage.',
+      ar: 'الصفحة الرئيسية في كنز بالمظهر الداكن: شريط علوي فيه الرئيسية والتخطيط والمكتبة ومساحة العمل والرؤى، وقائمة تفتح المهام والدفتر وSaveIt والعادات والأهداف والتقويم وتخزين الوثائق.',
     },
   },
   {
     id: 'arabic-rtl' as const,
     caption: { en: 'Arabic: full right-to-left layout', ar: 'العربية: تخطيط كامل من اليمين إلى اليسار' },
     alt: {
-      en: 'The same News page in Arabic, with the sidebar and every card mirrored right to left.',
-      ar: 'صفحة الأخبار نفسها بالعربية، مع الشريط الجانبي وكل البطاقات معكوسة من اليمين إلى اليسار.',
+      en: 'The News page in Arabic, with the top bar and every card mirrored right to left.',
+      ar: 'صفحة الأخبار بالعربية، مع الشريط العلوي وكل البطاقات معكوسة من اليمين إلى اليسار.',
     },
   },
   {
@@ -1181,11 +1190,11 @@ export const kanzScreens = [
     },
   },
   {
-    id: 'start-here' as const,
-    caption: { en: '"Start here" tour', ar: 'جولة «ابدأ من هنا»' },
+    id: 'kanz-settings' as const,
+    caption: { en: 'Settings: theme, language and account', ar: 'الإعدادات: المظهر واللغة والحساب' },
     alt: {
-      en: 'The "Here\'s what\'s in Kanz" tour dialog, with tabs for Start here, Free tools, Pro, Coming next and Your ideas.',
-      ar: 'نافذة جولة «إليك ما في كنز»، مع تبويبات ابدأ من هنا والأدوات المجانية وPro والقادم وأفكارك.',
+      en: 'Kanz Settings page with tabs for General, Workspace, Security & access and Notifications, and menus to choose the theme and the language.',
+      ar: 'صفحة الإعدادات في كنز مع تبويبات عام ومساحة العمل والأمان والوصول والإشعارات، وقوائم لاختيار المظهر واللغة.',
     },
   },
 ] satisfies readonly Screen[];
@@ -1194,10 +1203,21 @@ export const kanzScreens = [
 
 export const casefileScreens = [
   {
+    id: 'casefile-forensics' as const,
+    wide: true,
+    caption: { en: 'Forensics: nine answers from raw evidence (made-up case)', ar: 'التحليل الجنائي: تسعة أجوبة من أدلة خام (حالة مختلقة)' },
+    alt: { en: 'The Forensics page for a made-up case: 15 files and 586 records from 3 machines. It lists the nine answers, starting with stolen credentials, Kerberos tickets, a silenced sensor and the loss of the domain.', ar: 'صفحة التحليل الجنائي لحالة مختلقة: 15 ملفًا و586 سجلًا من 3 أجهزة. تعرض الأجوبة التسعة، بدءًا ببيانات الدخول المسروقة وتذاكر Kerberos ومستشعر أُسكت وفقدان النطاق.' },
+  },
+  {
     id: 'casefile-investigation' as const,
     wide: true,
     caption: { en: 'A day of alerts: 58 read, one likely attack', ar: 'يوم من التنبيهات: قُرئ 58، وهجوم واحد محتمل' },
     alt: { en: 'The Investigation tab for a CSV sample: 58 alerts read, 12 belong to 2 incidents. The worst, ransomware being prepared on SRV-FILES-01 and WS-FIN-042, scores 97 with its attack steps and what to do first.', ar: 'تبويب التحقيق لعيّنة CSV: قُرئ 58 تنبيهًا، 12 منها تنتمي إلى حادثين. أسوؤهما، تحضير لبرمجية فدية على SRV-FILES-01 وWS-FIN-042، بتقييم 97 مع خطوات الهجوم وما يجب فعله أولًا.' },
+  },
+  {
+    id: 'casefile-path' as const,
+    caption: { en: 'The attacker\'s path across computers', ar: 'مسار المهاجم عبر الأجهزة' },
+    alt: { en: 'The path answer in Forensics: WS-014, SRV-FILE, SRV-APP, then DC01. The clock of SRV-APP was 47 minutes ahead and is corrected, and each step is marked proven or likely.', ar: 'جواب المسار في التحليل الجنائي: WS-014 ثم SRV-FILE ثم SRV-APP ثم DC01. كانت ساعة SRV-APP متقدّمة 47 دقيقة فصُحّحت، وكل خطوة موسومة بأنها مُثبتة أو مرجّحة.' },
   },
   {
     id: 'casefile-response' as const,
@@ -1205,14 +1225,9 @@ export const casefileScreens = [
     alt: { en: 'The Response tab with a ransomware playbook: tell the team, keep the machines on, then isolate SRV-FILES-01 with a warning that it is a server. Each action has a Review button.', ar: 'تبويب الاستجابة مع دليل برمجية الفدية: أبلغ الفريق، أبقِ الأجهزة مشغّلة، ثم اعزل SRV-FILES-01 مع تحذير بأنه خادم. ولكل إجراء زر مراجعة.' },
   },
   {
-    id: 'casefile-story' as const,
-    caption: { en: 'Story: who did it, how, and how it ended', ar: 'القصة: من فعلها وكيف وكيف انتهت' },
-    alt: { en: 'The Story tab for a phishing sample: the account s.haddad on WS-FIN-042, a document that started PowerShell, a connection out to 203.0.113.66, and one question for the analyst.', ar: 'تبويب القصة لعيّنة تصيّد: الحساب s.haddad على WS-FIN-042، ومستند شغّل PowerShell، واتصال خارجي بالعنوان 203.0.113.66، وسؤال واحد للمحلّل.' },
-  },
-  {
-    id: 'casefile-timeline' as const,
-    caption: { en: 'Timeline of an SSH break-in', ar: 'خط زمني لاختراق SSH' },
-    alt: { en: 'The Timeline tab for a server log sample: 14 failed sign-ins, then a successful one, then curl running a downloaded script.', ar: 'تبويب الخط الزمني لعيّنة سجل خادم: 14 محاولة دخول فاشلة ثم دخول ناجح ثم curl يشغّل سكربتًا منزَّلًا.' },
+    id: 'casefile-shift' as const,
+    caption: { en: 'Shift handover form, filled in', ar: 'استمارة تسليم المناوبة مملوءة' },
+    alt: { en: 'The Shift handover tab: a form in French with 58 alerts counted by severity, false positives, false negatives marked as not determined, incidents opened and closed, and a comment on each row.', ar: 'تبويب تسليم المناوبة: استمارة بالفرنسية فيها 58 تنبيهًا محسوبًا حسب الخطورة، والإنذارات الكاذبة، والهجمات الفائتة موسومة بأنها غير محدّدة، والحوادث المفتوحة والمغلقة، مع تعليق على كل صف.' },
   },
 ] satisfies readonly Screen[];
 
