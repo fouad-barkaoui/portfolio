@@ -4,11 +4,11 @@ import arabicRtl from '@/assets/kanz/arabic-rtl.avif?w=600;1000;1600&format=avif
 import kanzHome from '@/assets/kanz/home.avif?w=800;1400;1800&format=avif;webp&as=picture';
 import salaryLight from '@/assets/kanz/salary-light.avif?w=600;1000;1600&format=avif;webp&as=picture';
 import kanzSettings from '@/assets/kanz/settings.avif?w=600;1000;1600&format=avif;webp&as=picture';
-import createReport from '@/assets/assas/create-report.avif?w=600;1000;1600&format=avif;webp&as=picture';
-import offlineInstall from '@/assets/assas/offline-install.avif?w=600;1040&format=avif;webp&as=picture';
-import repoMap from '@/assets/assas/repo-map.avif?w=600;1000;1472&format=avif;webp&as=picture';
-import reportSummary from '@/assets/assas/report-summary.avif?w=800;1472&format=avif;webp&as=picture';
-import scanSweep from '@/assets/assas/scan-sweep.avif?w=800;1472&format=avif;webp&as=picture';
+import assasCover from '@/assets/assas/cover.avif?w=800;1400;2304&format=avif;webp&as=picture';
+import assasCrawler from '@/assets/assas/crawler.avif?w=800;1400;2304&format=avif;webp&as=picture';
+import assasDetections from '@/assets/assas/detections.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import assasIncidents from '@/assets/assas/incidents.avif?w=600;1000;1800&format=avif;webp&as=picture';
+import assasPlaybook from '@/assets/assas/playbook.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import promptCrawl from '@/assets/prompt/crawl.avif?w=800;1400;2400&format=avif;webp&as=picture';
 import promptFlow from '@/assets/prompt/flow.avif?w=600;1000;1800&format=avif;webp&as=picture';
 import promptPaste from '@/assets/prompt/paste.avif?w=600;1000;1800&format=avif;webp&as=picture';
@@ -85,11 +85,11 @@ const SHOT_PICS: Record<ShotId, ImagetoolsPicture> = {
   'arabic-rtl': arabicRtl,
   'salary-light': salaryLight,
   'kanz-settings': kanzSettings,
-  'report-summary': reportSummary,
-  'scan-sweep': scanSweep,
-  'repo-map': repoMap,
-  'create-report': createReport,
-  'offline-install': offlineInstall,
+  'assas-cover': assasCover,
+  'assas-crawler': assasCrawler,
+  'assas-incidents': assasIncidents,
+  'assas-playbook': assasPlaybook,
+  'assas-detections': assasDetections,
   'prompt-crawl': promptCrawl,
   'prompt-paste': promptPaste,
   'prompt-report': promptReport,

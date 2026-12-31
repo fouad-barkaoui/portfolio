@@ -474,8 +474,12 @@ export const projects: readonly Project[] = [
         'تغطّي السجلات والنسخ الاحتياطي والمراقبة وفحص الاعتماديات، ثم تجمع كل النتائج في مكان واحد.',
       ),
       l(
-        'A web crawler walks each flagged file\'s full source line by line, stops on every open finding, clamps onto the exact word and shows the rule that caught it.',
-        'زاحف ويب يمشي على الشيفرة الكاملة لكل ملف مُعلَّم سطرًا بسطر، ويتوقّف عند كل نتيجة مفتوحة، ويقبض على الكلمة المعنيّة بالضبط ويعرض القاعدة التي رصدتها.',
+        'A crawler starts where an attacker starts, at the routes and pages, and follows the data through functions and files to the dangerous call. Every step is kept as proof.',
+        'زاحف يبدأ من حيث يبدأ المهاجم، من المسارات والصفحات، ويتتبّع البيانات عبر الدوال والملفات حتى الاستدعاء الخطير. وكل خطوة محفوظة كدليل.',
+      ),
+      l(
+        'Joins findings into incidents with a priority, the MITRE ATT&CK techniques, a response playbook, and detection rules to import in Elastic or any SIEM that reads Sigma.',
+        'يجمع النتائج في حوادث لها أولوية وتقنيات MITRE ATT&CK ودليل استجابة وقواعد كشف تُستورد في Elastic أو أي نظام SIEM يقرأ Sigma.',
       ),
       l(
         'Monitors live targets with Firecrawl, crawling sites to catch new exposures as they appear.',
@@ -490,16 +494,20 @@ export const projects: readonly Project[] = [
       l('One workspace per team: each tenant\'s code and findings stay in their own space.', 'مساحة عمل لكل فريق: شيفرة كل مستأجر ونتائجه تبقى في مساحته الخاصة.'),
       l('Checks the basics attackers go for first: auth, sessions, input, rate limits.', 'تفحص الأساسيات التي يستهدفها المهاجمون أولًا: المصادقة والجلسات والمدخلات وحدود الطلبات.'),
       l('Watches the dependency tree, not only your own code.', 'تراقب شجرة الاعتماديات، لا شيفرتك وحدها.'),
+      l('The code is only read, never run. The detection rules it writes arrive switched off, so a person reviews them first.', 'تُقرأ الشيفرة فقط ولا تُشغَّل أبدًا. وقواعد الكشف التي يكتبها تصل معطّلة، ليراجعها شخص أولًا.'),
       l('Keeps watching after launch: live targets are crawled for new exposures.', 'تواصل المراقبة بعد الإطلاق: تُزحف الأهداف الحيّة لرصد نقاط انكشاف جديدة.'),
     ],
     statusNote: l(
       'In development since 09.2026. The diagram is a concept, not the final architecture.',
       'قيد التطوير منذ 09.2026. المخطّط تصوّر مبدئي وليس البنية النهائية.',
     ),
-    tags: ['Python', 'Static analysis', 'Dependency scanning', 'Firecrawl', 'REST APIs', 'Docker', 'SaaS'],
+    tags: ['Python', 'Static analysis', 'Taint tracking', 'Dependency scanning', 'MITRE ATT&CK', 'Sigma', 'Firecrawl', 'REST APIs', 'Docker', 'SaaS'],
     shipped: [
       l('A security grade and a release gate on every scan', 'درجة أمان وبوّابة إطلاق مع كل فحص'),
-      l('Scan sweep: a web crawler that walks the source and stops on each finding', 'مسح الشيفرة: زاحف ويب يمشي على الشيفرة ويتوقّف عند كل نتيجة'),
+      l('121 detection rules, listed against a security checklist', '121 قاعدة كشف، مرتّبة وفق قائمة تحقّق أمنية'),
+      l('A crawler that walks an attack path step by step', 'زاحف يمشي على مسار الهجوم خطوة بخطوة'),
+      l('Incidents with response playbooks', 'حوادث مع أدلة استجابة'),
+      l('Exports for Elastic, Sigma and CACAO', 'تصدير إلى Elastic وSigma وCACAO'),
       l('Repository map: each folder\'s share of the total risk', 'خريطة المستودع: حصّة كل مجلّد من إجمالي المخاطر'),
       l('Report builder: mark findings up by hand, export as PNG or PDF', 'منشئ التقارير: تعليم النتائج يدويًا وتصديرها PNG أو PDF'),
       l('Offline install from bundled wheels, no internet needed', 'تثبيت دون اتصال من حزم مرفقة، لا حاجة إلى الإنترنت'),
@@ -510,6 +518,7 @@ export const projects: readonly Project[] = [
 /** Arabic labels for the two non-brand ASSAS tags. */
 export const tagLabels: Record<string, L> = {
   'Static analysis': l('Static analysis', 'التحليل الثابت'),
+  'Taint tracking': l('Taint tracking', 'تتبّع البيانات غير الموثوقة'),
   'Dependency scanning': l('Dependency scanning', 'فحص الاعتماديات'),
   'Prompt engineering': l('Prompt engineering', 'هندسة الأوامر'),
   'Digital forensics': l('Digital forensics', 'التحليل الجنائي الرقمي'),
@@ -839,7 +848,7 @@ export const ui = {
     shipped: l('Shipped so far', 'ما تمّ إطلاقه حتى الآن'),
     working: l('Working today', 'يعمل اليوم'),
     screens: l('Screens from the live app', 'لقطات من التطبيق الفعلي'),
-    screensScan: l('Screens from a real scan', 'لقطات من فحص حقيقي'),
+    screensScan: l('Screens from its scans', 'لقطات من فحوصاته'),
     screensApp: l('Screens from the app', 'لقطات من التطبيق'),
     screensSamples: l('Screens on its built-in sample data', 'لقطات على بيانات العيّنة المرفقة'),
     screensSample: l('Screens from a run on a sample resume', 'لقطات من تشغيل على سيرة ذاتية تجريبية'),
@@ -1410,45 +1419,45 @@ export const studioScreens = [
 
 export const assasScreens = [
   {
-    id: 'report-summary' as const,
+    id: 'assas-cover' as const,
     wide: true,
-    caption: { en: 'Scan report: security grade and release gate', ar: 'تقرير الفحص: درجة الأمان وبوّابة الإطلاق' },
+    caption: { en: 'The verdict, with the code drawn as a web', ar: 'الحكم، مع رسم الشيفرة كشبكة' },
     alt: {
-      en: 'ASSAS security review of the HeyfouadKit repository: 198 files scanned, grade A at 96.5 / 100, passes the release gate with 0 critical, 0 high, 4 medium, 2 low and 6 info findings.',
-      ar: 'مراجعة ASSAS الأمنية لمستودع HeyfouadKit: فحص 198 ملفًا، الدرجة A بنتيجة 96.5 / 100، ويجتاز بوّابة الإطلاق بـ 0 حرجة و0 عالية و4 متوسطة و2 منخفضة و6 معلوماتية.',
+      en: 'ASSAS report on the HeyfouadKit repository: passes the release gate with grade A, 91.3 out of 100, and 0 critical, 0 high, 3 medium, 8 low and 7 info findings. The code graph is drawn as a web with the crawler at its centre.',
+      ar: 'تقرير ASSAS لمستودع HeyfouadKit: يجتاز بوّابة الإطلاق بالدرجة A، بنتيجة 91.3 من 100، مع 0 حرجة و0 عالية و3 متوسطة و8 منخفضة و7 معلوماتية. رسم الشيفرة على شكل شبكة والزاحف في وسطها.',
     },
   },
   {
-    id: 'scan-sweep' as const,
+    id: 'assas-crawler' as const,
     wide: true,
-    caption: { en: 'Scan sweep: the web crawler walking a flagged file', ar: 'مسح الشيفرة: زاحف الويب يمشي على ملف مُعلَّم' },
+    caption: { en: 'The crawler on an attack path (demo app with planted bugs)', ar: 'الزاحف على مسار هجوم (تطبيق تجريبي بثغرات مزروعة)' },
     alt: {
-      en: 'The scan sweep in action: a web crawler moves down the full source of index.html, its legs grabbing the code around it as it stops on line 19 of 65.',
-      ar: 'مسح الشيفرة أثناء العمل: زاحف ويب ينزل على الشيفرة الكاملة لملف index.html، وأرجله تمسك بالشيفرة من حوله وهو يتوقّف عند السطر 19 من 65.',
+      en: 'The crawler follows request data through main.py and catalog.py to db.py, where it reaches the database query. A list on the left shows the attack paths found.',
+      ar: 'الزاحف يتتبّع بيانات الطلب عبر main.py وcatalog.py حتى db.py، حيث تصل إلى استعلام قاعدة البيانات. وقائمة على اليسار تعرض مسارات الهجوم المكتشفة.',
     },
   },
   {
-    id: 'repo-map' as const,
-    caption: { en: 'Repository map: risk share per folder', ar: 'خريطة المستودع: حصّة المخاطر لكل مجلّد' },
+    id: 'assas-incidents' as const,
+    caption: { en: 'Incidents, with the path as proof', ar: 'الحوادث، مع المسار كدليل' },
     alt: {
-      en: 'Repository map: each folder and file with its share of the total risk, findings counts, and clean files marked in green.',
-      ar: 'خريطة المستودع: كل مجلّد وملف مع حصّته من إجمالي المخاطر وعدد النتائج، والملفات السليمة معلّمة بالأخضر.',
+      en: 'The Incidents section for the demo app: five attack paths, the first being database theft through an injectable query, with its response time, MITRE ATT&CK techniques and each step of the path.',
+      ar: 'قسم الحوادث للتطبيق التجريبي: خمسة مسارات هجوم، أولها سرقة قاعدة البيانات عبر استعلام قابل للحقن، مع زمن الاستجابة وتقنيات MITRE ATT&CK وكل خطوة من المسار.',
     },
   },
   {
-    id: 'create-report' as const,
-    caption: { en: 'Report builder: mark up findings, export PNG or PDF', ar: 'منشئ التقارير: تعليم النتائج وتصديرها PNG أو PDF' },
+    id: 'assas-playbook' as const,
+    caption: { en: 'Response playbook for each incident', ar: 'دليل استجابة لكل حادث' },
     alt: {
-      en: 'The Create report screen: findings to drag onto a page, drawing tools like pen, highlighter and arrow, and the export buttons.',
-      ar: 'شاشة إنشاء التقرير: نتائج تُسحب إلى الصفحة، وأدوات رسم مثل القلم والمُظلِّل والسهم، وأزرار التصدير.',
+      en: 'The Playbook tab of the incident: steps to contain, eradicate and recover, each with the team that owns it.',
+      ar: 'تبويب دليل الاستجابة للحادث: خطوات الاحتواء والإزالة والاستعادة، ولكل خطوة الفريق المسؤول عنها.',
     },
   },
   {
-    id: 'offline-install' as const,
-    caption: { en: 'Runs offline: installs from bundled wheels', ar: 'يعمل دون اتصال: يُثبَّت من حزم مرفقة' },
+    id: 'assas-detections' as const,
+    caption: { en: 'Detection rules ready for Elastic', ar: 'قواعد كشف جاهزة لـ Elastic' },
     alt: {
-      en: 'Terminal: "ASSAS - codebase security review", installing dependencies from the bundled wheels folder with no internet needed, then asking which folder or archive to scan.',
-      ar: 'الطرفية: «ASSAS - codebase security review»، تثبيت الاعتماديات من مجلّد الحزم المرفقة دون حاجة إلى الإنترنت، ثم سؤال عن المجلّد أو الأرشيف المراد فحصه.',
+      en: 'The Detections tab: an EQL rule for SQL injection attempts on the /search route and a threshold rule for bursts of server errors.',
+      ar: 'تبويب قواعد الكشف: قاعدة EQL لمحاولات حقن SQL على المسار /search، وقاعدة عتبة لموجات أخطاء الخادم.',
     },
   },
 ] satisfies readonly Screen[];

@@ -62,6 +62,7 @@ const items: readonly LogItem[] = [
     lines: [
       l('A scanner that reads a whole codebase for threats, bugs and broken security rules.', 'ماسح يقرأ قاعدة الشيفرة كاملة بحثًا عن التهديدات والأخطاء ومخالفات قواعد الأمان.'),
       l('Static analysis and dependency scanning in `Python`, with `Firecrawl` watching live targets.', 'تحليل ثابت وفحص للاعتماديات بـ `Python`، مع `Firecrawl` لمراقبة الأهداف الحيّة.'),
+      l('New: a crawler that traces attack paths, and incidents with playbooks and rules for `Elastic` and `Sigma`.', 'جديد: زاحف يتتبّع مسارات الهجوم، وحوادث مع أدلة استجابة وقواعد لـ `Elastic` و`Sigma`.'),
     ],
   },
   {
